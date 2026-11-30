@@ -8,9 +8,16 @@ using static AnoMech.Scenarios.Umad.P3LimitCut.UmadP3LimitCutState;
 
 namespace AnoMech.Scenarios.Umad.P3LimitCut;
 
-public sealed class UmadP3LimitCutAi : IScenarioAi<UmadP3LimitCutState>
+public enum UmadP3LimitCutStrat
 {
-    public string Name => "Standard";
+    Standard,
+    Lpdu,
+}
+
+public sealed class UmadP3LimitCutAi(UmadP3LimitCutStrat strat = UmadP3LimitCutStrat.Standard) : IScenarioAi<UmadP3LimitCutState>
+{
+    public string Name => strat == UmadP3LimitCutStrat.Lpdu ? "[LPDU]" : "Standard";
+    public string? Group => strat == UmadP3LimitCutStrat.Lpdu ? "EU" : "NA";
 
     private UmadP3LimitCutState state = null!;
     private SimWorld world = null!;
@@ -25,9 +32,11 @@ public sealed class UmadP3LimitCutAi : IScenarioAi<UmadP3LimitCutState>
         ai.Move(4.5f, BaitOut, arrivalTime: 7.5f);
         ai.Move(8.3f, TanksIntoStack, arrivalTime: 12.0f);
         ai.Move(8.4f, BaitBack, arrivalTime: 12.6f);
+        if (strat == UmadP3LimitCutStrat.Lpdu)
+            ai.Move(12.6f, LpduVacuumWaveLineup, arrivalTime: 14.6f);
         world.Events.Add(14.94f, MainTankLimitBreakIfBothTanksAreBots);
         world.Events.Add(15.3f, FaceForVacuumWave);
-        ai.Move(17.5f, StackForCyclones, arrivalTime: 19.6f);
+        ai.Move(17.5f, strat == UmadP3LimitCutStrat.Lpdu ? LpduCyclonePairs : StackForCyclones, arrivalTime: 19.6f);
         ai.Move(20.6f, ChargeSpots, arrivalTime: 30.2f);
         ai.Move(32.7f, ClearForThunder, arrivalTime: 37.5f);
         world.Events.Add(33.6f, FirstTankOntoExdeath);
@@ -160,13 +169,57 @@ public sealed class UmadP3LimitCutAi : IScenarioAi<UmadP3LimitCutState>
 
     private IAiMove StackForCyclones()
     {
-        var away = state.Objects.Exdeath is { } exdeath && exdeath.Position.LengthSquared() > 1f
-            ? MathF.Atan2(-exdeath.Position.X, -exdeath.Position.Z)
-            : Hold + MathF.PI;
+        var away = AwayFromExdeathHeading();
         var centre = OnCircle(away, 4.3f);
         var coords = new Vector2?[8];
         for (var slot = 0; slot < 8; slot++)
             coords[slot] = Flat(centre + OnCircle(away + MathF.PI / 2f, slot % 3 - 1f) + OnCircle(away, slot / 3));
+        return AiMove.Create(coords).NaturalOrder();
+    }
+
+    private float AwayFromExdeathHeading()
+        => state.Objects.Exdeath is { } exdeath && exdeath.Position.LengthSquared() > 1f
+            ? MathF.Atan2(-exdeath.Position.X, -exdeath.Position.Z)
+            : Hold + MathF.PI;
+
+    private Vector3 ExdeathAnchor()
+        => state.Objects.Exdeath is { } exdeath && exdeath.Position.LengthSquared() > 1f
+            ? exdeath.Position
+            : OnCircle(Hold, 10.6f);
+
+    private IAiMove LpduVacuumWaveLineup()
+    {
+        var origin = ExdeathAnchor();
+        var away = AwayFromExdeathHeading();
+        var left = away - MathF.PI / 4f;
+        var right = away + MathF.PI / 4f;
+        var coords = new Vector2?[8];
+        coords[(int)PartyRole.RegenHealer] = Flat(origin + OnCircle(left, 3.0f) + OnCircle(left + MathF.PI / 2f, -0.35f));
+        coords[(int)PartyRole.ShieldHealer] = Flat(origin + OnCircle(left, 3.0f) + OnCircle(left + MathF.PI / 2f, 0.35f));
+        coords[(int)PartyRole.MainTank] = Flat(origin + OnCircle(away, 3.0f) + OnCircle(away + MathF.PI / 2f, -0.5f));
+        coords[(int)PartyRole.OffTank] = Flat(origin + OnCircle(away, 3.0f) + OnCircle(away + MathF.PI / 2f, -0.15f));
+        coords[(int)PartyRole.MeleeDpsA] = Flat(origin + OnCircle(away, 3.0f) + OnCircle(away + MathF.PI / 2f, 0.15f));
+        coords[(int)PartyRole.MeleeDpsB] = Flat(origin + OnCircle(away, 3.0f) + OnCircle(away + MathF.PI / 2f, 0.5f));
+        coords[(int)PartyRole.PhysRangedDps] = Flat(origin + OnCircle(right, 3.0f) + OnCircle(right + MathF.PI / 2f, -0.35f));
+        coords[(int)PartyRole.CasterDps] = Flat(origin + OnCircle(right, 3.0f) + OnCircle(right + MathF.PI / 2f, 0.35f));
+        return AiMove.Create(coords).NaturalOrder();
+    }
+
+    private IAiMove LpduCyclonePairs()
+    {
+        var origin = ExdeathAnchor();
+        var away = AwayFromExdeathHeading();
+        var left = away - MathF.PI / 4f;
+        var right = away + MathF.PI / 4f;
+        var coords = new Vector2?[8];
+        coords[(int)PartyRole.RegenHealer] = Flat(origin + OnCircle(left, 11.5f) + OnCircle(left + MathF.PI / 2f, -0.4f));
+        coords[(int)PartyRole.ShieldHealer] = Flat(origin + OnCircle(left, 11.5f) + OnCircle(left + MathF.PI / 2f, 0.4f));
+        coords[(int)PartyRole.MainTank] = Flat(origin + OnCircle(away, 11.5f) + OnCircle(away + MathF.PI / 2f, -0.4f));
+        coords[(int)PartyRole.OffTank] = Flat(origin + OnCircle(away, 11.5f) + OnCircle(away + MathF.PI / 2f, 0.4f));
+        coords[(int)PartyRole.MeleeDpsA] = Flat(origin + OnCircle(away, 2.5f) + OnCircle(away + MathF.PI / 2f, -0.4f));
+        coords[(int)PartyRole.MeleeDpsB] = Flat(origin + OnCircle(away, 2.5f) + OnCircle(away + MathF.PI / 2f, 0.4f));
+        coords[(int)PartyRole.PhysRangedDps] = Flat(origin + OnCircle(right, 11.5f) + OnCircle(right + MathF.PI / 2f, -0.4f));
+        coords[(int)PartyRole.CasterDps] = Flat(origin + OnCircle(right, 11.5f) + OnCircle(right + MathF.PI / 2f, 0.4f));
         return AiMove.Create(coords).NaturalOrder();
     }
 
