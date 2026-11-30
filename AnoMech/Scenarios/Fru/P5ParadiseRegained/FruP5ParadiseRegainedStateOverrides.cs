@@ -6,4 +6,5 @@ public sealed class FruP5ParadiseRegainedStateOverrides
     public int? Rotation { get; set; }
     public bool? EastSecond { get; set; }
     public bool? DarkFirst { get; set; }
+    public bool TowersOnly { get; set; }
 }

@@ -87,4 +87,16 @@ public class FruP5ParadiseRegainedScenarioTests
         => Paradise(RegenHealer)
             .TeleportAt(39.3f, to: new(-6, 6))
             .ShouldKill(ActionId.CruelPathOfLightEcho, RegenHealer);
+
+    [Test]
+    public void TowersOnlyEndsCleanBeforePolarizingStrikes()
+    {
+        var run = ScenarioRun.Execute(typeof(FruP5ParadiseRegainedScenario), 0, 1, new ScenarioRunOptions
+        {
+            Overrides = o => ((FruP5ParadiseRegainedStateOverrides)o).TowersOnly = true,
+        });
+
+        Assert.That(run.Passed, Is.True, run.ToString());
+        Assert.That(run.Elapsed, Is.LessThan(30f));
+    }
 }

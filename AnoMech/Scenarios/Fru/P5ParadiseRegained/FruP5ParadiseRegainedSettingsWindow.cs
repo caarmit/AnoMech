@@ -14,6 +14,7 @@ public sealed class FruP5ParadiseRegainedSettingsWindow
             SettingsGrid.FightOnlyNote();
             DrawWings();
             DrawSecondTower();
+            DrawTowersOnly();
             SettingsGrid.End();
         }
     }
@@ -34,6 +35,14 @@ public sealed class FruP5ParadiseRegainedSettingsWindow
         if (ImGui.RadioButton("Dark##prwing", v == true)) Overrides.DarkFirst = true;
         ImGui.SameLine();
         if (ImGui.RadioButton("Light##prwing", v == false)) Overrides.DarkFirst = false;
+    }
+
+    private void DrawTowersOnly()
+    {
+        var v = Overrides.TowersOnly;
+        SettingsGrid.Row("Polarizing Strikes:");
+        if (ImGui.Checkbox("Skip##prstrikes", ref v)) Overrides.TowersOnly = v;
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip("End the run once the third tower resolves, before the line stacks.");
     }
 
     private void DrawSecondTower()

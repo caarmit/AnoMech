@@ -70,6 +70,7 @@ public sealed class FruP5ParadiseRegainedScenario : IScenario
             pandora?.SetRotation(MathF.PI);
             pandora?.SetTarget(world.Party.Get(PartyRole.MainTank), follow: false);
         });
+        if (state.TowersOnly) return;
 
         world.Events.Add(30.35f, () => pandora?.Cast(ActionId.PolarizingStrikes, animationLock: 2.1f));
         for (var round = 0; round < 4; round++)
