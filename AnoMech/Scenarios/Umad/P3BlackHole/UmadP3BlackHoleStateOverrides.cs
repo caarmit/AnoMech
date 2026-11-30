@@ -43,6 +43,7 @@ public sealed class UmadP3BlackHoleStateOverrides
     public PartyRole[]? StackTargets { get; set; }                    // in stack order
     public PartyRole? EdictTarget { get; set; }
     public bool SeatLinesInRoleOrder { get; set; }                    // false = roll; true = slot i holds PartyRole i, overriding the per-seat requests
+    public bool SkipToStomps { get; set; }
 
     // Defaults: MT solo-tanks Set 1 behind an invuln, Set 2 is shared MT-first.
     public ThunderIIIAssignment ThunderSet1 { get; set; } = ThunderIIIAssignment.MtInvulnsBoth;

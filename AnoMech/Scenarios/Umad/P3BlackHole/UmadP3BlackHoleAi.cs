@@ -9,15 +9,18 @@ using static AnoMech.Scenarios.Umad.UmadConstants;
 
 namespace AnoMech.Scenarios.Umad.P3BlackHole;
 
-public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder) : IScenarioAi<UmadP3BlackHoleState>
+public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder, bool lpdu = false) : IScenarioAi<UmadP3BlackHoleState>
 {
     public enum TetherOrder { DpsSupportAccretion, SupportDpsAccretion }
 
-    public string Name => tetherOrder switch
+    public string Name => (lpdu, tetherOrder) switch
     {
-        TetherOrder.SupportDpsAccretion => "Black Hole: S>D>A",
+        (true, _) => "[LPDU] D>S>A",
+        (false, TetherOrder.SupportDpsAccretion) => "Black Hole: S>D>A",
         _ => "Black Hole: D>S>A",
     };
+
+    public string? Group => lpdu ? "EU" : "NA";
 
     // The timeline below is written in D>S>A seats. S>D>A is the same choreography with the
     // three support seats and the three DPS seats trading places, line position kept; the two
@@ -467,7 +470,7 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder)
     {
         var mt = world.Party.Get(PartyRole.MainTank);
         if (mt is null) return;
-        var spot = state.KefkaPosition[kefkaIndex].Rotate(1).Apply(new Vector3(0f, 0f, -5f));
+        var spot = state.KefkaPosition[kefkaIndex].Rotate(lpdu ? -1 : 1).Apply(new Vector3(0f, 0f, -5f));
         mt.MoveTo(spot);
     }
 
@@ -680,19 +683,17 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder)
               .NaturalOrder()
               .ApplyPositions(state.KefkaPosition[4].Apply);
 
-    // First BlizzardIII spreads drop on the prepositioned spots; step out to the four
-    // intercardinal corners two-per-corner (supports north, DPS south, west pair vs east).
-    // The x=±10 seats are 7.5y from the nearer tower spot: Blizzard's r=6 puddle plus two
-    // seats' jitter ruled out the 6.5y a symmetric corner gave.
     private IAiMove StompBlizzardCorners() =>
-        AiMove.Create(
+        (lpdu
+            ? AiMove.Create(
+                  new(-8f, -10f), new(-10f, -9f), new(8f, -10f), new(10f, -9f),
+                  new(-8f, 10f), new(-10f, 9f), new(8f, 10f), new(10f, 9f))
+            : AiMove.Create(
                   new(-8f, -10f), new(8f, -10f), new(-10f, -9f), new(10f, -9f),
-                  new(-8f, 10f), new(8f, 10f), new(-10f, 9f), new(10f, 9f))
+                  new(-8f, 10f), new(8f, 10f), new(-10f, 9f), new(10f, 9f)))
               .NaturalOrder()
               .ApplyPositions(state.KefkaPosition[4].Apply);
 
-    // Second spread has dropped on the corners: the stacking group collapses to centre
-    // for the first knockback stack, the other group pairs onto the two towers.
     private IAiMove StompStackAndTowers()
     {
         var coords = new Vector2?[8];
@@ -701,19 +702,13 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder)
         return AiMove.Create(coords).NaturalOrder().ApplyPositions(state.KefkaPosition[4].Apply);
     }
 
-    // The swap is staggered by side because the west tower resolves ~1.3s before the east:
-    // the west pairs trade the moment the first stack and the west tower are done, the east
-    // pairs only once the east tower has resolved (StompSwapEast). Each half sends the old
-    // tower pair back to centre for the second stack and the old stack pair out to its tower.
-    private IAiMove StompSwapWest() => StompSwapHalf(0, 2, -StompTowerX);
-    private IAiMove StompSwapEast() => StompSwapHalf(1, 3, StompTowerX);
+    private IAiMove StompSwapWest() => lpdu ? StompSwapHalf(0, 1, -StompTowerX) : StompSwapHalf(0, 2, -StompTowerX);
+    private IAiMove StompSwapEast() => lpdu ? StompSwapHalf(2, 3, StompTowerX) : StompSwapHalf(1, 3, StompTowerX);
 
-    // pairA/pairB are the two group-array indices making up this side's pair; towerX is
-    // the tower they trade onto/off of.
     private IAiMove StompSwapHalf(int pairA, int pairB, float towerX)
     {
-        var newTower = SupportsStackFirst() ? SupportGroup : DpsGroup; // old stackers now soak
-        var newStack = SupportsStackFirst() ? DpsGroup : SupportGroup; // old soakers now stack
+        var newTower = SupportsStackFirst() ? SupportGroup : DpsGroup;
+        var newStack = SupportsStackFirst() ? DpsGroup : SupportGroup;
         var coords = new Vector2?[8];
         coords[newTower[pairA]] = new Vector2(towerX, -StompTowerPairGap);
         coords[newTower[pairB]] = new Vector2(towerX, StompTowerPairGap);
@@ -722,11 +717,12 @@ public sealed class UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder tetherOrder)
         return AiMove.Create(coords).NaturalOrder().ApplyPositions(state.KefkaPosition[4].Apply);
     }
 
-    private static void PlaceOnTowers(Vector2?[] coords, int[] group)
+    private void PlaceOnTowers(Vector2?[] coords, int[] group)
     {
-        coords[group[0]] = new Vector2(-StompTowerX, -StompTowerPairGap);
-        coords[group[2]] = new Vector2(-StompTowerX, StompTowerPairGap);
-        coords[group[1]] = new Vector2(StompTowerX, -StompTowerPairGap);
-        coords[group[3]] = new Vector2(StompTowerX, StompTowerPairGap);
+        var (w0, w1, e0, e1) = lpdu ? (0, 1, 2, 3) : (0, 2, 1, 3);
+        coords[group[w0]] = new Vector2(-StompTowerX, -StompTowerPairGap);
+        coords[group[w1]] = new Vector2(-StompTowerX, StompTowerPairGap);
+        coords[group[e0]] = new Vector2(StompTowerX, -StompTowerPairGap);
+        coords[group[e1]] = new Vector2(StompTowerX, StompTowerPairGap);
     }
 }

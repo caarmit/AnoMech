@@ -27,6 +27,8 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
     public bool SupportsMultiplayer => true;
 
     public void DrawSettings() => settingsWindow.Draw();
+    public bool HasSetupOptions => true;
+    public void DrawSetupOptions() => settingsWindow.DrawSkipToStomps();
     public bool HasPerPlayerSettings => true;
     public void DrawPerPlayerSettings() => settingsWindow.DrawPerPlayer();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -38,6 +40,7 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
     [
         new UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder.DpsSupportAccretion),
         new UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder.SupportDpsAccretion),
+        new UmadP3BlackHoleAi(UmadP3BlackHoleAi.TetherOrder.DpsSupportAccretion, lpdu: true),
     ];
 
     private UmadP3BlackHoleState state = null!;
@@ -95,12 +98,51 @@ public sealed class UmadP3BlackHoleScenario : IMultiplayerReplayable
         Run_Kefka_400040D6();
         Run_OtherDebuffs();
         Run_PlayerLockons();
+
+        if (state.SkipToStomps)
+            JumpToStomps();
+    }
+
+    private const float StompsEventsFrom = 138.9f;
+    private const float StompsStartTime = 136.0f;
+
+    private void JumpToStomps()
+    {
+        world.Events.DropBefore(StompsEventsFrom);
+        world.Events.Advance(StompsStartTime);
+        var kefkaPos = state.KefkaPosition[4].Apply(new Placement(Vector3.Zero, 0f));
+        kefka = world.SpawnEnemy(new EnemySpawnConfig(
+            BNpcBaseId: BNpcBaseId.KefkaP3, NameId: BNpcNameId.Kefka, Level: 100,
+            Targetable: false, EnemyList: EnemyListMode.Always, Visibility: SpawnVisibility.HiddenUntilShown,
+            LayoutId: BNpcLayoutId.KefkaP3,
+            Placement: kefkaPos));
+        world.Events.Add(0.1f, () =>
+        {
+            state.ScenarioObjects.Chaos?.AddStatus(StatusId.EpicVillain);
+            state.ScenarioObjects.Exdeath?.AddStatus(StatusId.FatedVillain);
+            state.ScenarioObjects.Chaos?.Follow(party.Get(PartyRole.MainTank));
+            state.ScenarioObjects.Exdeath?.Follow(party.Get(PartyRole.OffTank));
+        });
+        world.Events.Add(1.2f, () =>
+        {
+            kefka?.AddStatus(StatusId.Max, stacks: (ushort)506, overrideStacks: true);
+            kefka?.SetModelState((byte)0x05);
+            kefka?.SetPosition(kefkaPos);
+        });
+        world.Events.Add(1.4f, () => kefka?.PlayActionTimeline(TimelineId.KefkaP3Show));
+        world.Events.Add(2.2f, () => kefka?.SetModelState((byte)0x07));
     }
 
     // Fixed-time replays of the real director's messages with no dependency on this run's
     // rolls.
     public void RunInstanceEvents(SimWorld world)
     {
+        if (world.Events.Elapsed >= StompsStartTime)
+        {
+            world.Events.Add(145.43f - StompsStartTime, () => world.Map.DirectorUpdate(0x80000027U, 0x1EU, 0x2U, 0x1BDBU, 0x40004141U));
+            world.Events.Add(156.68f - StompsStartTime, () => world.Map.AddEffect(packetFlags: 0x00020001U, index: (byte)0x22));
+            return;
+        }
         // [5.88s] 33|800375D2|80000027|1B|02|1BDB|40004141|5fbef31e42584d90
         world.Events.Add(5.88f, () => world.Map.DirectorUpdate(0x80000027U, 0x1BU, 0x2U, 0x1BDBU, 0x40004141U));
         // [21.34s] 33|800375D2|80000027|1C|02|1BDB|40004141|e71e71b7e76b4bbe

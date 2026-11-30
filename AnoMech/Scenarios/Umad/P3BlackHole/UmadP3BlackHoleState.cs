@@ -35,6 +35,7 @@ public sealed class UmadP3BlackHoleState
     // Read by both the Ai (positioning) and the scenario (mitigation plan); both must agree.
     public ThunderIIIAssignment ThunderSet1 { get; }
     public ThunderIIIAssignment ThunderSet2 { get; }
+    public bool SkipToStomps { get; }
 
     // The seat the debug first-slap option aims at, and whether anyone asked for it.
     private readonly PartyRole subject;
@@ -53,6 +54,7 @@ public sealed class UmadP3BlackHoleState
         Roles = BuildRoles(party, overrides);
         ThunderSet1 = overrides.ThunderSet1;
         ThunderSet2 = overrides.ThunderSet2;
+        SkipToStomps = overrides.SkipToStomps;
 
         StackTargets = new RoleList(party, overrides.StackTargets ?? rng.Shuffle(rng.NextSupportRole(), rng.NextDpsRole()));
         EdictTargets = new RoleList(party, [overrides.EdictTarget ?? rng.NextRole(), rng.NextRole()]);

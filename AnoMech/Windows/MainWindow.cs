@@ -590,7 +590,7 @@ public unsafe class MainWindow : Window, IDisposable
     private void DrawSections(IScenario scenario, bool inSession, bool mpGuest)
     {
         // In a session the seat comes from the Party panel, so Setup can be left with nothing.
-        var hasSetup = !inSession || HasStratChoice(scenario) || HasWaymarkChoice(scenario);
+        var hasSetup = !inSession || HasStratChoice(scenario) || HasWaymarkChoice(scenario) || scenario.HasSetupOptions;
         if (hasSetup)
         {
             if (ImGui.TreeNodeEx("Setup###scenario-setup-v3",
@@ -601,6 +601,12 @@ public unsafe class MainWindow : Window, IDisposable
                     if (!inSession) DrawRoleSelector();
                     DrawStratSelector(mpGuest);
                     DrawWaymarkSelector();
+                    if (scenario.HasSetupOptions)
+                    {
+                        ImGui.BeginDisabled(mpGuest);
+                        scenario.DrawSetupOptions();
+                        ImGui.EndDisabled();
+                    }
                     SettingsGrid.End();
                 }
                 ImGui.TreePop();

@@ -92,6 +92,14 @@ public sealed class UmadP3BlackHoleSettingsWindow
         if (ImGui.RadioButton("No##accretion",   v == false)) Overrides.Accretion.Set(editingSeat, false);
     }
 
+    public void DrawSkipToStomps()
+    {
+        var v = Overrides.SkipToStomps;
+        SettingsGrid.Row("Black Holes:");
+        if (ImGui.Checkbox("Skip##bhblackholes", ref v)) Overrides.SkipToStomps = v;
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Skip the black hole sets and start right before Stomp a Mole.");
+    }
+
 #if DEBUG
     private void DrawFirstSlap()
     {

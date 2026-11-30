@@ -33,6 +33,9 @@ public interface IScenario : IWorldEventListener
     // The fight-wide rolls only: one setting the whole sim shares.
     void DrawSettings() { }
 
+    bool HasSetupOptions => false;
+    void DrawSetupOptions() { }
+
     // Mechanic roles a single player carries -- a Limit Cut number, an Accretion, a tether. Not
     // part of DrawSettings: these are per seat, and mixing them into the fight-wide panel is
     // what made them hard to read. Drawn in their own dialog instead.
