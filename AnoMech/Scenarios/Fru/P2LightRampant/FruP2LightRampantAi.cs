@@ -9,12 +9,24 @@ using static AnoMech.Scenarios.Fru.P2LightRampant.FruP2LightRampantState;
 
 namespace AnoMech.Scenarios.Fru.P2LightRampant;
 
-public sealed class FruP2LightRampantAi : IScenarioAi<FruP2LightRampantState>
+public enum FruP2LightRampantStrat
 {
-    public string Name => "NA · Conga";
-    public string Group => "NA";
+    NaConga,
+    EuLpdu,
+}
+
+public sealed class FruP2LightRampantAi(FruP2LightRampantStrat strat = FruP2LightRampantStrat.NaConga) : IScenarioAi<FruP2LightRampantState>
+{
+    public string Name => strat == FruP2LightRampantStrat.EuLpdu ? "EU · LPDU" : "NA · Conga";
+    public string Group => strat == FruP2LightRampantStrat.EuLpdu ? "EU" : "NA";
 
     private const float S = 1f / 2.358f;
+
+    private static readonly PartyRole[] EuPuddlePriority =
+    [
+        PartyRole.RegenHealer, PartyRole.ShieldHealer, PartyRole.MainTank, PartyRole.OffTank,
+        PartyRole.PhysRangedDps, PartyRole.CasterDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB,
+    ];
 
     private FruP2LightRampantState state = null!;
     private SimWorld world = null!;
@@ -24,10 +36,10 @@ public sealed class FruP2LightRampantAi : IScenarioAi<FruP2LightRampantState>
         state = stateParam;
         world = worldParam;
         var ai = new AiManager(world);
-        ai.Move(3f, () => ByRole(Preposition), arrivalTime: 8.75f);
-        ai.Move(9.75f, () => ByRole(role => state.BaitsHammer(role) ? Lineup(role) : null), arrivalTime: HammerSnapshotAt(0));
+        ai.Move(1f, () => ByRole(Preposition));
+        ai.Move(9.75f, () => ByRole(role => state.BaitsHammer(role) ? Lineup(role) : null), arrivalTime: HammerSnapshotAt(0) - 2f);
         ai.Move(10.75f, () => ByRole(role => state.BaitsHammer(role) ? null : Lineup(role)), arrivalTime: 12.3f);
-        ai.Move(12.3f, () => ByRole(role => state.BaitsHammer(role) ? null : Tower(state.Index(role))), jitter: 0f, arrivalTime: CursesAt);
+        ai.Move(12.3f, () => ByRole(role => state.BaitsHammer(role) ? null : TowerSpot(role)), jitter: 0f, arrivalTime: CursesAt);
         for (var wave = 0; wave < HammerWaves - 1; wave++)
         {
             var dropped = wave + 1;
@@ -38,8 +50,8 @@ public sealed class FruP2LightRampantAi : IScenarioAi<FruP2LightRampantState>
             arrivalTime: PowerfulLightAt);
         ai.Move(19.1f, () => ByRole(role => state.BaitsHammer(role) ? null : GroupSpot(role)), arrivalTime: 23.3f);
         ai.Move(23.3f, () => ByRole(role => state.BaitsHammer(role) ? null : Intermediate(role)), arrivalTime: PowerfulLightAt);
-        ai.Move(PowerfulLightAt + 0.05f, () => ByRole(role => OrbSafeSpot(role, first: true)), jitter: 0f, arrivalTime: 27.1f);
-        ai.Move(27.2f, () => ByRole(role => OrbSafeSpot(role, first: false)), jitter: 0f, arrivalTime: 30.1f);
+        ai.Move(PowerfulLightAt + 0.05f, () => ByRole(role => OrbSafeSpot(role, first: true)), jitter: 0f, arrivalTime: 26.2f);
+        ai.Move(27.2f, () => ByRole(role => OrbSafeSpot(role, first: false)), jitter: 0f, arrivalTime: 28.4f);
         ai.Move(30.15f, () => ByRole(role => Stacks(role) == 2 ? Vector3.Zero : MiddleWait(role)), arrivalTime: 33.8f);
         ai.Move(33.85f, () => ByRole(BanishSpot), arrivalTime: 37.1f);
         ai.Move(37.15f, () => ByRole(ClockSpot), arrivalTime: 45.9f);
@@ -48,6 +60,19 @@ public sealed class FruP2LightRampantAi : IScenarioAi<FruP2LightRampantState>
     private static float HammerSnapshotAt(int wave) => HammerAt(wave) - FruHolyPuddles.SnapshotBeforeHit;
 
     private int Stacks(PartyRole role) => world.Party.Get(role)?.FindStatus(StatusId.Lightsteeped)?.Stacks ?? 0;
+
+    private bool IsEuNorthPuddle(PartyRole role)
+    {
+        var a = state.Slot(6);
+        var b = state.Slot(7);
+        var northPuddle = Array.IndexOf(EuPuddlePriority, a) <= Array.IndexOf(EuPuddlePriority, b) ? a : b;
+        return role == northPuddle;
+    }
+
+    private bool NorthGroup(PartyRole role)
+        => strat == FruP2LightRampantStrat.EuLpdu && state.BaitsHammer(role)
+            ? !IsEuNorthPuddle(role)
+            : state.NorthGroup(role);
 
     private static Vector3 FromSim(float north, float east) => new(east * S, 0, -north * S);
 
@@ -63,20 +88,51 @@ public sealed class FruP2LightRampantAi : IScenarioAi<FruP2LightRampantState>
         _ => FromSim(-14.5f, -4.5f),
     };
 
-    private Vector3? Lineup(PartyRole role) => state.Index(role) switch
+    private Vector3? Lineup(PartyRole role)
     {
-        0 => FromSim(7, 13.7f),
-        1 => FromSim(16.1f, 0),
-        2 => FromSim(7, -13.7f),
-        3 => FromSim(-7, -13.7f),
-        4 => FromSim(-16.1f, 0),
-        5 => FromSim(-7, 13.7f),
-        6 => FromSim(0, -45),
-        _ => FromSim(0, 45),
-    };
+        if (strat == FruP2LightRampantStrat.EuLpdu && state.BaitsHammer(role))
+            return IsEuNorthPuddle(role) ? FromSim(21, 0) : FromSim(-21, 0);
+        return state.Index(role) switch
+        {
+            0 => FromSim(7, 13.7f),
+            1 => FromSim(16.1f, 0),
+            2 => FromSim(7, -13.7f),
+            3 => FromSim(-7, -13.7f),
+            4 => FromSim(-16.1f, 0),
+            5 => FromSim(-7, 13.7f),
+            6 => FromSim(0, -45),
+            _ => FromSim(0, 45),
+        };
+    }
+
+    private Vector3? TowerSpot(PartyRole role)
+    {
+        var index = state.Index(role);
+        if (strat != FruP2LightRampantStrat.EuLpdu) return Tower(index);
+        return index switch
+        {
+            0 => FromSim(22, -37),
+            1 => FromSim(-44, 0),
+            2 => FromSim(22, 37),
+            3 => FromSim(-22, -37),
+            4 => FromSim(44, 0),
+            _ => FromSim(-22, 37),
+        };
+    }
 
     private Vector3? HammerSpot(PartyRole role, int dropped)
     {
+        if (strat == FruP2LightRampantStrat.EuLpdu)
+        {
+            var euSpot = dropped switch
+            {
+                1 => FromSim(10, 12),
+                2 => FromSim(-5, 15),
+                3 => FromSim(-20, 15),
+                _ => FromSim(-35, 15),
+            };
+            return IsEuNorthPuddle(role) ? euSpot : -euSpot;
+        }
         var spot = dropped switch
         {
             1 => FromSim(0, -30),
@@ -87,19 +143,19 @@ public sealed class FruP2LightRampantAi : IScenarioAi<FruP2LightRampantState>
         return state.Index(role) == 6 ? spot : -spot;
     }
 
-    private Vector3? GroupSpot(PartyRole role) => FromSim(state.NorthGroup(role) ? 45 : -45, 0);
+    private Vector3? GroupSpot(PartyRole role) => FromSim(NorthGroup(role) ? 45 : -45, 0);
 
-    private Vector3? Intermediate(PartyRole role) => FromSim(43, 10.8f) * (state.NorthGroup(role) ? 1 : -1);
+    private Vector3? Intermediate(PartyRole role) => FromSim(43, 10.8f) * (NorthGroup(role) ? 1 : -1);
 
     private Vector3? OrbSafeSpot(PartyRole role, bool first)
     {
         var wideNorth = first == state.NorthOrbsFirst;
-        return state.NorthGroup(role)
+        return NorthGroup(role)
             ? FromSim(wideNorth ? 36.2f : 42, wideNorth ? 26.6f : 16.7f)
             : FromSim(wideNorth ? -42 : -36.2f, wideNorth ? -16.7f : -26.6f);
     }
 
-    private Vector3 MiddleWait(PartyRole role) => state.NorthGroup(role)
+    private Vector3 MiddleWait(PartyRole role) => NorthGroup(role)
         ? state.NorthOrbsFirst ? FromSim(16.1f, 0) : FromSim(7, 12)
         : state.NorthOrbsFirst ? FromSim(-7, -12) : FromSim(-16.1f, 0);
 
