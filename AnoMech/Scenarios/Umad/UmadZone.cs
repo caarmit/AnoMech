@@ -82,5 +82,16 @@ public sealed class UmadZone : IZone
             new(WaymarkSlot.Three, new Vector3( 12, 0,  12)),
             new(WaymarkSlot.Four,  new Vector3(-12, 0,  12)),
         ]),
+        new WaymarkLayout("22.5° Circle",
+        [
+            new(WaymarkSlot.A,     new Vector3(  4.21f,  0, -10.163f)),
+            new(WaymarkSlot.B,     new Vector3( 10.163f, 0,   4.21f )),
+            new(WaymarkSlot.C,     new Vector3( -4.21f,  0,  10.163f)),
+            new(WaymarkSlot.D,     new Vector3(-10.163f, 0,  -4.21f )),
+            new(WaymarkSlot.One,   new Vector3( -4.21f,  0, -10.163f)),
+            new(WaymarkSlot.Two,   new Vector3( 10.163f, 0,  -4.21f )),
+            new(WaymarkSlot.Three, new Vector3(  4.21f,  0,  10.163f)),
+            new(WaymarkSlot.Four,  new Vector3(-10.163f, 0,   4.21f )),
+        ]),
     ];
 }
