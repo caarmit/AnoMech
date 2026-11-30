@@ -58,8 +58,8 @@ public sealed class UmadP2ForsakenLpduBuddiesAiHelper
         // it, so it gets the real two-step: gather between the last towers, then relocate once the
         // castbar starts. The boss's facing locks at its Face() call, so moving during the cast is
         // what makes Future's End safe; Past's End's second move is a same-spot no-op.
-        ai.Move(96.45f, BetweenLastTowers(), arrivalTime: 98f);
-        ai.Move(101.16f, AllThingsEndsBait(3, 7), arrivalTime: 105f);
+        ai.Move(96.45f, GatherNorth(), arrivalTime: 98f);
+        ai.Move(101.16f, LastEndBaitNorth(), arrivalTime: 105f);
     }
 
     // Future's End sits opposite the upcoming towers, Past's End between them, both on the
@@ -77,11 +77,17 @@ public sealed class UmadP2ForsakenLpduBuddiesAiHelper
                            .ApplyPositions(state.NewNorthAt(northIndex).Apply);
     }
 
-    // Occurrence 3's first leg: both variants start between the towers.
-    private Func<IAiMove> BetweenLastTowers()
+    private Func<IAiMove> GatherNorth()
     {
         return () => AiMove.All(new(0, -PastMeleeFromCenter))
-                           .ApplyPositions(state.NewNorthAt(7).Apply);
+                           .ApplyPositions(Direction.N.Apply);
+    }
+
+    private Func<IAiMove> LastEndBaitNorth()
+    {
+        var distance = state.EndAttacks[3] == EndAttack.PastsEnd ? -PastMeleeFromCenter : FutureMeleeFromCenter;
+        return () => AiMove.All(new(0, distance))
+                           .ApplyPositions(Direction.N.Apply);
     }
 
     private void Init()
@@ -232,6 +238,30 @@ public sealed class UmadP2ForsakenLpduBuddiesAiHelper
         new(3.5f, 4.9f),   // clone bait1
         new(-3.5f, 4.9f),  // clone bait2
         new(-10.5f, 0f)  // cone bait2
+    ];
+
+    public static readonly Vector2?[] Circle225Odd =
+    [
+        new(4.8f, -4.4f),
+        new(3.3f, -8.4f),
+        new(-2.9f, -7.3f),
+        new(-7.7f, -2.6f),
+        new(4.21f, -10.163f),
+        new(1.5f, -2.7f),
+        new(-1.6f, -8.3f),
+        new(-1.6f, -8.3f)
+    ];
+
+    public static readonly Vector2?[] Circle225Even =
+    [
+        new(4.8f, -2.2f),
+        new(4.56f, -9.08f),
+        new(-4.8f, -2.2f),
+        new(-4.56f, -9.08f),
+        new(10.163f, -4.21f),
+        new(3.5f, 4.9f),
+        new(-3.5f, 4.9f),
+        new(-10.163f, -4.21f)
     ];
 
     // --- Reorder behavior ---
