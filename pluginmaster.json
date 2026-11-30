@@ -3,7 +3,7 @@
     "Author": "Anomek, caarmit",
     "Name": "AnoMech",
     "InternalName": "AnoMech",
-    "AssemblyVersion": "0.5.2.0",
+    "AssemblyVersion": "0.5.2.1",
     "MinimumDalamudVersion": "15.0.3.5",
     "Description": "Spawns fake party members and bosses client-side so you can practice raid mechanics without a full party.",
     "ApplicableVersion": "any",
@@ -32,6 +32,6 @@
     "DownloadLinkUpdate": "https://github.com/caarmit/AnoMech/releases/latest/download/latest.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "LastUpdate": "1793989008"
+    "LastUpdate": "1796072598"
   }
 ]
