@@ -5,6 +5,7 @@ using AnoMech.Core.EnemyActions;
 using AnoMech.Core.Game;
 using AnoMech.Core.Game.Ai;
 using AnoMech.Core.Game.Party;
+using AnoMech.Core.Scenarios;
 using AnoMech.Core.SimObjects;
 using static AnoMech.Scenarios.Fru.FruConstants;
 using static AnoMech.Scenarios.Fru.P5FulgentBlade.FruP5FulgentBladeState;
@@ -21,7 +22,7 @@ public sealed class FruP5FulgentBladeScenario : IScenario
     public IPhase Phase => FruZone.P5;
     public bool SupportsSolo => true;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP5FulgentBladeAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP5FulgentBladeAi(), new FruP5FulgentBladeJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

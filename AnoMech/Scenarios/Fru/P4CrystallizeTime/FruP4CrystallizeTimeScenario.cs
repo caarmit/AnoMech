@@ -7,6 +7,7 @@ using AnoMech.Core.Game;
 using AnoMech.Core.Game.Ai;
 using AnoMech.Core.Game.Party;
 using AnoMech.Core.Native.Interfaces;
+using AnoMech.Core.Scenarios;
 using AnoMech.Core.SimObjects;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using static AnoMech.Scenarios.Fru.FruConstants;
@@ -21,7 +22,7 @@ public sealed class FruP4CrystallizeTimeScenario : IScenario
     public IPhase Phase => FruZone.P4;
 
     public IReadOnlyList<IScenarioAi> AiStrats => strats;
-    private readonly IReadOnlyList<IScenarioAi> strats = [new FruP4CrystallizeTimeAi()];
+    private readonly IReadOnlyList<IScenarioAi> strats = [new FruP4CrystallizeTimeAi(), new FruP4CrystallizeTimeJpAi()];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;
@@ -42,7 +43,7 @@ public sealed class FruP4CrystallizeTimeScenario : IScenario
     private static readonly uint[] FragmentSurvives =
     [
         ActionId.CrystallizeTimeOracle, ActionId.Maelstrom, ActionId.TidalLightFirst, ActionId.TidalLightRest, ActionId.Quietus,
-        ActionId.HallowedWingsKnockback,
+        ActionId.HallowedWingsKnockback, ActionId.EdgeOfOblivion,
     ];
 
     private SimWorld world = null!;

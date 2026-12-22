@@ -80,7 +80,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             GameNatives.Install();
             opcodeUpdater = new OpcodeUpdater();
             Game = new Game();
-            Practice = new PracticeLoop(Game);
+            Practice = new PracticeLoop(Game) { AutoDisableAutoRestart = Config.AutoDisableAutoRestart };
             Multiplayer = new MultiplayerManager();
             Runs = new RunController(Game, Multiplayer);
             if (Config.EnableUserActions) Natives.UserActions.Enable();
@@ -128,6 +128,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             ModelContainerPointers.Initialize();
             PacketDispatcherPointers.Initialize();
             ResolvedStringPointers.Initialize();
+            TerritoryResidentPointers.Initialize();
 
             Log.Information($"===A cool log message from {PluginInterface.Manifest.Name}===");
             // The diagnostic log's own header is written before any hook exists, so it alone

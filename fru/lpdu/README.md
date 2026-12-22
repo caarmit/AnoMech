@@ -8,14 +8,14 @@ Use the **Inner Circle** waymark preset in [FruZone.cs](../../AnoMech/Scenarios/
 
 | Scenario | Current `AiStrats` | LPDU status | Spec |
 |---|---|---|---|
-| **P2 · Diamond Dust** | `NA · Partner Swap` | **Missing LPDU** — verify clocks, swap rule, KB octants, Holy rotation & slides | [p2-diamond-dust.md](p2-diamond-dust.md) |
-| **P2 · Light Rampant** | `NA · Conga`, `EU · LPDU` | **Implemented** — audit Banish pairs/clocks & add EU unit tests | [p2-light-rampant.md](p2-light-rampant.md) |
-| **P3 · Ultimate Relativity** | `NA`, `EU · LPDU` | **Implemented** (`NW < H1 MT OT H2 > NE`, `SW < R1 M1 M2 R2 > SE`, Ice mid-stack) | — |
-| **P3 · Apocalypse** | `NA priority / static spreads / OT bait`, `LPDU permaswap` | **Implemented** — audit Darkest Dance tank bait & add EU unit tests | [p3-apocalypse.md](p3-apocalypse.md) |
-| **P4 · Darklit Dragonsong** | `NA`, `NA · you take Somber Dance` | **Missing LPDU** — distinct lineup, Healer-plants-North graph solve, 4-4 vs 7-1 Akh Morn | [p4-darklit-dragonsong.md](p4-darklit-dragonsong.md) |
-| **P4 · Crystallize Time** | `NA priority / 7-1 Akh Morn (MT solo)` | **Missing LPDU** — Fast Dragons & cleanses match; add LPDU Sprint/Rewind/4-4 Akh Morn option | [p4-crystallize-time.md](p4-crystallize-time.md) |
+| **P2 · Diamond Dust** | `NA · Partner Swap`, `JP · Mana` | **Missing LPDU** — verify clocks, swap rule, KB octants, Holy rotation & slides | [p2-diamond-dust.md](p2-diamond-dust.md) |
+| **P2 · Light Rampant** | `NA · Conga`, `EU · LPDU`, `JP · Mana` | **Implemented** — audit Banish pairs/clocks & add EU unit tests | [p2-light-rampant.md](p2-light-rampant.md) |
+| **P3 · Ultimate Relativity** | `NA`, `EU · LPDU`, `JP · Mana` | **Implemented** (`NW < H1 MT OT H2 > NE`, `SW < R1 M1 M2 R2 > SE`, Ice mid-stack) | — |
+| **P3 · Apocalypse** | `NA priority / static spreads / OT bait`, `LPDU permaswap`, `JP · Mana` | **Implemented** — audit Darkest Dance tank bait & add EU unit tests | [p3-apocalypse.md](p3-apocalypse.md) |
+| **P4 · Darklit Dragonsong** | `NA`, `NA · you take Somber Dance`, `JP · Mana` | **Missing LPDU** — distinct lineup, Healer-plants-North graph solve, 4-4 vs 7-1 Akh Morn | [p4-darklit-dragonsong.md](p4-darklit-dragonsong.md) |
+| **P4 · Crystallize Time** | `NA priority / 7-1 Akh Morn (MT solo)`, `JP · Mana` | **Missing LPDU** — Fast Dragons & cleanses match; add LPDU Sprint/Rewind/4-4 Akh Morn option | [p4-crystallize-time.md](p4-crystallize-time.md) |
 | **P5 · Fulgent Blade** | `Standard` | **Matches LPDU** — G1 left / G2 right Akh Morn already matches; optional `EU` labeling | [p5-fulgent-blade.md](p5-fulgent-blade.md) |
-| **P5 · Paradise Regained** | `H first / M1-R1 NW / M2-R2 NE; lines T-M-R-H` | **Matches LPDU** — Towers & Polarising Strikes already match; optional `EU` labeling & audit | [p5-paradise-regained.md](p5-paradise-regained.md) |
+| **P5 · Paradise Regained** | `H first / M1-R1 NW / M2-R2 NE; lines T-M-R-H`, `JP · Mana` | **Matches LPDU** — Towers & Polarising Strikes already match; optional `EU` labeling & audit | [p5-paradise-regained.md](p5-paradise-regained.md) |
 
 ## Suggested implementation order
 

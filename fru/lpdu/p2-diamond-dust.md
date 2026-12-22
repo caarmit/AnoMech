@@ -1,29 +1,29 @@
 # P2 · Diamond Dust (LPDU)
 
-- **Code:** [FruP2DiamondDustAi.cs](../../AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustAi.cs) · [FruP2DiamondDustScenario.cs](../../AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustScenario.cs) · [FruP2DiamondDustState.cs](../../AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustState.cs)
+- **Code:** [FruP2DiamondDustAi.cs](../../AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustAi.cs) · [FruP2DiamondDustScenario.cs](../../AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustScenario.cs) · [FruP2DiamondDustRolls.cs](../../AnoMech/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustRolls.cs)
 - **Tests:** [FruP2DiamondDustScenarioTests.cs](../../tests/AnoMech.Tests/Scenarios/Fru/P2DiamondDust/FruP2DiamondDustScenarioTests.cs)
 - **LPDU reference:** Diamond Dust & Mirrors Raidplan (`https://raidplan.io/plan/VDACL8AfJQ485AxD`, linked from `yass-xiv.co.uk`; not pictured on the compact LPDU FRU Cheatsheet v0.5).
-- **Status:** Missing LPDU strat (`AiStrats` currently only has `NA · Partner Swap`).
+- **Status:** Missing LPDU strat (`AiStrats` currently has `NA · Partner Swap` and `JP · Mana`).
 
 ## What the scenario simulates (timeline)
 
-All mechanics are already modeled in `FruP2DiamondDustScenario` and `FruP2DiamondDustState`:
+All mechanics are already modeled in `FruP2DiamondDustScenario` and `FruP2DiamondDustRolls`:
 
-| Time | Event | State inputs |
+| Time | Event | Roll inputs |
 |---|---|---|
-| `14.65s` | Wave 0 icicles (`FirstIcicle`, `+4`) | `FirstIcicle` (`0..3`, octants CW from N) |
-| `14.95s` | `AxeKick` (out) or `ScytheKick` (in) | `Axe` (`bool`) |
-| `15.13s` | 4× `FrigidStone` lockons | `SupportsMarked` (`bool`: all 4 supports or all 4 DPS) |
+| `14.65s` | Wave 0 icicles (`FirstIcicle`, `+4`) | `FirstIcicle` (`Direction`, `0..3` octants CW from N) |
+| `14.95s` | `AxeKick` (out) or `ScytheKick` (in) | `Kick` (`Axe` / `Scythe`) |
+| `15.13s` | 4× `FrigidStone` lockons | `FrigidStones` (`RoleGroup`: Supports or DPS) |
 | `18.70s` | Wave 1 icicles (`+1, +3, +5, +7`) | — |
 | `21.70s` | `HouseOfLight` cones on **4 closest players** to `(0, 0)` | — |
 | `22.70s` | Wave 2 icicles (`+2, +6`) | — |
 | `23.30s` | `FrigidStone` drops → `25.33s` `FrigidNeedles` (5y circle + 8-way 5y-wide star) | — |
-| `24.48s` | Frozen Mirror dashes to `MirrorPosition` (`radius 10`) | `MirrorOctant` (`0..7`) |
+| `24.48s` | Frozen Mirror dashes to `MirrorPosition` (`radius 10`) | `Mirror` (`Direction`, `0..7`) |
 | `27.60s` | `HeavenlyStrike` knockback from center | — |
 | `31.70s–36.40s` | 4× `SinboundHoly` on `RegenHealer` & `ShieldHealer` (`1.57s` apart), each leaving a 6y bleeding puddle (`10.86s` fade) | — |
-| `40.05s` | `ShiningArmor` gaze from `GazePosition` (`radius 20`) | `GazeOctant` (`0..7`) |
+| `40.05s` | `ShiningArmor` gaze from `GazePosition` (`radius 20`) | `Gaze` (`Direction`, `0..7`) |
 | `40.17s–52.45s` | `ThinIce` slippery floor (`SlideDistance = 32f`, `1s` slide) | — |
-| `43.00s` / `48.65s` | `TwinStillness` (front→back) or `TwinSilence` (back→front) from Mirror | `Stillness` (`bool`) |
+| `43.00s` / `48.65s` | `TwinStillness` (front→back) or `TwinSilence` (back→front) from Mirror | `Twin` (`Stillness` / `Silence`) |
 
 ## Current NA AI behavior
 
