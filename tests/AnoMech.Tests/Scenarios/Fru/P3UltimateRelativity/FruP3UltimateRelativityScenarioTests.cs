@@ -1,3 +1,4 @@
+using System.Numerics;
 using AnoMech.Core.Game.Party;
 using AnoMech.Scenarios;
 using AnoMech.Scenarios.Fru.P3UltimateRelativity;
@@ -101,4 +102,152 @@ public class FruP3UltimateRelativityScenarioTests
         => Relativity(OffTank)
             .TeleportAt(59f, to: new(0, -12))
             .ShouldKill(ActionId.ShellCrusher, AllBut(OffTank));
+
+    [TestCase(RegenHealer, MainTank)]
+    [TestCase(MainTank, OffTank)]
+    [TestCase(OffTank, ShieldHealer)]
+    [TestCase(RegenHealer, ShieldHealer)]
+    public void LpduLongSupportPriorityPutsHigherRoleNorthwest(PartyRole west, PartyRole east)
+    {
+        var others = new[] { RegenHealer, MainTank, OffTank, ShieldHealer }.Except([west, east]).ToArray();
+        Vector3 westPos = default, eastPos = default;
+        var run = ScenarioRun.Execute(typeof(FruP3UltimateRelativityScenario), strat: 1, seed: 1, new ScenarioRunOptions
+        {
+            Overrides = o =>
+            {
+                var ov = (FruP3UltimateRelativityStateOverrides)o;
+                ov.Debuffs = new Dictionary<PartyRole, RelativityDebuff>
+                {
+                    [MeleeDpsA] = RelativityDebuff.ShortDps,
+                    [MeleeDpsB] = RelativityDebuff.ShortDps,
+                    [PhysRangedDps] = RelativityDebuff.MediumDps,
+                    [CasterDps] = RelativityDebuff.LongDps,
+                    [others[0]] = RelativityDebuff.ShortSupport,
+                    [others[1]] = RelativityDebuff.MediumSupport,
+                    [west] = RelativityDebuff.LongSupport,
+                    [east] = RelativityDebuff.LongSupport,
+                };
+                ov.DpsIce = true;
+                ov.North = 0;
+                ov.ClockwiseMask = 0;
+            },
+            Probe = p =>
+            {
+                if (!p.Crossed(42.7f)) return;
+                westPos = p.Member(west)!.Position;
+                eastPos = p.Member(east)!.Position;
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        Assert.That(westPos.X, Is.LessThan(-5f));
+        Assert.That(westPos.Z, Is.LessThan(-5f));
+        Assert.That(eastPos.X, Is.GreaterThan(5f));
+        Assert.That(eastPos.Z, Is.LessThan(-5f));
+    }
+
+    [TestCase(PhysRangedDps, MeleeDpsA)]
+    [TestCase(MeleeDpsA, MeleeDpsB)]
+    [TestCase(MeleeDpsB, CasterDps)]
+    [TestCase(PhysRangedDps, CasterDps)]
+    public void LpduShortDpsPriorityPutsHigherRoleSouthwest(PartyRole west, PartyRole east)
+    {
+        var others = new[] { PhysRangedDps, MeleeDpsA, MeleeDpsB, CasterDps }.Except([west, east]).ToArray();
+        Vector3 westPos = default, eastPos = default;
+        var run = ScenarioRun.Execute(typeof(FruP3UltimateRelativityScenario), strat: 1, seed: 1, new ScenarioRunOptions
+        {
+            Overrides = o =>
+            {
+                var ov = (FruP3UltimateRelativityStateOverrides)o;
+                ov.Debuffs = new Dictionary<PartyRole, RelativityDebuff>
+                {
+                    [west] = RelativityDebuff.ShortDps,
+                    [east] = RelativityDebuff.ShortDps,
+                    [others[0]] = RelativityDebuff.MediumDps,
+                    [others[1]] = RelativityDebuff.LongDps,
+                    [MainTank] = RelativityDebuff.ShortSupport,
+                    [OffTank] = RelativityDebuff.MediumSupport,
+                    [RegenHealer] = RelativityDebuff.LongSupport,
+                    [ShieldHealer] = RelativityDebuff.LongSupport,
+                };
+                ov.DpsIce = true;
+                ov.North = 0;
+                ov.ClockwiseMask = 0;
+            },
+            Probe = p =>
+            {
+                if (!p.Crossed(22.7f)) return;
+                westPos = p.Member(west)!.Position;
+                eastPos = p.Member(east)!.Position;
+            },
+        });
+        Assert.That(run.Passed, Is.True, run.ToString);
+        Assert.That(westPos.X, Is.LessThan(-5f));
+        Assert.That(westPos.Z, Is.GreaterThan(5f));
+        Assert.That(eastPos.X, Is.GreaterThan(5f));
+        Assert.That(eastPos.Z, Is.GreaterThan(5f));
+    }
+
+    [Test]
+    public void LpduIceHolderStacksMidDuringNonIceFireWaves()
+    {
+        Vector3 supportIceWave0 = default, supportIceReturn = default;
+        var supportIceRun = ScenarioRun.Execute(typeof(FruP3UltimateRelativityScenario), strat: 1, seed: 1, new ScenarioRunOptions
+        {
+            Overrides = o =>
+            {
+                var ov = (FruP3UltimateRelativityStateOverrides)o;
+                ov.Debuffs = new Dictionary<PartyRole, RelativityDebuff>
+                {
+                    [MeleeDpsA] = RelativityDebuff.ShortDps,
+                    [MeleeDpsB] = RelativityDebuff.ShortDps,
+                    [PhysRangedDps] = RelativityDebuff.MediumDps,
+                    [CasterDps] = RelativityDebuff.LongDps,
+                    [MainTank] = RelativityDebuff.ShortSupport,
+                    [OffTank] = RelativityDebuff.MediumSupport,
+                    [RegenHealer] = RelativityDebuff.LongSupport,
+                    [ShieldHealer] = RelativityDebuff.LongSupport,
+                };
+                ov.DpsIce = false;
+                ov.North = 0;
+                ov.ClockwiseMask = 0;
+            },
+            Probe = p =>
+            {
+                if (p.Crossed(22.7f)) supportIceWave0 = p.Member(MainTank)!.Position;
+                if (p.Crossed(27.7f)) supportIceReturn = p.Member(MainTank)!.Position;
+            },
+        });
+        Assert.That(supportIceRun.Passed, Is.True, supportIceRun.ToString);
+        Assert.That(supportIceWave0.Length(), Is.LessThan(3f));
+        Assert.That(supportIceReturn.Z, Is.LessThan(-6f));
+
+        Vector3 dpsIceWave2 = default;
+        var dpsIceRun = ScenarioRun.Execute(typeof(FruP3UltimateRelativityScenario), strat: 1, seed: 1, new ScenarioRunOptions
+        {
+            Overrides = o =>
+            {
+                var ov = (FruP3UltimateRelativityStateOverrides)o;
+                ov.Debuffs = new Dictionary<PartyRole, RelativityDebuff>
+                {
+                    [MeleeDpsA] = RelativityDebuff.ShortDps,
+                    [MeleeDpsB] = RelativityDebuff.ShortDps,
+                    [PhysRangedDps] = RelativityDebuff.MediumDps,
+                    [CasterDps] = RelativityDebuff.LongDps,
+                    [MainTank] = RelativityDebuff.ShortSupport,
+                    [OffTank] = RelativityDebuff.MediumSupport,
+                    [RegenHealer] = RelativityDebuff.LongSupport,
+                    [ShieldHealer] = RelativityDebuff.LongSupport,
+                };
+                ov.DpsIce = true;
+                ov.North = 0;
+                ov.ClockwiseMask = 0;
+            },
+            Probe = p =>
+            {
+                if (p.Crossed(42.7f)) dpsIceWave2 = p.Member(CasterDps)!.Position;
+            },
+        });
+        Assert.That(dpsIceRun.Passed, Is.True, dpsIceRun.ToString);
+        Assert.That(dpsIceWave2.Length(), Is.LessThan(3f));
+    }
 }

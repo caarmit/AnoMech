@@ -18,7 +18,11 @@ public sealed class FruP3UltimateRelativityScenario : IScenario
     public string Name => "Ultimate Relativity";
     public IPhase Phase => FruZone.P3;
 
-    public IReadOnlyList<IScenarioAi> AiStrats => [new FruP3UltimateRelativityAi()];
+    public IReadOnlyList<IScenarioAi> AiStrats =>
+    [
+        new FruP3UltimateRelativityAi(FruP3UltimateRelativityStrat.Na),
+        new FruP3UltimateRelativityAi(FruP3UltimateRelativityStrat.EuLpdu),
+    ];
 
     public void DrawSettings() => settingsWindow.Draw();
     public object SettingsOverrides => settingsWindow.Overrides;

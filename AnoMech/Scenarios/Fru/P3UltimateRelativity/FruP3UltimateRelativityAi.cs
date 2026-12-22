@@ -8,15 +8,26 @@ using static AnoMech.Scenarios.Fru.P3UltimateRelativity.FruP3UltimateRelativityS
 
 namespace AnoMech.Scenarios.Fru.P3UltimateRelativity;
 
-public sealed class FruP3UltimateRelativityAi : IScenarioAi<FruP3UltimateRelativityState>
+public enum FruP3UltimateRelativityStrat
 {
-    public string Name => "NA";
-    public string Group => "NA";
+    Na,
+    EuLpdu,
+}
+
+public sealed class FruP3UltimateRelativityAi(FruP3UltimateRelativityStrat strat = FruP3UltimateRelativityStrat.Na) : IScenarioAi<FruP3UltimateRelativityState>
+{
+    public string Name => strat == FruP3UltimateRelativityStrat.EuLpdu ? "EU · LPDU" : "NA";
+    public string Group => strat == FruP3UltimateRelativityStrat.EuLpdu ? "EU" : "NA";
 
     private const float S = 1f / 2.358f;
 
-    private static readonly PartyRole[] DpsPriority = [PartyRole.CasterDps, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
-    private static readonly PartyRole[] SupportPriority = [PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank];
+    private static readonly PartyRole[] NaDpsPriority = [PartyRole.CasterDps, PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB];
+    private static readonly PartyRole[] NaSupportPriority = [PartyRole.ShieldHealer, PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank];
+    private static readonly PartyRole[] LpduDpsPriority = [PartyRole.PhysRangedDps, PartyRole.MeleeDpsA, PartyRole.MeleeDpsB, PartyRole.CasterDps];
+    private static readonly PartyRole[] LpduSupportPriority = [PartyRole.RegenHealer, PartyRole.MainTank, PartyRole.OffTank, PartyRole.ShieldHealer];
+
+    private PartyRole[] DpsPriority => strat == FruP3UltimateRelativityStrat.EuLpdu ? LpduDpsPriority : NaDpsPriority;
+    private PartyRole[] SupportPriority => strat == FruP3UltimateRelativityStrat.EuLpdu ? LpduSupportPriority : NaSupportPriority;
 
     private FruP3UltimateRelativityState state = null!;
 
@@ -84,6 +95,8 @@ public sealed class FruP3UltimateRelativityAi : IScenarioAi<FruP3UltimateRelativ
 
     private Vector3? FireSpot(PartyRole role, int wave, bool intermediate = false)
     {
+        if (strat == FruP3UltimateRelativityStrat.EuLpdu)
+            return At(role, state.HasFire(role, wave) ? (intermediate ? 20.5f : 32.5f) * S : 3f * S);
         var fireWave = FruP3UltimateRelativityState.FireWave(state.Debuff(role));
         if (wave == 0 && state.Debuff(role) == RelativityDebuff.ShortSupport && !state.DpsIce) return At(role, 20.5f * S);
         return At(role, fireWave == wave ? (intermediate ? 20.5f : 32.5f) * S : 3f * S);
