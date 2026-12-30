@@ -1,0 +1,66 @@
+{
+  "scenario": "UmadP5ExaflaresScenario",
+  "strat": "Spread",
+  "sources": [
+    {
+      "label": "WTFDIG (kefkabin), MIT",
+      "url": "https://github.com/mczub/wtfdig/tree/aa79375/src/routes/ultimates/umad"
+    },
+    {
+      "label": "NAUR Kefkabin - Strat: Static Forsaken Null (Raidplan)",
+      "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0"
+    },
+    {
+      "label": "NAUR Kefkabin - Stray Apocalypse (P5 exaflares) dodge mini guide",
+      "url": "https://www.youtube.com/watch?v=WFGmri3-5VA"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP5ExaflaresAi",
+        "time": 0.1,
+        "line": 205
+      },
+      "title": "Fan out around Kefka",
+      "cue": "Kefka appears",
+      "rule": "Spread into the melee ring around Kefka, each on your own angle so nobody stacks.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP5ExaflaresAi",
+        "from": 2,
+        "to": 17.666668,
+        "line": 175
+      },
+      "title": "Dodge each exaflare wave",
+      "cue": "The next lines of exaflares appear",
+      "rule": "Before each wave hits, move straight across its lines into a safe lane, without drifting along them into the wave before it. Tanks and melee take the safe spot closest to Kefka; healers and ranged go only to the nearest lane and leave about 6m to each other. Spread out fully once the last wave is through.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "3wODYtApXBtYAdu0",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "UmadP5ExaflaresAi@0.1": 18,
+      "UmadP5ExaflaresAi@2-17.67": 18
+    },
+    "exampleSeed": 1,
+    "residual": 0,
+    "pages": [19]
+  },
+  "draft": true
+}

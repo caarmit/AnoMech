@@ -1,0 +1,56 @@
+{
+  "scenario": "M9sFlailsScenario",
+  "strat": "Toxic / Hector",
+  "sources": [
+    {
+      "label": "Toxic Friends - whole fight",
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7"
+    },
+    {
+      "label": "WTFDIG - Toxic",
+      "url": "https://wtfdig.info/74/m9s#toxic"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M9sFlailsAi",
+        "time": 0.5,
+        "line": 33
+      },
+      "title": "Flails and Doornail, three rounds",
+      "cue": "Sadistic Screech, the arena becomes a corridor",
+      "rule": "Start just south of the centre. Three rounds follow: dodge the saws, stay out of the red circle, then kill the Doornail that appears in it before the next round goes off. Its puddle keeps growing.",
+      "roles": {
+        "MainTank": {
+          "rule": "Start just south of the centre. Three rounds follow: each time soak the north tower while dodging the saws, then break the flail it leaves. The party handles the Doornail."
+        },
+        "OffTank": {
+          "rule": "Start just south of the centre. Three rounds follow: each time soak the south tower while dodging the saws, then break the flail it leaves. The party handles the Doornail."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "c2L5iJfuYIWXk1v7",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M9sFlailsAi@0.5": 8
+    },
+    "exampleSeed": 1,
+    "residual": 4.0,
+    "pages": [8, 9]
+  },
+  "draft": true
+}

@@ -10,4 +10,7 @@ FFXIV-RaidsRewritten-Reference.md
 *.user
 __pycache__
 /tools/.venv/
+logdalamud
 TestResults/
+/AsuMech.Relay.Host/recordings.env
+/AsuMech.Relay.Host/recordings/

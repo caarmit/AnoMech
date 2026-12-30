@@ -1,0 +1,108 @@
+{
+  "scenario": "TopP2PartySynergyScenario",
+  "strat": "LPDU",
+  "sources": [
+    {
+      "label": "LPDU - P2: Omega-M and Omega-F (Toolbox)",
+      "url": "https://ff14.toolboxgaming.space/?id=502396712985961\u0026preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 1,
+        "line": 18
+      },
+      "title": "Line up in light parties",
+      "cue": "Omega-M and Omega-F start Party Synergy",
+      "rule": "Stand in two columns: MT, H1, M1 and R1 west, OT, H2, M2 and R2 east, north to south in that order. Your column is your side unless your partner is in it too.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 11,
+        "line": 19
+      },
+      "title": "First dodge: read both weapons",
+      "cue": "The Omega clones appear and draw their weapons",
+      "rule": "Read both clones and stack in the gap on the diagonal between them. Omega-F with legs: 2.5m from the middle, on her side if Omega-M has the sword, on his side if he has the shield. Omega-F with the staff: always on Omega-M\u0027s side, 10m out if he has the shield, 17m out if he has the sword.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 16,
+        "line": 20
+      },
+      "title": "Spread by symbol, the eye is north",
+      "cue": "The first attack goes off",
+      "rule": "Treat the eye as north and make four rows by symbol, Cross nearest the eye, then Square, Circle, Triangle, 11m out on each side of the eye\u0027s beam. Of each pair, MT, H1, M1 and R1 go west and the others east; if both of a pair are in one light party, the one earlier in MT, H1, M1, R1, R2, M2, H2, OT goes west. With the far glitch the east side stands in the opposite order (Triangle, Circle, Square, Cross), and the two middle rows go out to the wall.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 23,
+        "line": 21
+      },
+      "title": "Set up the knockback",
+      "cue": "Optimized Fire III hits; two stack markers appear",
+      "rule": "Omega-F is in the middle: treat the side with the three Omega-Ms standing side by side as north. The west side stands 2m west of the centre. The east side stands 2m south with the mid glitch, or 2.5m east with the far glitch. If both stack markers are on one side, the one farther from the eye swaps sides with their tether partner.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP2PartySynergyLpduAi",
+        "time": 30,
+        "line": 22
+      },
+      "title": "Stack where you were knocked",
+      "cue": "Discharger knocks you back",
+      "rule": "Stay with your group for the stack. Mid glitch: the west side ends 15m west, the east side 15m south. Far glitch: both sides end at the wall, west and east.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "502396712985961",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "dps3",
+      "ShieldHealer": "healer1",
+      "MeleeDpsA": "healer2",
+      "MeleeDpsB": "dps1",
+      "PhysRangedDps": "dps4",
+      "CasterDps": "dps2"
+    },
+    "steps": {
+      "TopP2PartySynergyLpduAi@1": 2,
+      "TopP2PartySynergyLpduAi@11": 5,
+      "TopP2PartySynergyLpduAi@16": 7,
+      "TopP2PartySynergyLpduAi@16|Glitch=Far": 8,
+      "TopP2PartySynergyLpduAi@23": 11,
+      "TopP2PartySynergyLpduAi@30": 13,
+      "TopP2PartySynergyLpduAi@30|Glitch=Far": 12
+    },
+    "exampleSeed": 1,
+    "example": {
+      "NewNorthA": "NE",
+      "NewNorthB": "NW",
+      "AttackDir": "337.5\u00B0",
+      "Glitch": "Mid",
+      "AttackM": "Shield",
+      "AttackF": "Staff",
+      "Symbol": "[(MainTank,Cross),(CasterDps,Cross),(MeleeDpsA,Square),(OffTank,Square),(RegenHealer,Circle),(PhysRangedDps,Circle),(MeleeDpsB,Triangle),(ShieldHealer,Triangle)]",
+      "Stack": "[(MainTank,true),(OffTank,true)]"
+    },
+    "residual": 3.8,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  },
+  "draft": true
+}

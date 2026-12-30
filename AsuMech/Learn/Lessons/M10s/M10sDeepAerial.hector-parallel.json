@@ -1,0 +1,100 @@
+{
+  "scenario": "M10sDeepAerialScenario",
+  "strat": "Hector (Parallel)",
+  "sources": [
+    {
+      "label": "Toxic Friends - whole fight",
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet"
+    },
+    {
+      "label": "Parallel - Orb add phase",
+      "url": "https://raidplan.io/plan/qWue79_md0YHCrnW"
+    },
+    {
+      "label": "WTFDIG - Hector",
+      "url": "https://wtfdig.info/74/m10s#hector"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M10sDeepAerialAi",
+        "time": 0.3,
+        "line": 30
+      },
+      "title": "Healers take the middle tower",
+      "cue": "A tower appears in the centre",
+      "rule": "Healers soak and get locked in the Watery Grave. Everyone else stacks 8m from the centre on the brothers' side, north or south.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Stand in the middle tower, left side. You are locked in with the other healer until the grave breaks."
+        },
+        "ShieldHealer": {
+          "rule": "Stand in the middle tower, right side. You are locked in with the other healer until the grave breaks."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepAerialAi",
+        "from": 16.33,
+        "to": 59.09,
+        "line": 39
+      },
+      "title": "Stretch your tether, parallel",
+      "cue": "A fire or water tether on you",
+      "rule": "Run to the wall opposite the side of the last round. Fire goes to the middle of the wall, which from round two on sends the wave through the grave. Water goes about 13m west of it. A short tether kills, so go all the way.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepAerialAi",
+        "from": 21.73,
+        "to": 64.490005,
+        "line": 40
+      },
+      "title": "Tether done, wait east",
+      "cue": "The waves have hit",
+      "rule": "Rejoin the others 8m east of the centre and hit the grave until the next tethers.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepAerialAi",
+        "time": 67.22,
+        "line": 42
+      },
+      "title": "Back to the middle",
+      "cue": "The Watery Grave breaks",
+      "rule": "Stack in the centre for Divers' Dare.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "syjvfhacdxz7awet+qWue79_md0YHCrnW",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M10sDeepAerialAi@0.3": 25,
+      "M10sDeepAerialAi@16.33-59.09": 25,
+      "M10sDeepAerialAi@21.73-64.49": 26
+    },
+    "exampleSeed": 8,
+    "residual": 9.6,
+    "pages": [25, 26, 27]
+  },
+  "draft": true
+}

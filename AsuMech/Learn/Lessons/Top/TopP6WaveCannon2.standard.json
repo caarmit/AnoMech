@@ -1,0 +1,227 @@
+{
+  "scenario": "TopP6WaveCannon2Scenario",
+  "strat": "Standard",
+  "sources": [
+    {
+      "label": "NAUR - P6: Alpha Omega (Toolbox)",
+      "url": "https://ff14.toolboxgaming.space/?id=829484027197761&preview=1"
+    },
+    {
+      "label": "NAUR - P6: Alpha Omega (Slides)",
+      "url": "https://docs.google.com/presentation/d/1NjFeRT-6ORKjR8ZZzDdktTOnJwuLNGyuUif1aNvKwU8/edit?usp=sharing"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 2,
+        "line": 21
+      },
+      "title": "Start in your quadrant",
+      "cue": "Cosmo Arrow: see whether the middle cross or the outer lines show first",
+      "rule": "Quadrants: MT and R1 north-east, H2 and M2 south-east, OT and M1 south-west, H1 and R2 north-west. If the middle cross fires first, stand about 8m out, just outside the cross. If the outer lines fire first, stand on your corner waymark, between the lines and the cross.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 10.5,
+        "line": 22
+      },
+      "title": "Step onto the ground that was just hit",
+      "cue": "The first Exasquares go off",
+      "rule": "Middle cross first: step in, to about 6m from the centre on your diagonal. Outer lines first: step out, just past your corner waymark. Stay with your partner.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 14.5,
+        "line": 32
+      },
+      "title": "Out first: back to your corner waymark",
+      "cue": "The third Exasquares go off",
+      "rule": "Step back in to your corner waymark with your partner: MT and R1 waymark 1, H2 and M2 waymark 2, OT and M1 waymark 3, H1 and R2 waymark 4.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 14.5,
+        "line": 26
+      },
+      "title": "In first: run out and split",
+      "cue": "The third Exasquares go off",
+      "rule": "Run out to the wall as the lines cross your spot. DPS go behind their corner waymark; tanks and healers go to the wall on their own cardinal side of it.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to the wall north-north-east, on your way to waymark A."
+        },
+        "OffTank": {
+          "rule": "Go to the wall south-south-west, on your way to waymark C."
+        },
+        "RegenHealer": {
+          "rule": "Go to the wall west-north-west, on your way to waymark D."
+        },
+        "ShieldHealer": {
+          "rule": "Go to the wall east-south-east, on your way to waymark B."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 16.5,
+        "line": 33
+      },
+      "title": "Out first: spread to your clock spot",
+      "cue": "Omega casts Wave Cannon",
+      "rule": "DPS step out again behind their corner waymark. Tanks and healers go to their cardinal, so nobody shares a line from the boss.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to 11m north, just inside waymark A."
+        },
+        "OffTank": {
+          "rule": "Go to 11m south, just inside waymark C."
+        },
+        "RegenHealer": {
+          "rule": "Go to 11m west, just inside waymark D."
+        },
+        "ShieldHealer": {
+          "rule": "Go to 11m east, just inside waymark B."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 18.5,
+        "line": 34
+      },
+      "title": "Out first: step in for the proteans",
+      "cue": "The first Wave Cannon lasers are about to fire",
+      "rule": "Step in on your own line. DPS go to their corner waymark, tanks and healers to 9m on their cardinal. Stay there for both sets of lasers.",
+      "roles": {
+        "MainTank": {
+          "rule": "Step in to 9m north, on the line of waymark A."
+        },
+        "OffTank": {
+          "rule": "Step in to 9m south, on the line of waymark C."
+        },
+        "RegenHealer": {
+          "rule": "Step in to 9m west, on the line of waymark D."
+        },
+        "ShieldHealer": {
+          "rule": "Step in to 9m east, on the line of waymark B."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 18.5,
+        "line": 27
+      },
+      "title": "In first: supports to your cardinal",
+      "cue": "The first Wave Cannon lasers are about to fire",
+      "rule": "DPS stay behind their corner waymark. Tanks and healers finish the split onto their cardinal, so nobody shares a line from the boss.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to 11m north, just inside waymark A."
+        },
+        "OffTank": {
+          "rule": "Go to 11m south, just inside waymark C."
+        },
+        "RegenHealer": {
+          "rule": "Go to 11m west, just inside waymark D."
+        },
+        "ShieldHealer": {
+          "rule": "Go to 11m east, just inside waymark B."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 20,
+        "line": 36
+      },
+      "title": "Wave Cannon stack south",
+      "cue": "The second set of lasers fires",
+      "rule": "Once your laser is done, everyone lines up south of the boss, near waymark C. The tanks stand in front to take most of the hit.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand in front of the party, 9m south."
+        },
+        "OffTank": {
+          "rule": "Stand in front of the party, 9m south."
+        }
+      },
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP6WaveCannon2Ai",
+        "time": 20.5,
+        "line": 28
+      },
+      "title": "In first: step in for the second lasers",
+      "cue": "The first set of lasers fires",
+      "rule": "Step in on your own line. DPS go to their corner waymark, tanks and healers to 9m on their cardinal.",
+      "roles": {
+        "MainTank": {
+          "rule": "Step in to 9m north, on the line of waymark A."
+        },
+        "OffTank": {
+          "rule": "Step in to 9m south, on the line of waymark C."
+        },
+        "RegenHealer": {
+          "rule": "Step in to 9m west, on the line of waymark D."
+        },
+        "ShieldHealer": {
+          "rule": "Step in to 9m east, on the line of waymark B."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "829484027197761",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "ShieldHealer": "healer1",
+      "RegenHealer": "healer2",
+      "PhysRangedDps": "dps1",
+      "MeleeDpsB": "dps2",
+      "MeleeDpsA": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "TopP6WaveCannon2Ai@2|InFirst=true": 36,
+      "TopP6WaveCannon2Ai@10.5|InFirst=true": 38,
+      "TopP6WaveCannon2Ai@14.5|InFirst=true": 44,
+      "TopP6WaveCannon2Ai@18.5|InFirst=true": 46,
+      "TopP6WaveCannon2Ai@20": 50,
+      "TopP6WaveCannon2Ai@20.5": 48
+    },
+    "exampleSeed": 5,
+    "residual": 2.5,
+    "pages": [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+  },
+  "draft": true
+}

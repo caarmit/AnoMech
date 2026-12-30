@@ -1,0 +1,364 @@
+{
+  "scenario": "UwuP1GarudaScenario",
+  "strat": "Zeal / The Balance",
+  "sources": [
+    {
+      "label": "NAUR toolbox (Zeal)",
+      "url": "https://ff14.toolboxgaming.space/?id=122994122467471&preview=1"
+    },
+    {
+      "label": "NAUR UWU page",
+      "url": "https://www.naurffxiv.com/ultimate/uwu"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 0.5,
+        "line": 69
+      },
+      "title": "Opener",
+      "rule": "Take your opener spot: tanks in front of Garuda, melee at her sides, ranged and healers behind.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 5.4,
+        "line": 70
+      },
+      "title": "Mistral Song target moves east",
+      "cue": "Lock-on marker from Mistral Song",
+      "rule": "If you have the marker, go east to the healers; everyone else holds.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 11.2,
+        "line": 71
+      },
+      "title": "Drag Garuda west, party behind",
+      "cue": "Mistral Song resolves",
+      "rule": "Party moves west behind Garuda so the Great Whirlwind lands away from the group.",
+      "roles": {
+        "MainTank": {
+          "rule": "Drag Garuda west before the Great Whirlwind."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 34.3,
+        "line": 46
+      },
+      "title": "Dodge feathers, avoid Gigastorm",
+      "cue": "Spiny Plume gathers the feathers",
+      "rule": "Step out of the feather puddles and keep clear of the Gigastorm spot.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 38.4,
+        "line": 47
+      },
+      "title": "Leave Gigastorm, tank centre",
+      "cue": "Garuda reappears in the centre",
+      "rule": "Party stacks south of centre for Mistral Shriek.",
+      "roles": {
+        "MainTank": {
+          "rule": "Hold Garuda in the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 43.6,
+        "line": 48
+      },
+      "title": "Bubble group",
+      "cue": "Bubble spawns",
+      "rule": "Group up south-west, next to the bubble, for the Friction cleanse.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 46.8,
+        "line": 49
+      },
+      "title": "First Friction: three step out",
+      "cue": "Friction cast",
+      "rule": "The off tank and both melee step just out of the bubble, next to the group, and take a stack of Thermal Low. Everyone else stays inside.",
+      "roles": {
+        "OffTank": {
+          "rule": "Step out of the bubble, next to the group."
+        },
+        "MeleeDpsA": {
+          "rule": "Step out of the bubble, next to the group."
+        },
+        "MeleeDpsB": {
+          "rule": "Step out of the bubble, next to the group."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 52.8,
+        "line": 50
+      },
+      "title": "Everyone out for the second Friction",
+      "cue": "The first Friction hits",
+      "rule": "Everyone leaves the bubble and stacks south of Garuda, so each player takes one stack of Thermal Low.",
+      "roles": {
+        "MainTank": {
+          "rule": "Join the stack south."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 57.3,
+        "line": 51
+      },
+      "title": "Melee 2 into the bubble",
+      "cue": "The second Friction hits",
+      "rule": "Stay in the stack.",
+      "roles": {
+        "MeleeDpsB": {
+          "rule": "Run into the bubble to cleanse."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 60.3,
+        "line": 52
+      },
+      "title": "Melee 1 into the bubble",
+      "cue": "Melee 2 is cleansed and the party is healed",
+      "rule": "Stay in the stack.",
+      "roles": {
+        "MeleeDpsA": {
+          "rule": "Run into the bubble to cleanse."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 63.3,
+        "line": 53
+      },
+      "title": "Stack south",
+      "cue": "Both melee are cleansed",
+      "rule": "Everyone stacks south again; the main tank takes Garuda north of the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 69.2,
+        "line": 54
+      },
+      "title": "Dodge feathers",
+      "cue": "Feather puddles",
+      "rule": "Step to the nearest clear spot on the south side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 72.3,
+        "line": 55
+      },
+      "title": "Stack for Aerial Blast",
+      "cue": "Aerial Blast cast",
+      "rule": "Stack near centre for the raidwide.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 90.1,
+        "line": 56
+      },
+      "title": "Dodge feathers",
+      "cue": "Feather puddles",
+      "rule": "Step to the nearest clear spot on the south side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 94.3,
+        "line": 57
+      },
+      "title": "Tanks intercept the sisters' songs, party stacks south-east",
+      "cue": "Suparna and Chirada cast Mistral Song",
+      "rule": "Party stacks south-east.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand between your sister and the stack to take her song."
+        },
+        "OffTank": {
+          "rule": "Stand between your sister and the stack to take her song."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 101.35,
+        "line": 58
+      },
+      "title": "Dodge feathers and tornadoes",
+      "cue": "Garuda jumps away and tornadoes appear where the songs hit",
+      "rule": "Move away from the feathers and the two tornado spots.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 106,
+        "line": 59
+      },
+      "title": "Stack south",
+      "cue": "The tornadoes resolve",
+      "rule": "Stack south of the centre; the main tank holds Garuda north of it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 112.4,
+        "line": 60
+      },
+      "title": "Stack south, Garuda farther north",
+      "cue": "Garuda's second Satin Plumes",
+      "rule": "The party stays south and kills the plumes in the centre while the main tank walks Garuda north, ahead of the sisters' return.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "from": 119.7,
+        "to": 123.9,
+        "line": 62
+      },
+      "title": "Take the Mesohigh tethers",
+      "cue": "Tethers from the sisters at west and east",
+      "rule": "Stay stacked south. The off tank and the caster run between a sister and the tethered player to take the tethers, then hold them away from the party. The plan's note swaps the two sides; its drawing and most groups do it this way.",
+      "roles": {
+        "OffTank": {
+          "rule": "Take the west sister's tether and hold it west."
+        },
+        "CasterDps": {
+          "rule": "Take the east sister's tether and hold it east."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 125,
+        "line": 63
+      },
+      "title": "Final stack",
+      "cue": "Mesohigh hits",
+      "rule": "Stack south; main tank far north.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UwuP1GarudaAi",
+        "time": 127.1,
+        "line": 64
+      },
+      "title": "Dodge feathers",
+      "cue": "Garuda jumps away",
+      "rule": "Step to the nearest clear spot.",
+      "tolerance": 2,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "122994122467471",
+    "roleMap": {
+      "MainTank": "tank2",
+      "OffTank": "tank1",
+      "RegenHealer": "healer2",
+      "ShieldHealer": "healer1",
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps4",
+      "PhysRangedDps": "dps2",
+      "CasterDps": "dps1"
+    },
+    "steps": {
+      "UwuP1GarudaAi@0.5": 0,
+      "UwuP1GarudaAi@5.4": 2,
+      "UwuP1GarudaAi@11.2": 3,
+      "UwuP1GarudaAi@34.3": 8,
+      "UwuP1GarudaAi@38.4": 9,
+      "UwuP1GarudaAi@43.6": 10,
+      "UwuP1GarudaAi@46.8": 12,
+      "UwuP1GarudaAi@52.8": 14,
+      "UwuP1GarudaAi@57.3": 16,
+      "UwuP1GarudaAi@60.3": 17,
+      "UwuP1GarudaAi@69.2": 18,
+      "UwuP1GarudaAi@72.3": 19,
+      "UwuP1GarudaAi@90.1": 21,
+      "UwuP1GarudaAi@94.3": 24,
+      "UwuP1GarudaAi@101.35": 26,
+      "UwuP1GarudaAi@106": 27,
+      "UwuP1GarudaAi@112.4": 27,
+      "UwuP1GarudaAi@119.7-123.9": 29,
+      "UwuP1GarudaAi@125": 30,
+      "UwuP1GarudaAi@127.1": 31
+    },
+    "exampleSeed": 7,
+    "example": {
+      "SuparnaSongBearing": "270",
+      "ChiradaSongBearing": "180",
+      "SatinPlumesFirst": "[(16,-4),(-4,16),(-12,-12),(-16,4)]",
+      "SatinPlumesSecond": "[(12,12),(-12,12),(-12,-12),(4,-16)]"
+    },
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+  },
+  "draft": true
+}

@@ -1,0 +1,233 @@
+{
+  "scenario": "TopP5DeltaScenario",
+  "strat": "Tuufless (Elemental)",
+  "sources": [
+    {
+      "label": "NAUR - P5: Run: Dynamis - Delta (Toolbox)",
+      "url": "https://ff14.toolboxgaming.space/?id=732288275415761\u0026preview=1"
+    },
+    {
+      "label": "NAUR - P5: Run: Dynamis - Delta (Slides)",
+      "url": "https://docs.google.com/presentation/d/1yjCvFiTwW19vQVdMSQ6CPYUFFgaGLCaiF0uxESCyUvo/edit?usp=sharing"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 0.5,
+        "line": 46
+      },
+      "title": "Tanks north, party south",
+      "cue": "Omega-M appears",
+      "rule": "Party stacks 6\u20137 m south of the centre in two short columns; tanks wait 5 m north.",
+      "roles": {
+        "MainTank": {
+          "rule": "Wait 5 m north of the centre, a little west."
+        },
+        "OffTank": {
+          "rule": "Wait 5 m north of the centre, a little east."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 13,
+        "line": 47
+      },
+      "title": "Blues to Beetle, red-greens to Final",
+      "cue": "Blue and green tethers land",
+      "rule": "Line up with the tethers parallel: Remote (blue) tethers toward Beetle Omega, Local (red-green) tethers toward Final Omega. The pair nearer the middle is the inner tether, the other the outer tether. Outer blues stand far enough apart that their tether breaks as soon as it activates; inner blues stay close. Stay off the inner side of the intercardinal waymarks: that\u0027s the eye\u0027s cleave.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 21,
+        "line": 48
+      },
+      "title": "Fist check: inner tethers swap",
+      "cue": "Rocket punches appear",
+      "rule": "Inner tethers: if the fist over your head matches the colour of the fist next to you (not your partner\u0027s), swap places with your partner. Red-greens then stack on their intercardinal waymarks by Final Omega; inner blues hold near the outer blues so the fists can pair up.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 28.8,
+        "line": 49
+      },
+      "title": "Outer blues: break, then stack fists",
+      "cue": "The outer blue tether breaks",
+      "rule": "As soon as the outer blue tether breaks, run onto your inner blue fist partner so your fists stack. Everyone else holds still until the fist AoE appears under them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 31.2,
+        "line": 50
+      },
+      "title": "Bait the arm units",
+      "cue": "Beyond Defense cast starts",
+      "rule": "Once the fist AoEs appear: outer red-greens bait the two arms nearest Final Omega, inner red-greens the two in the middle, outer blues the two nearest Beetle. Hug the arm so its laser turns out of the arena. Inner blues go to Omega-M and split north and south of it, breaking their tether, to bait Beyond Defense.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 36.2,
+        "line": 51
+      },
+      "title": "Pile Pitch and monitor lanes",
+      "cue": "Hyper Pulse cast starts on the arms",
+      "rule": "Blues stack next to Omega-M on the side Final Omega\u0027s monitor isn\u0027t cleaving to share Pile Pitch; the Beyond Defense target runs 11m sideways out of the stack toward Beetle, inside the safe lane. Red-greens wait for the arm lasers to lock, then head for the walls.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 38.4,
+        "line": 52
+      },
+      "title": "Red-greens to the walls for the monitors",
+      "cue": "Hyper Pulse resolves",
+      "rule": "Red-greens spread to the walls in the four corners to take the monitor hits: the pair nearest Beetle on its side, the other pair on Final Omega\u0027s side. Blues hold by Omega-M.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 40,
+        "line": 53
+      },
+      "title": "Monitor: aim away from the party",
+      "cue": "Twice-come Ruin on you",
+      "rule": "With the player monitor, stand by Omega-M on the side Final Omega isn\u0027t cleaving and face your monitor out to that side, leaving a safe lane between both cleaves.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 46,
+        "line": 54
+      },
+      "title": "Swivel Cannon positions",
+      "cue": "Swivel Cannon cast starts",
+      "rule": "Read which side Beetle Omega cleaves (lights and smoke). Hello, Near World hugs the edge of the cleave on the north-south line, Hello, Distant World goes to the wall on the same line, away from the cleave. The two blues without a debuff back up to the wall on the intercardinal far from Beetle. Outer red-green pair: whoever is already safe goes to the wall where the cleave meets the edge, the one in the cleave rotates all the way to Beetle.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaTuuflessAi",
+        "time": 49.2,
+        "line": 14
+      },
+      "title": "Red-greens by Beetle: get ready to break",
+      "cue": "Swivel Cannon cast starts",
+      "rule": "The red-green pair nearest Beetle comes together on the safe-side intercardinal by Beetle. Wait until every Twice-come Ruin is gone from the party list before breaking.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaTuuflessAi",
+        "time": 51,
+        "line": 15
+      },
+      "title": "Break the tether by Beetle",
+      "cue": "Every Twice-come Ruin is gone from the party list",
+      "rule": "The player on the safe side plants on the intercardinal waymark nearest Beetle; the player in the cleave pushes out to the edge of Swivel Cannon in line with that waymark, breaking the tether.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 56,
+        "line": 56
+      },
+      "title": "Back in after Hello World",
+      "cue": "Hello World resolves",
+      "rule": "After the six Hello World hits, regroup by Omega-M on the safe side. The remaining red-green pair stays apart (max melee on opposite sides is fine) and keeps out of the hitbox.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 56.5,
+        "line": 57
+      },
+      "title": "Off tank steps forward",
+      "cue": "Party regroups",
+      "rule": "The off tank moves 8 m from the centre on the side away from the party stack.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "TopP5DeltaAi",
+        "time": 61,
+        "line": 58
+      },
+      "title": "Break the last tether",
+      "cue": "Quickening Dynamis on you",
+      "rule": "Once the magic vulnerability from Hello World is gone, the last red-green pair walks in together to break their tether.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "732288275415761",
+    "roleMap": {
+      "MainTank": "tank2",
+      "OffTank": "tank1",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps3",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps1",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "TopP5DeltaAi@0.5": 0,
+      "TopP5DeltaAi@13": 4,
+      "TopP5DeltaAi@21": 6,
+      "TopP5DeltaAi@28.8": 9,
+      "TopP5DeltaAi@31.2": 12,
+      "TopP5DeltaAi@36.2": 15,
+      "TopP5DeltaAi@38.4": 16,
+      "TopP5DeltaAi@40": 16,
+      "TopP5DeltaAi@46": 21,
+      "TopP5DeltaTuuflessAi@49.2": 19,
+      "TopP5DeltaTuuflessAi@51": 19,
+      "TopP5DeltaAi@56": 25,
+      "TopP5DeltaAi@56.5": 26,
+      "TopP5DeltaAi@61": 25
+    },
+    "exampleSeed": 27777,
+    "example": {
+      "EyeSpawn": "North",
+      "SwivelCannonSide": "Left",
+      "Tether": "[(MainTank,CloseOuter),(OffTank,FarInner),(RegenHealer,CloseOuter),(ShieldHealer,CloseInner),(MeleeDpsA,CloseInner),(MeleeDpsB,FarInner),(PhysRangedDps,FarOuter),(CasterDps,FarOuter)]",
+      "HelloWorld": "[(MeleeDpsA,Near),(MainTank,Far)]",
+      "Monitor": "[(ShieldHealer,true)]",
+      "BeyondDefence": "[(MeleeDpsA,true)]"
+    },
+    "residual": 3.6,
+    "pages": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  },
+  "draft": true
+}

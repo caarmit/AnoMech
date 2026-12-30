@@ -1,0 +1,233 @@
+{
+  "scenario": "UmadP1TeleTrouncingScenario",
+  "strat": "Tele-trouncing",
+  "sources": [
+    {
+      "label": "WTFDIG (kefkabin), MIT",
+      "url": "https://github.com/mczub/wtfdig/tree/aa79375/src/routes/ultimates/umad"
+    },
+    {
+      "label": "NAUR Kefkabin - Strat: Merry-Go-Round (Slides)",
+      "url": "https://docs.google.com/presentation/d/1-E2rEKa586KKiVNvtt3EAMQY2YAEVBRGcMX0WzORIq8/edit?usp=sharing"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 7.5,
+        "line": 40
+      },
+      "title": "Place your first arrow (7s)",
+      "cue": "Tele-portent on you",
+      "rule": "Arrows go around a square, each side pointing clockwise: Right arrows on the north side, Down on the east, Left on the south, Up on the west. Drop your 7-second arrow first. Two matching arrows take the middle two spots of their side; two different arrows sit on either side of the corner where their sides meet.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 14.4,
+        "line": 41
+      },
+      "title": "Place your second arrow (10s)",
+      "cue": "Your first arrow goes off",
+      "rule": "Move to your 10-second arrow's spot on the same square, right next to the first one: the other middle spot for matching arrows, the other side of your corner for different ones.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 17.5,
+        "line": 44
+      },
+      "title": "Trap stacks: supports north-west, DPS south-east",
+      "cue": "Your second arrow goes off",
+      "rule": "Supports stack about 6m north-west of the middle, DPS about 6m south-east. Each group's Double-trouble Trap player stands a step behind it, on marker 1 for supports and on marker 3 for DPS, so the knockback throws the group through Kefka to the other side.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 24.3,
+        "line": 47
+      },
+      "title": "Take your fixed tether spot",
+      "cue": "The Trap's knockback lands",
+      "rule": "Everyone has one fixed spot for the statue's tether, whichever tether they hold: tanks and melee just off Kefka's ring, healers and ranged 15m out behind them.",
+      "roles": {
+        "MainTank": {
+          "rule": "North, just off Kefka's ring."
+        },
+        "OffTank": {
+          "rule": "West, just off Kefka's ring."
+        },
+        "RegenHealer": {
+          "rule": "South, 15m out."
+        },
+        "ShieldHealer": {
+          "rule": "East, 15m out."
+        },
+        "MeleeDpsA": {
+          "rule": "South, just off Kefka's ring."
+        },
+        "MeleeDpsB": {
+          "rule": "East, just off Kefka's ring."
+        },
+        "PhysRangedDps": {
+          "rule": "North, 15m out."
+        },
+        "CasterDps": {
+          "rule": "West, 15m out."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP1TeleTrouncingAi",
+        "time": 34.6,
+        "line": 51
+      },
+      "title": "Mystery Magic: stack or spread, dodge the lines",
+      "cue": "Kefka starts Mystery Magic",
+      "rule": "Flagrant Fire is a stack or a spread; a fake orb on Kefka's cast flips what the marker shows. Stack: supports on marker 3, DPS on marker 1. Spread: hold your fixed spot. If a real Thunder line covers your spot, step just off it. Then face the gaze: away from the statue for Indolent Will, toward it for Ave Maria.",
+      "roles": {
+        "MainTank": {
+          "rule": "Spread: marker 2 (north-east). Stack: with the supports on 3."
+        },
+        "OffTank": {
+          "rule": "Spread: marker 3 (south-east). Stack: with the supports on 3."
+        },
+        "RegenHealer": {
+          "rule": "Spread: the south wall. Stack: with the supports on 3."
+        },
+        "ShieldHealer": {
+          "rule": "Spread: the east wall. Stack: with the supports on 3."
+        },
+        "MeleeDpsA": {
+          "rule": "Spread: marker 1 (north-west). Stack: with the DPS on 1."
+        },
+        "MeleeDpsB": {
+          "rule": "Spread: marker 4 (south-west). Stack: with the DPS on 1."
+        },
+        "PhysRangedDps": {
+          "rule": "Spread: the north wall. Stack: with the DPS on 1."
+        },
+        "CasterDps": {
+          "rule": "Spread: the west wall. Stack: with the DPS on 1."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "draft": true,
+  "pictures": {
+    "credit": "Pictures: WTFDIG (kefkabin, Merry-Go-Round), MIT",
+    "pages": [
+      {
+        "title": "Arrows: placement",
+        "image": "Umad/arrows-placement.png",
+        "text": "Everyone gets 2 Arrow debuffs: one role gets 2 the same, the other 2 different. Place the arrows rotating clockwise using the markers."
+      },
+      {
+        "title": "Arrows: solve",
+        "image": "Umad/arrows-arrow-solve.png",
+        "text": "Same arrows: on the letter and one spot counterclockwise of it. Different arrows: the leftmost debuff picks the side. Place by debuff timers."
+      },
+      {
+        "title": "Arrows: knockback",
+        "image": "Umad/arrows-knockback.png",
+        "text": "Supports NW, DPS SE for the Confetti knockback. Confetti debuffs on the 1/3 markers.",
+        "roles": {
+          "MainTank": "North-west, with the supports",
+          "OffTank": "North-west, with the supports",
+          "RegenHealer": "North-west, with the supports",
+          "ShieldHealer": "North-west, with the supports",
+          "MeleeDpsA": "South-east, with the DPS",
+          "MeleeDpsB": "South-east, with the DPS",
+          "PhysRangedDps": "South-east, with the DPS",
+          "CasterDps": "South-east, with the DPS"
+        }
+      },
+      {
+        "title": "Sleep/Confuse: fixed spots",
+        "image": "Umad/arrows-sleep-confuse.png",
+        "text": "Ignore the debuffs, use fixed tether spots. Tanks and melee inside, healers and ranged outside.",
+        "roles": {
+          "MainTank": "North, inside",
+          "OffTank": "West, inside",
+          "RegenHealer": "South, outside",
+          "ShieldHealer": "East, outside",
+          "MeleeDpsA": "South, inside",
+          "MeleeDpsB": "East, inside",
+          "PhysRangedDps": "North, outside",
+          "CasterDps": "West, outside"
+        }
+      },
+      {
+        "title": "Gaze + Fire + Lightning: static spots",
+        "image": "Umad/gaze-static-spots.png",
+        "text": "After the teleports, preposition in the shown spots.",
+        "roles": {
+          "MainTank": "Northeast, 2 marker",
+          "OffTank": "Southeast, 3 marker",
+          "RegenHealer": "South, far",
+          "ShieldHealer": "East, far",
+          "MeleeDpsA": "Northwest, 1 marker",
+          "MeleeDpsB": "Southwest, 4 marker",
+          "PhysRangedDps": "North, far",
+          "CasterDps": "West, far"
+        }
+      },
+      {
+        "title": "Gaze + Fire + Lightning: spread",
+        "image": "Umad/gaze-spread.png",
+        "text": "Solve the gaze (on the statue) and the lightning lines. Melee on the unsafe half move under the boss.",
+        "roles": {
+          "MainTank": "Northeast, 2 marker",
+          "OffTank": "Southeast, 3 marker",
+          "RegenHealer": "South, far",
+          "ShieldHealer": "East, far",
+          "MeleeDpsA": "Northwest, 1 marker",
+          "MeleeDpsB": "Southwest, 4 marker",
+          "PhysRangedDps": "North, far",
+          "CasterDps": "West, far"
+        }
+      },
+      {
+        "title": "Gaze + Fire + Lightning: stack",
+        "image": "Umad/gaze-stack.png",
+        "text": "Supports on 3, DPS on 1.",
+        "roles": {
+          "MainTank": "Southeast, 3 marker",
+          "OffTank": "Southeast, 3 marker",
+          "RegenHealer": "Southeast, 3 marker",
+          "ShieldHealer": "Southeast, 3 marker",
+          "MeleeDpsA": "Northwest, 1 marker",
+          "MeleeDpsB": "Northwest, 1 marker",
+          "PhysRangedDps": "Northwest, 1 marker",
+          "CasterDps": "Northwest, 1 marker"
+        }
+      }
+    ],
+    "steps": {
+      "UmadP1TeleTrouncingAi@7.5": 0,
+      "UmadP1TeleTrouncingAi@14.4": 1,
+      "UmadP1TeleTrouncingAi@17.5": 2,
+      "UmadP1TeleTrouncingAi@24.3": 3,
+      "UmadP1TeleTrouncingAi@34.6": 4
+    },
+    "stepPages": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

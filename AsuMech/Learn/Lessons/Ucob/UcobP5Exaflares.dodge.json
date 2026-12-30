@@ -1,0 +1,51 @@
+{
+  "scenario": "UcobP5ExaflaresScenario",
+  "strat": "Dodge",
+  "sources": [
+    {
+      "label": "NAUR - Raidplan: Golden Bahamut",
+      "url": "https://raidplan.io/plan/Y4WRFLhdHSQ7oLN_"
+    },
+    {
+      "label": "NAUR - Video: how to mid-dodge / uptime-dodge exaflares",
+      "url": "https://www.youtube.com/watch?v=ZbrTfoIxRdE"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UcobP5ExaflaresAi",
+        "from": 5.01,
+        "to": 19.26,
+        "line": 42
+      },
+      "title": "Dodge the exaflares",
+      "cue": "Exaflare cast starts",
+      "rule": "Move into a lane the exaflares don't reach and stay there until the next ones are drawn; the spot is picked again every moment from where you stand.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UcobP5ExaflaresAi",
+        "from": 5.01,
+        "to": 20.76,
+        "line": 44
+      },
+      "title": "Hold",
+      "tolerance": 1.5,
+      "skip": true
+    }
+  ],
+  "toolbox": {
+    "planId": "Y4WRFLhdHSQ7oLN_",
+    "roleMap": {},
+    "steps": {
+      "UcobP5ExaflaresAi@5.01-19.26": 2
+    },
+    "exampleSeed": 1,
+    "residual": 0.0,
+    "pages": [2, 3, 11, 12, 13, 14, 15, 16]
+  },
+  "draft": true
+}

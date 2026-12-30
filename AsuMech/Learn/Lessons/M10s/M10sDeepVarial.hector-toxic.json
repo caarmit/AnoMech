@@ -1,0 +1,293 @@
+{
+  "scenario": "M10sDeepVarialScenario",
+  "strat": "Hector (Toxic)",
+  "sources": [
+    {
+      "label": "Toxic Friends - whole fight",
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet"
+    },
+    {
+      "label": "WTFDIG - Hector",
+      "url": "https://wtfdig.info/74/m10s#hector"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 0.3,
+        "line": 39
+      },
+      "title": "Deep Varial: fire east, water west",
+      "cue": "The wave rises opposite Deep Blue's wall",
+      "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire spreads along its east half, water stacks 7m west of the middle.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, 6m from the middle. Water: stack 7m west of the middle."
+        },
+        "OffTank": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, 6m from the middle. Water: stack 7m west of the middle."
+        },
+        "RegenHealer": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, in the corner. Water: stack 7m west of the middle."
+        },
+        "ShieldHealer": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, in the corner. Water: stack 7m west of the middle."
+        },
+        "MeleeDpsA": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, 12m from the middle. Water: stack 7m west of the middle."
+        },
+        "MeleeDpsB": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, 12m from the middle. Water: stack 7m west of the middle."
+        },
+        "PhysRangedDps": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, on the east wall just before the corner. Water: stack 7m west of the middle."
+        },
+        "CasterDps": {
+          "rule": "Go to Deep Blue's wall, the one opposite the wave. Fire: spread east, on the east wall just before the corner. Water: stack 7m west of the middle."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 4.68,
+        "line": 40
+      },
+      "title": "Four balls: water spreads",
+      "cue": "Deep Varial, 1 or 4 balls on the wave",
+      "rule": "One ball: water stays stacked. Four balls: water spreads along the west half of the wall.",
+      "roles": {
+        "MainTank": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, 6m from the middle."
+        },
+        "OffTank": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, 6m from the middle."
+        },
+        "RegenHealer": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, 12m from the middle."
+        },
+        "ShieldHealer": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, 12m from the middle."
+        },
+        "MeleeDpsA": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, in the corner."
+        },
+        "MeleeDpsB": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, in the corner."
+        },
+        "PhysRangedDps": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, on the west wall just before the corner."
+        },
+        "CasterDps": {
+          "rule": "Water with one ball: stay stacked. Water with four balls: spread west, on the west wall just before the corner."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 14.77,
+        "line": 41
+      },
+      "title": "Fire tank to the corner, water out",
+      "cue": "The puddles drop",
+      "rule": "Red Hot jumps four times, always to the furthest fire player. Water waits 10m west of the centre; the fire tank goes first.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: take the east corner on Deep Blue's side, you bait the first jump. Water: wait 10m west of the centre."
+        },
+        "OffTank": {
+          "rule": "Fire: take the east corner on Deep Blue's side, you bait the first jump. Water: wait 10m west of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 15.85,
+        "line": 42
+      },
+      "title": "Hot Aerial: line up on the east wall",
+      "cue": "The steam has burst",
+      "rule": "Fire players wait on the east wall. The jumps go tank, healer, melee, ranged, one player furthest at a time.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: hold the corner on Deep Blue's side for the first jump."
+        },
+        "OffTank": {
+          "rule": "Fire: hold the corner on Deep Blue's side for the first jump."
+        },
+        "RegenHealer": {
+          "rule": "Fire: wait halfway along the east wall, on the wave's side. You bait the second jump."
+        },
+        "ShieldHealer": {
+          "rule": "Fire: wait halfway along the east wall, on the wave's side. You bait the second jump."
+        },
+        "MeleeDpsA": {
+          "rule": "Fire: wait halfway along the east wall, on Deep Blue's side. You bait the third jump."
+        },
+        "MeleeDpsB": {
+          "rule": "Fire: wait halfway along the east wall, on Deep Blue's side. You bait the third jump."
+        },
+        "PhysRangedDps": {
+          "rule": "Fire: wait halfway along the east wall, on the wave's side. You bait the fourth jump."
+        },
+        "CasterDps": {
+          "rule": "Fire: wait halfway along the east wall, on the wave's side. You bait the fourth jump."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 23.65,
+        "line": 43
+      },
+      "title": "Healer baits jump 2",
+      "cue": "The first jump starts",
+      "rule": "The fire healer runs to the east corner on the wave's side, to be the furthest player.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 25.009998,
+        "line": 44
+      },
+      "title": "Melee baits jump 3",
+      "cue": "The first jump lands",
+      "rule": "The fire melee runs to the east corner on Deep Blue's side. The fire tank is done and comes in, 4m west of the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 27.15,
+        "line": 50
+      },
+      "title": "Ranged baits jump 4",
+      "cue": "The second jump lands",
+      "rule": "The fire ranged runs to the east corner on the wave's side. The fire healer is done and comes in, 4m west of the centre.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 29.230001,
+        "line": 56
+      },
+      "title": "Sickest Take-off: line up west",
+      "cue": "Deep Blue takes a lane, 2 or 8 orbs",
+      "rule": "Use the west lane; if Deep Blue rides it, stand just west of the middle. Fire stacks 12m towards the wave, water 3m towards it. With eight orbs water spreads in a small square instead.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 31.289999,
+        "line": 57
+      },
+      "title": "Ranged joins the fire stack",
+      "cue": "The last jump lands",
+      "rule": "The fire ranged runs to the fire stack, 12m towards the wave.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 36.93,
+        "line": 58
+      },
+      "title": "Hold your spot after the push",
+      "cue": "The wave carries you 10m",
+      "rule": "Keep the same formation where the wave leaves you. The orbs go off right after.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 38.91,
+        "line": 59
+      },
+      "title": "Cutback Blaze: stack to bait",
+      "cue": "The orbs have hit",
+      "rule": "Everyone stacks on the fire group's spot. Cutback Blaze spares only the slice towards the closest player, so stay until it hits.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 42.88,
+        "line": 60
+      },
+      "title": "Cross behind Red Hot",
+      "cue": "Cutback Blaze hits",
+      "rule": "Your slice burns next: the party moves to the other side of Red Hot, 3.5m out.",
+      "roles": {
+        "MainTank": {
+          "rule": "Fire: cross behind Red Hot with the party. Water: run to the corner furthest from Deep Blue and the party, you take Deep Impact alone."
+        },
+        "OffTank": {
+          "rule": "Fire: cross behind Red Hot with the party. Water: run to the corner furthest from Deep Blue and the party, you take Deep Impact alone."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M10sDeepVarialAi",
+        "time": 49.3,
+        "line": 61
+      },
+      "title": "Back to the middle",
+      "cue": "Deep Impact hits the water tank",
+      "rule": "Stack in the centre for Divers' Dare.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "syjvfhacdxz7awet",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M10sDeepVarialAi@0.3": 15,
+      "M10sDeepVarialAi@4.68": 15,
+      "M10sDeepVarialAi@15.85": 16,
+      "M10sDeepVarialAi@23.65": 16,
+      "M10sDeepVarialAi@25.01": 16,
+      "M10sDeepVarialAi@27.15": 16,
+      "M10sDeepVarialAi@38.91": 17,
+      "M10sDeepVarialAi@42.88": 17
+    },
+    "exampleSeed": 1,
+    "residual": 14.2,
+    "pages": [15, 16, 17]
+  },
+  "draft": true
+}

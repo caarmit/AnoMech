@@ -1,0 +1,110 @@
+========================================================================
+AAC Heavyweight M3 (Savage) - M11S - The Tyrant
+NA Party Finder strats and resources: Toxic Friends, Kindred, Hector
+WTFDIG:  https://wtfdig.info/74/m11s#hector
+========================================================================
+@fight: M11S
+@family: M11s
+
+------------------------------------------------------------------------
+PF vocabulary
+------------------------------------------------------------------------
+  - TF: the Toxic Friends raidplan, the one PF usually means.
+  - Kindred No Buddies: the Kindred Flatliner strat.
+  - Toxic No Buddies: the Toxic Friends Flatliner strat.
+  - No Buddies: "buddies" was an early Flatliner strat where the prey
+    players paired up on tethers and mirrored their tower knockbacks.
+    No Buddies means not doing that.
+  - PTT / TTT / PPP ...: order of the tower soaks at the end of the
+    fight, P = party, T = tank (PTT = Party, Tank, Tank).
+  - Uptime ES / Fixed ES: the two strats for Ecliptic Stampede (the
+    two-fold / four-fold fire mechanic); raidplans below.
+
+------------------------------------------------------------------------
+Videos and cheat sheets
+------------------------------------------------------------------------
+@scenarios: M11sOpenerScenario, M11sUltimateWeaponsScenario, M11sOrbitalOmenScenario, M11sMeteorainScenario, M11sArenaSplitScenario, M11sEclipticScenario
+Hector Hectorson - M11S guide (The Tyrant)
+  https://www.youtube.com/watch?v=w1uuwzhyf5A
+WTFDIG - Hector
+  https://wtfdig.info/74/m11s#hector
+
+@scenarios: -
+Fixed Stampede - M11S mini-guide
+  https://www.youtube.com/watch?v=p8cL88OKEWE
+
+------------------------------------------------------------------------
+Raidplans
+------------------------------------------------------------------------
+@scenarios: M11sOpenerScenario, M11sUltimateWeaponsScenario, M11sOrbitalOmenScenario, M11sMeteorainScenario, M11sArenaSplitScenario, M11sEclipticScenario
+Toxic Friends - whole fight
+  https://raidplan.io/plan/HJAbE7fuWodELUSB#15
+
+@scenarios: M11sArenaSplitScenario
+Toxic Friends - Flatliner (Arena Split)
+  https://raidplan.io/plan/B82fx_zDqUMr5KFC#5
+
+@scenarios: -
+Kindred - Flatliner (no Kindred strat in AsuMech yet)
+  https://raidplan.io/plan/hvbysrfwvrc55ahz#8
+
+@scenarios: -
+@plans: -
+Uptime Ecliptic Stampede
+  https://raidplan.io/plan/pz_pT6oL7EgrTIEH
+Fixed Ecliptic Stampede
+  https://raidplan.io/plan/KXVlSGwV3zqON3CJ
+
+------------------------------------------------------------------------
+Flatliner: which marker corner?
+------------------------------------------------------------------------
+  - Toxic Friends and Kindred use nearly the same Flatliner strat; the
+    only difference is where prey stands on a static marker.
+  - Check whether your marker set puts prey on the INSIDE or the
+    OUTSIDE corner of the marker, and ask your PF lead which set they
+    placed.
+
+------------------------------------------------------------------------
+Waymarks (WaymarkPresetPlugin JSON)
+------------------------------------------------------------------------
+Toxic Friends - prey on the inside corner
+{
+  "Name": "Toxic Friends",
+  "MapID": 1073,
+  "A": { "X": 100.0, "Y": 0.0, "Z": 90.0, "ID": 0, "Active": true },
+  "B": { "X": 110.0, "Y": 0.0, "Z": 100.0, "ID": 1, "Active": true },
+  "C": { "X": 100.0, "Y": 0.0, "Z": 110.0, "ID": 2, "Active": true },
+  "D": { "X": 90.0, "Y": 0.0, "Z": 100.0, "ID": 3, "Active": true },
+  "One": { "X": 83.75, "Y": 0.0, "Z": 87.5, "ID": 4, "Active": true },
+  "Two": { "X": 116.25, "Y": 0.0, "Z": 87.5, "ID": 5, "Active": true },
+  "Three": { "X": 116.25, "Y": 0.0, "Z": 112.5, "ID": 6, "Active": true },
+  "Four": { "X": 83.75, "Y": 0.0, "Z": 112.5, "ID": 7, "Active": true }
+}
+
+Kindred - prey on the inside corner
+{
+  "Name": "KINDRED",
+  "MapID": 1073,
+  "A": { "X": 84.021, "Y": 0.0, "Z": 80.18, "ID": 0, "Active": true },
+  "B": { "X": 116.166, "Y": 0.0, "Z": 80.125, "ID": 1, "Active": true },
+  "C": { "X": 116.286, "Y": 0.0, "Z": 119.946, "ID": 2, "Active": true },
+  "D": { "X": 83.824, "Y": 0.0, "Z": 119.855, "ID": 3, "Active": true },
+  "One": { "X": 83.928, "Y": 0.0, "Z": 87.557, "ID": 4, "Active": true },
+  "Two": { "X": 116.156, "Y": 0.0, "Z": 87.544, "ID": 5, "Active": true },
+  "Three": { "X": 116.183, "Y": 0.0, "Z": 112.64, "ID": 6, "Active": true },
+  "Four": { "X": 83.773, "Y": 0.0, "Z": 112.528, "ID": 7, "Active": true }
+}
+
+Kindred - prey on the OUTSIDE corner
+{
+  "Name": "Kindred Outside",
+  "MapID": 1073,
+  "A": { "X": 100.0, "Y": 0.0, "Z": 90.0, "ID": 0, "Active": true },
+  "B": { "X": 110.0, "Y": 0.0, "Z": 100.0, "ID": 1, "Active": true },
+  "C": { "X": 100.0, "Y": 0.0, "Z": 110.0, "ID": 2, "Active": true },
+  "D": { "X": 90.0, "Y": 0.0, "Z": 100.0, "ID": 3, "Active": true },
+  "One": { "X": 84.0, "Y": 0.0, "Z": 89.0, "ID": 4, "Active": true },
+  "Two": { "X": 116.0, "Y": 0.0, "Z": 89.0, "ID": 5, "Active": true },
+  "Three": { "X": 116.0, "Y": 0.0, "Z": 111.0, "ID": 6, "Active": true },
+  "Four": { "X": 84.0, "Y": 0.0, "Z": 111.0, "ID": 7, "Active": true }
+}

@@ -1,0 +1,935 @@
+{
+  "UwuP1GarudaScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=122994122467471&preview=1",
+      "strat": "Zeal / The Balance",
+      "layout": "Naur",
+      "credits": "NAUR (naurffxiv.com/ultimate/uwu)"
+    }
+  ],
+  "UwuP2IfritScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=562530446784261&preview=1",
+      "strat": "Zeal / The Balance",
+      "layout": "Naur",
+      "credits": "NAUR (naurffxiv.com/ultimate/uwu)"
+    }
+  ],
+  "UwuP3TitanScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=463534803605261&preview=1",
+      "strat": "Zeal / The Balance",
+      "layout": "Naur",
+      "credits": "NAUR (naurffxiv.com/ultimate/uwu)"
+    }
+  ],
+  "PrimalRouletteScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=430631425646261&preview=1",
+      "layout": "Naur",
+      "credits": "NAUR (naurffxiv.com/ultimate/uwu)"
+    }
+  ],
+  "UltimatePredationScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=222999692467471&preview=1",
+      "layout": "Naur",
+      "credits": "NAUR (naurffxiv.com/ultimate/uwu)"
+    }
+  ],
+  "UltimateAnnihilationScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=930637786646261&preview=1",
+      "strat": "NAUR",
+      "layout": "Naur",
+      "credits": "NAUR (naurffxiv.com/ultimate/uwu)"
+    }
+  ],
+  "UltimateSuppressionScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=830635036646261&preview=1",
+      "layout": "Naur",
+      "credits": "NAUR (naurffxiv.com/ultimate/uwu)"
+    }
+  ],
+  "UcobP1TwintaniaScenario": [
+    {
+      "url": "https://raidplan.io/plan/9WEG4AEGVdru3hyF",
+      "credits": "NAUR (P1)"
+    },
+    {
+      "url": "https://raidplan.io/plan/19yavfslOUU0l1Gp",
+      "credits": "NAUR (Liquid Hell baits)"
+    }
+  ],
+  "UcobP2NaelScenario": [
+    {
+      "url": "https://raidplan.io/plan/DpoJr4oE_kGz_gRU",
+      "credits": "NAUR (P2 Nael)"
+    },
+    {
+      "url": "https://raidplan.io/plan/vi2rSC6mwW_d_QJF",
+      "credits": "NAUR (divebombs)"
+    }
+  ],
+  "UcobP5ExaflaresScenario": [
+    {
+      "url": "https://raidplan.io/plan/Y4WRFLhdHSQ7oLN_",
+      "credits": "NAUR (Golden Bahamut)"
+    }
+  ],
+  "DsrP1KnightsScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=802461081524561",
+      "credits": "PF toolbox (user)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=199680719834861&preview=1",
+      "layout": "OCE P1",
+      "credits": "OCE (Materia) (Toolbox: Phase 1: Knights)",
+      "strat": "OCE (PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=802461081524561&preview=1",
+      "credits": "LPDU (Toolbox: Phase 1)",
+      "strat": "LPDU (PF)"
+    }
+  ],
+  "DsrP2ThordanScenario": [
+    {
+      "url": "https://raidplan.io/plan/NDX-6bF2djrDMB-v",
+      "credits": "NAUR (Start + Strength of the Ward)"
+    },
+    {
+      "url": "https://raidplan.io/plan/2CYKJu6IHzBdolZu",
+      "credits": "NAUR (Sanctity pt. 1, DRK relative dodges)"
+    },
+    {
+      "url": "https://raidplan.io/plan/Src8CpFxCAUUuZEM",
+      "credits": "NAUR (Sanctity pt. 2, meteors)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=110786314454861&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 2: Thordan)",
+      "strat": "OCE (PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=454690614288171&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 2)",
+      "strat": "LPDU (PF)"
+    }
+  ],
+  "DsrP3NidhoggScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=267799249146271",
+      "credits": "NAUR PF toolbox"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=654299805191961&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 3: Nidhogg (Easthogg))",
+      "strat": "OCE (Easthogg)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=275680911422861&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 3)",
+      "strat": "LPDU (Easthogg)"
+    }
+  ],
+  "DsrP4EyesScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=613699253336171",
+      "credits": "NA PF (snake swaps)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=674291612991961&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 4: Eyes)",
+      "strat": "OCE (snake swaps)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=934765675448561&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 4)",
+      "strat": "LPDU (group 1 swaps north)"
+    }
+  ],
+  "DsrP5DeathScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=414790163993271",
+      "credits": "NAUR (conga, dooms anchor)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=268588669900861&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 5: Dark Thordan: Death)",
+      "strat": "OCE (conga, dooms south)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=655564591965561&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 5: Death)",
+      "strat": "LPDU (conga, dooms north)"
+    }
+  ],
+  "DsrP6DoubleDragonsScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=426762112878561",
+      "credits": "NA PF (Light vs Dark)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=375681351422861&preview=1",
+      "credits": "LPDU (Toolbox: P6 - Light vs Dark LPDU Edit)",
+      "strat": "LPDU (Light vs Dark)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=610785126654861&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 6: Double Dragons (MUR))",
+      "strat": "OCE (MUR)"
+    }
+  ],
+  "DsrP6CauterizeScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=426762112878561",
+      "credits": "NA PF (Light vs Dark)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=375681351422861&preview=1",
+      "credits": "LPDU (Toolbox: P6 - Light vs Dark LPDU Edit)",
+      "strat": "LPDU (Light vs Dark)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=610785126654861&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 6: Double Dragons (MUR))",
+      "strat": "OCE (MUR)"
+    }
+  ],
+  "M9sVampStompScenario": [
+    {
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M9sCoffinmakerScenario": [
+    {
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M9sAetherlettingScenario": [
+    {
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M9sVampStomp2Scenario": [
+    {
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M9sFlailsScenario": [
+    {
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M9sHellInACellScenario": [
+    {
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M9sDeathmatchScenario": [
+    {
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M9sFinalScenario": [
+    {
+      "url": "https://raidplan.io/plan/c2L5iJfuYIWXk1v7",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M10sOpenerScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M10sSickestTakeoffScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M10sInsaneAirScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M10sSnakingScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M10sDeepVarialScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M10sDeepAerialScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    },
+    {
+      "url": "https://raidplan.io/plan/qWue79_md0YHCrnW",
+      "credits": "Parallel aerial (Hector PF summary)"
+    }
+  ],
+  "M10sArenaSplitScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M10sXtremeSnakingScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M10sAlleyOopTwoScenario": [
+    {
+      "url": "https://raidplan.io/plan/syjvfhacdxz7awet",
+      "credits": "Toxic Friends (Hector)"
+    }
+  ],
+  "M11sOpenerScenario": [
+    {
+      "url": "https://raidplan.io/plan/HJAbE7fuWodELUSB",
+      "credits": "Toxic Friends"
+    },
+    {
+      "url": "https://raidplan.io/plan/B82fx_zDqUMr5KFC",
+      "credits": "Toxic Friends (2)"
+    }
+  ],
+  "M11sUltimateWeaponsScenario": [
+    {
+      "url": "https://raidplan.io/plan/HJAbE7fuWodELUSB",
+      "credits": "Toxic Friends"
+    },
+    {
+      "url": "https://raidplan.io/plan/B82fx_zDqUMr5KFC",
+      "credits": "Toxic Friends (2)"
+    }
+  ],
+  "M11sOrbitalOmenScenario": [
+    {
+      "url": "https://raidplan.io/plan/HJAbE7fuWodELUSB",
+      "credits": "Toxic Friends"
+    },
+    {
+      "url": "https://raidplan.io/plan/B82fx_zDqUMr5KFC",
+      "credits": "Toxic Friends (2)"
+    }
+  ],
+  "M11sMeteorainScenario": [
+    {
+      "url": "https://raidplan.io/plan/HJAbE7fuWodELUSB",
+      "credits": "Toxic Friends"
+    },
+    {
+      "url": "https://raidplan.io/plan/B82fx_zDqUMr5KFC",
+      "credits": "Toxic Friends (2)"
+    }
+  ],
+  "M11sArenaSplitScenario": [
+    {
+      "url": "https://raidplan.io/plan/HJAbE7fuWodELUSB",
+      "credits": "Toxic Friends"
+    },
+    {
+      "url": "https://raidplan.io/plan/B82fx_zDqUMr5KFC",
+      "credits": "Toxic Friends (2)"
+    }
+  ],
+  "M11sEclipticScenario": [
+    {
+      "url": "https://raidplan.io/plan/HJAbE7fuWodELUSB",
+      "credits": "Toxic Friends"
+    },
+    {
+      "url": "https://raidplan.io/plan/B82fx_zDqUMr5KFC",
+      "credits": "Toxic Friends (2)"
+    }
+  ],
+  "FruP2UsurperOfFrostScenario": [
+    {
+      "url": "https://raidplan.io/plan/PPYgcTqAr4DXZE50",
+      "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/mi0w4jnkggWnOTDT",
+      "credits": "LPDU (Diamond Dust & Mirrors)",
+      "strat": "EU · LPDU"
+    },
+    {
+      "url": "https://raidplan.io/plan/gFwpXMjpVgxgcnpi",
+      "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/pgz322Znkd_Srn8n",
+      "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/VI5eMECB1_yN4u8G",
+      "credits": "LPDU (Light Rampant)",
+      "strat": "EU · LPDU"
+    },
+    {
+      "url": "https://raidplan.io/plan/5HlBHfcjcqn2TjpY",
+      "credits": "LPDU (Intermission)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "FruP3OracleOfDarknessScenario": [
+    {
+      "url": "https://raidplan.io/plan/oYnDQe4ZbVaoxA5r",
+      "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/gU44027CtpmKs-sC",
+      "credits": "NAUR LesBin (Sextuple Apoc, G1 adjust static spreads)"
+    },
+    {
+      "url": "https://raidplan.io/plan/OCGsXXXpUHCT5QiH",
+      "credits": "LPDU (Apocalypse raidplan)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "FruP4UsurperAndOracleScenario": [
+    {
+      "url": "https://raidplan.io/plan/pcrbL0iqrAYMKFV3",
+      "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/scWeh81_SDmJyOsn",
+      "credits": "LPDU (Mami Darklit)",
+      "strat": "EU · LPDU"
+    },
+    {
+      "url": "https://raidplan.io/plan/GIXItxnLI2MJma73",
+      "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/PPZ2sl43DYxq2vZ8",
+      "layout": "Inner Circle",
+      "credits": "LPDU (Crystallize Time raidplan)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP1TeleTrouncingScenario": [
+    {
+      "url": "[stgy:a4VbkvnqedaYql1cKgYD-v1TGR8hYES6gNvOqPYBgBS4rzWTDCbQq0Fkgp+QrWZmNIWoXepYorhK7rKChN-6pvrE2DaytcrTEN41bceJvArBk8N3uqtP4vu620iBV9xjVTPOUrEZvk4MJx3JGVXxpKANohPTVA6DJNOJl3zrHpP0kGLHvxortEtsgi0G3y5ljsSRUvw1TW6Q0iEGrQFOs1pWCu+Gw4nqjsH3JFHrET4hg6V-lIFqOz+q2+MnkSzKRbLwh+Bpb9j9bUm8ARogXrZqm0aidRdmmQsKYfrcr4n3uZhJDA0UqxiMo7VRzx9xvWuwdMBQxGeq4oTxa0AC7PhilxWwyAXy+SXaEQ9v6xGgz1TiCOkGY1IJt7+wOEP4EtF-Yev4+ekB7JwBKnxYfZyTIj2RiYpXGNQm1KzGOopDMX95EtI8Cxcp7OFoFjb4TfY9uLAApZu7ST3hLY8KFHR1CHGLNXjC5Xs0mXAq4jJwrjw6am6G0cnPrD2+uy5ADYRvfe40GNFwuq9Mel]",
+      "credits": "NAUR Kefkabin P1 Strategy Board"
+    },
+    {
+      "url": "https://raidplan.io/plan/saC2CjTaXmSApm6y",
+      "layout": "[LPDU] Big Box",
+      "credits": "LPDU (Tele-trouncing raidplan (box arrows))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP3LimitCutScenario": [
+    {
+      "url": "[stgy:aLWDb60HlUsNdEvWZViOgFvmgP4MN3i9XxfTXTLUKtD9cmF6ubfC3NF3xBvh3Qeth4TbTlzUhjnkOXACq9b0XXSdE07XOgV0C8EWE1rM5nF9V5iKu8dC5ogmeUmRWzZZVh+myTPmI8IJYrQ8aXp0QriSwi4xyXeH2gaCGSYOVnqX6OZm+UpuNua3SnNudPUw5g9XDrYXlyQtj6oKEXOMa-O5sl2msgkYzg2AYymswV7KDk4vFPF-lcg6sZPo8of4HsK65L7cYL6uIHds+aja2QJ0y-swOG6SlJoFmsQ+Jv9Y8fN091eT3xyq8tyE7abOAPXyTlApUl-MBsJpwzdMCqoLMW4YC+holj+g3XaivmFXibufUxQKBQ0fLjWQJ51MoxQZVXh520vns6gqv8woRAqPoQFZ5wIjTt+RmGb73pzzWMTfo6GodFX1Mn2qGH60aldGjXlstR1Dd44cyk2jWu3q8ZH5tXFsZncJZntQJ9aJJlb-YDaerguY8ZXiHD1zjCA6ESA2zisB+7oZ5TSiR1fmhMPAJMdrI+E8J7cW00XocZbLbDahgGaKmOBeN-0y8VU+ldZveGGS3ypGqoEi3vX4lInyXsf+ufkOy7BX6y-H7KIcdKPmdCB3vKBWFWYG8+l5HnqqHgTj4zSJRmHWosJFEKwuAlCjvySRVaST2wTuJ3]",
+      "credits": "NAUR Kefkabin P3 Strategy Board"
+    },
+    {
+      "url": "https://raidplan.io/plan/-j_AAEyx6yACuTve",
+      "credits": "LPDU (LPDU P3 Bowels of Agony + Limit Cut (Middeath))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP5FloodScenario": [
+    {
+      "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+      "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP5CelestriadScenario": [
+    {
+      "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+      "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP5ExaflaresScenario": [
+    {
+      "url": "https://raidplan.io/plan/3wODYtApXBtYAdu0",
+      "credits": "Kefkabin P5 (via WTFDIG)"
+    },
+    {
+      "url": "https://raidplan.io/plan/oUzw_Lko7EgVVn4a",
+      "credits": "LPDU (LPDU P5)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "TopP2PartySynergyScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=324285310725761&preview=1",
+      "credits": "NAUR (Phase 2 toolbox)",
+      "strat": "NA pf"
+    },
+    {
+      "url": "[stgy:aWYVmREYBkoTECOsYxwInhynMvdZ31IPHphrDNhCva-Y0E5pnccin-DTHA9PcV04DuMUkGBIoOXoJJCLZYjTDGyLHYj1EjVrPsR8ca0pmyAa7K0IBFQEXFASo1zbYG4lM6Qgzofspgf6nc3itfvcjNYKp4d6L9R8nq4KcT4P1vCFkaLTVEjkAmD+gR0Jz0BJHF4mPb3h7Ho3yep9x6PUplm6w4DpJI+s1L5yncsyeNJT-NTw4duXtScujbIOWCQ7smUYe8Z3m6wR6GC5hMLq+jw2wTZIBLF1rrwU6PJoBWC9-gJCAE7220BXfs7qq9-acArmoGK8LkZUth349XYyrhy0MuZ7Cj0iPLrpENJu27AFJeyze+cxbnWE+71GeISeRfUgRVNFwuG0NB18]",
+      "credits": "NAUR Strategy Board (Monitors)",
+      "strat": "NA pf"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=502396712985961&preview=1",
+      "credits": "LPDU (P2 toolbox)",
+      "strat": "LPDU"
+    }
+  ],
+  "TopP5DeltaScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=732288275415761&preview=1",
+      "credits": "NAUR / Materia (standard)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=955389449416761&preview=1",
+      "credits": "LPDU (Toolbox)",
+      "strat": "LPDU"
+    }
+  ],
+  "TopP5SigmaScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=107380954136761&preview=1",
+      "credits": "NAUR / Materia (standard)"
+    },
+    {
+      "url": "[stgy:a-56vxyw+Uwm3PyeNbQMxFypxsWJm+KIY0K738YNWS+xAKZOlLUpM2FJXIXUoQR4-WNRT9DZ97ZUwZqcjxfzaDCoXCXWCivH1trvVMFBQb9zWMbkxb8nEbQVMIympVPQD8di3yLEhP-NeEGUMhfLQJF42+icoxbp4YwA66GHRepwGTdL-xvcRvVt23tF-W0XD9bki-HeTGsVDzOeHZFA8UujQcaxG3mNL8Mcf0iKsXSXgEenrABHKegu+K+I94XLYKQ4ReLzjCIXL9GDGzKy6t9J9AYlYucIbpgY7JSX5YskrfzLxfER0bRTISXHr4ZN5LWzR1cdCIQUCN2H0]",
+      "credits": "NAUR Strategy Board (Sigma far glitch)"
+    },
+    {
+      "url": "[stgy:aS74JQwzYRN3yMIgdXI--CI+hmi5372BqG2ryHqdimVQ4CFLDwR+-jCTzK5A75h4jdptxKECKvfee3F83QL6MYijxr0RZFGGM7MBDf2joEToedPgVdJDHmoPD5arW5plPtnm-bj12k0t+i6Ba3jtUuDeGpRR0JNzuCqaQDB+fB4yDAORid91kspPLe0NY32BYoESDcoN0PA52Na-qWmhgil9QXDSD-+9dV06ih4wpfN11ROQoM3I0KCgrcVP4A2HbLeHGZ1j+Xksk6AFBunB4Fk+anv+oZBOWy8MSFUCfzC1i5I0Ch7-pDuY3HWgK1V7EV+kdVTUKfkUPAd+b3HJaK72rVaR]",
+      "credits": "NAUR Strategy Board (Sigma mid glitch)"
+    },
+    {
+      "url": "[stgy:aDQ36EUP9jto-DDFhCOkJbiXlTeOfkKB-k7HVQFrLOf45yO1VZgoQc0mcTN0E0VtD+WGYbpKkWgEPxc2os2xRpq9o3osGMTUJAlrzPzkwZ9fpSYWyGljVr1Naa-I-FUryXhcTPqUTcd9m5wx4pc+YLJoXyZvyvw05fGYJJiy6nu5QjCb2hcj2svYAAiNgMZf-QRe9udhmuyQ7E-QlVhVf2wiUvkbz6GNqL1j3G0-LdEyHjFHR149BI1j6pMM9aB2aQfI51R16FHINyDsM28LkNfgGAsvmUk3pSpiAxwgIbSuzxX+WeKQb69rtmXtwWOxwWbioCf2Sld3Cdu64tuj7TMRsskvDY8tuxPZAkP7CL+rt13EBv6NCAoa3fonfe6aFVBp1DKt2ermiUu-guS1KjALkRU8qXUOEZPIeMCBSysqBfn2AsMnnCuzPTBaNdFS-4CtPSdyP5VDts1I1Haz0295C8wLkPjlTMANTxx3aznFiyGGBcC6DsY4143FBbYzDfAxlL]",
+      "credits": "NAUR Strategy Board (Sigma pt. 2)"
+    }
+  ],
+  "TopP5OmegaScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=078384491946761&preview=1",
+      "credits": "NAUR / Materia (standard)"
+    },
+    {
+      "url": "[stgy:am6PGqRVdgdyj9m9IVmMyLwBqXLhx0iMOnonYhlsDd9KKAJOnVV3J3FqnVnNcoDa0yOOqwMWBl8aVG8YybJ1+IORofRPZwKPOf0N90pcrNO75TKcA-W1m-5KKU9M2fqMemVuTMS5dPIgRcUCHC1EcZeICZTRrLPbAsNu3G5KS7W5DyUGKd8Z5OOnTeTovUaN5qG0Gf5FQPLjQd4D8MUebAZ0zXXXjAsosq4GHzjVwuR6DHb399as3Oh5kPClwR0rXBHaAb732zCSe4xqU2BiDYizSTud98zJKzK6MuKH0BPnMb9KPhr3zHsTqp+tjIN8ntbLVAc4oJPJL4sl-Dik5gDrcHyrluuH7TxfU7m3BbbKEMHRnupXLPMosy73fWzUMDYdGh-WP4spa2HIRvYKwuTG4X739M-IxsDQuL-ojhvwLAlMy8KBfUf25nnY181M0isMymd3+tnsB5XBQ84nw45X6VKpzYaStR1w+59iJDow1uDS-eFdVYLXCh2I3Wazw+5WTt-mpg34XjLi5F]",
+      "credits": "NAUR Strategy Board (Omega pt. 1)"
+    },
+    {
+      "url": "[stgy:aCkFO4KUgqDWJoCovdCsWnRTBZxnaaObF-ToDS6Jnu0AUmwr1XxEM74HWBKTybF2nHNtQBkAOS2dunEVQDbVuRwhQKuhjJR-DIbOO1a1IrUUqCbUpQIofQGJBjlUcg9yZx4pq5X7GFqOjEgA1SxI7aSHwtjrw+i3vvczDZhUwZS9Qw2dAsvI2gLk6rF0ez2cQiLqX2oOtvhJp0dcGNxTHQLwx6BgAU78ti65WVn57w17B7jSdU0Hs4lRaR0LESygnxddfsTiD2szA7NbzrQWv+JuXSM1a9ITxZgyESgA5HrMYLxh7u9+PJlKhoByuz7PGRxp2Y1lWXDuw2-ApsJbYaZjshoBcv2i2XuhNxPTs41JFlyexxOHRJY2k5RhbWIJschYUJoCKQez8Fjv+Aul173LRZdN4rrrmBHcEgGHP6-vCsbj3FgvsSetwz55n5BtisoGnVsVdnwgmp28jOiH-zQacqk57sFaexERGz++AwhonFXi+q14+i75X8O8n8cOojTpG4I0tEA2lVZULDiIAYK8ZOQw6Wy9KHWa9fse]",
+      "credits": "NAUR Strategy Board (Omega pt. 2)"
+    }
+  ],
+  "TopP6WaveCannon2Scenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=829484027197761&preview=1",
+      "credits": "NAUR / Materia (standard)"
+    }
+  ],
+  "DsrP5WrathScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=514795714993271&preview=1",
+      "credits": "NAUR (NA PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=143466228734561&preview=1",
+      "layout": "OCE",
+      "credits": "OCE (Materia) (Toolbox: Phase 5: Dark Thordan: Wrath)",
+      "strat": "OCE (PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=143466228734561&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 5: Wrath)",
+      "strat": "LPDU (PF)"
+    }
+  ],
+  "DsrP7DragonKingScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=448767858029561&preview=1",
+      "layout": "NAUR",
+      "credits": "NAUR (NA PF)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=448767858029561&preview=1",
+      "layout": "LPDU",
+      "credits": "LPDU (Toolbox: Phase 7)",
+      "strat": "LPDU (3/3/2 every Akh Morn)"
+    }
+  ],
+  "FruP5PandoraScenario": [
+    {
+      "url": "https://raidplan.io/plan/xE5dM62WDf6sYUYf",
+      "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    },
+    {
+      "url": "https://raidplan.io/plan/Bf91HcD3ckk_S-Lw",
+      "credits": "Materia Raiding (materiaraiding.pages.dev/ultimate/fru)"
+    }
+  ],
+  "UmadP3BlackHoleScenario": [
+    {
+      "url": "[stgy:aLWDb60HlUsNdEvWZViOgFvmgP4MN3i9XxfTXTLUKtD9cmF6ubfC3NF3xBvh3Qeth4TbTlzUhjnkOXACq9b0XXSdE07XOgV0C8EWE1rM5nF9V5iKu8dC5ogmeUmRWzZZVh+myTPmI8IJYrQ8aXp0QriSwi4xyXeH2gaCGSYOVnqX6OZm+UpuNua3SnNudPUw5g9XDrYXlyQtj6oKEXOMa-O5sl2msgkYzg2AYymswV7KDk4vFPF-lcg6sZPo8of4HsK65L7cYL6uIHds+aja2QJ0y-swOG6SlJoFmsQ+Jv9Y8fN091eT3xyq8tyE7abOAPXyTlApUl-MBsJpwzdMCqoLMW4YC+holj+g3XaivmFXibufUxQKBQ0fLjWQJ51MoxQZVXh520vns6gqv8woRAqPoQFZ5wIjTt+RmGb73pzzWMTfo6GodFX1Mn2qGH60aldGjXlstR1Dd44cyk2jWu3q8ZH5tXFsZncJZntQJ9aJJlb-YDaerguY8ZXiHD1zjCA6ESA2zisB+7oZ5TSiR1fmhMPAJMdrI+E8J7cW00XocZbLbDahgGaKmOBeN-0y8VU+ldZveGGS3ypGqoEi3vX4lInyXsf+ufkOy7BX6y-H7KIcdKPmdCB3vKBWFWYG8+l5HnqqHgTj4zSJRmHWosJFEKwuAlCjvySRVaST2wTuJ3]",
+      "credits": "NAUR Kefkabin P3 Strategy Board"
+    },
+    {
+      "url": "https://raidplan.io/plan/vO5T6KpnHKV4tOXo",
+      "credits": "LPDU (LPDU P3 Earthquake (D>S>A black holes, role stomps))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP2ForsakenScenario": [
+    {
+      "url": "[stgy:aID8fpnZ3iexQ3f-gK5tBtz0BCpSXPtGsRqq6VaoCf8TSAdLETHCXaUDLhkqUAZHgmv1kpfEkpBRlM0tRwoDcrVBmf2xIELbURoeUBknMlDqAISMTlta0zOAh5XdGEF34OxhJTl5FAbu7WXSwN60jmaMfbttb622BvD+kRBG3HztsZqY9NSxGihrDtjMxePr8Wwb7k1aU+3NnRLanHzsf6nhP4pP7XllhrDdv-ol-j8HuSn4QU21xfjuM2mklzUD8JaHR3fEexN3NqWtafNoKTn7hcqw4fJKYB-mfhvz7Gd2GMtLRLwjan5WtLh74fJybV7zM05jORBfuxC-Azb26vmfHApa3KeNnRC-22veAlB-cg06Qc+8tGsQhsKLPjPyKsarj53LxRISjihRPzwZV0JD1Wo2jMFTaxhp6ZF3C3RCXhCe1GroIpvMi8TiF3rOu1yY0agNEKB3fBlSePT+ToKlaFcq7v4T5FrbpK5saIHLNqxJ8SpRb-3wRyMKOPvj-bg6VkTkUXrQtYgPOhXIKZKhORDPVyQsGhGf7sC1Lyvimq+LYPkZKv7PRYts8p5LSMaGV7wdNTVLb4ZKKJS3MrWntTEExdXTixrEI+U0C5DjbKQgoJozdMg0gJrKYiAE0dqgr-iTjqOgAdIwxnM8EYrXgJ4S-93BbVB7c5Wu-TgkMkfbqLuX1dwUpyzHEo2GBDZIGNhSB4zKVQV2yJnqGUIeNzzME5cjldWeeKF6s14Y1kk-eCXNhcR2XKno51s0E+LjT8fTaKLQF2]",
+      "credits": "NAUR Kefkabin P2 Strategy Board"
+    },
+    {
+      "url": "https://raidplan.io/plan/UATE__aDcw1-bgVv",
+      "credits": "Kroxy-Rinon 3/4/1",
+      "strat": "Kroxy-Rinon 341 (melee flex)"
+    },
+    {
+      "url": "https://raidplan.io/plan/uq7zdjvuu7uuw8fj",
+      "credits": "South Adjust",
+      "strat": "South Flex 341"
+    },
+    {
+      "url": "https://raidplan.io/plan/142oXOZpPc_jh3dd",
+      "credits": "LPDU P2",
+      "strat": "EU · LPDU"
+    },
+    {
+      "url": "https://raidplan.io/plan/lZWqxfxvyhF9sp3Z",
+      "credits": "Meow's Braindead P2 Buddy",
+      "strat": "[Old] p3Z Buddy Meow"
+    },
+    {
+      "url": "https://raidplan.io/plan/rtc1FcuZFMuyBzP6",
+      "layout": "DN Zenith Waymarks",
+      "credits": "South adjust, stacks anchor (adapted from Meow's)",
+      "strat": "[Old] zP6 South adjust"
+    }
+  ],
+  "UmadP4KefkaSaysScenario": [
+    {
+      "url": "https://raidplan.io/plan/ChcTBFAcFMZKFVKo",
+      "credits": "Kefka Says Gazes Mid by Dank"
+    },
+    {
+      "url": "https://raidplan.io/plan/guufe9q559evt7pj",
+      "credits": "LPDU (LPDU P4 overview)",
+      "strat": "EU · LPDU"
+    },
+    {
+      "url": "https://raidplan.io/plan/VvVCuABdEYe1LnGO",
+      "credits": "LPDU (LPDU P4 debuffs)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "TeaP1LivingLiquidScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=725383877116761&preview=1",
+      "layout": "PF Trines",
+      "credits": "NAUR (Toolbox: Living Liquid)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=830419115443951&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Living Liquid (LPDU))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "TeaI1LimitCutScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=803293127441961&preview=1",
+      "layout": "PF Trines",
+      "credits": "NAUR (Toolbox: Limit Cut)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=240411819443951&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Limit Cut (LPDU))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "TeaP2BjCcScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=492297437831961&preview=1",
+      "layout": "PF Trines",
+      "credits": "NAUR (Toolbox: BJCC)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=340414049443951&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Split BJ/CC (LPDU))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "TeaI2TemporalStasisScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=860745463802461&preview=1",
+      "layout": "PF Trines",
+      "credits": "NAUR (Toolbox: Alexander Prime - Timestop / Inception)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=105865886660661&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Alexander Prime, Timestop (LPDU))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "TeaP3AlexanderPrimeScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=537197026169861&preview=1",
+      "layout": "PF Trines",
+      "credits": "NAUR (Toolbox: Wormhole)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=105865886660661&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Alexander Prime, Inception (LPDU))",
+      "strat": "EU · LPDU"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=236244852760461&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Wormhole (LPDU))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "TeaP4PerfectAlexanderScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=170875560147661&preview=1",
+      "layout": "PF Trines",
+      "credits": "NAUR (Toolbox: Perfect Alexander)"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=205867198660661&preview=1",
+      "layout": "PF Trines",
+      "credits": "LPDU (Toolbox: Perfect Alexander (LPDU))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "TopP1ProgramLoopScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=832999250798471&preview=1",
+      "credits": "NAUR (P1: Omega (Beetle) (Toolbox))"
+    },
+    {
+      "url": "https://raidplan.io/plan/7gDX3dkkPX1kO9u2",
+      "credits": "LPDU (P1: Omega raidplan)",
+      "strat": "LPDU"
+    },
+    {
+      "url": "https://raidplan.io/plan/7gDX3dkkPX1kO9u2",
+      "credits": "LPDU (P1: Omega raidplan)",
+      "strat": "LPDU (automarkers)"
+    }
+  ],
+  "TopP1PantokratorScenario": [
+    {
+      "url": "https://raidplan.io/plan/7gDX3dkkPX1kO9u2",
+      "credits": "LPDU (P1: Omega raidplan)",
+      "strat": "LPDU"
+    }
+  ],
+  "TopP3IntermissionScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=243183080764761&preview=1",
+      "credits": "NAUR (P3: Omega Reconfigured (Final Omega) (Toolbox))"
+    },
+    {
+      "url": "[stgy:aOK1X5gi086wNTdhs50fkbQSKUZDO3ef6YlgJg0IrA0ipDwc7KZQ94U4TEU4Mfs5aUpGCjccRgA56YLzEnFMq8qYetA4wbqpRaupzir36UKlhNQz3wgnZvaS8N4Nm6rDxl8tR2oUikP+o-IUoxHyGIDGQCMlU8Fwp3GvfPg7CywbUROblKYnusG736Jiy70rR49cKNb-c9A5aYx8SBODWE1veBIXyBTSOWO49Da3BVg+Ahvmy7XbQ7dEzrN8+hWx9tVDkoMZMWqCLWlNwU6h6Bg3ODgYF3v1ReAbGaXi]",
+      "credits": "NAUR (Intermission)"
+    },
+    {
+      "url": "https://raidplan.io/plan/46r495ZATq3kCqz1",
+      "credits": "LPDU (P3: Transition raidplan)",
+      "strat": "LPDU"
+    },
+    {
+      "url": "https://raidplan.io/plan/46r495ZATq3kCqz1",
+      "credits": "LPDU (P3: Transition raidplan)",
+      "strat": "LPDU (automarkers)"
+    }
+  ],
+  "TopP3HelloWorldScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=243183080764761&preview=1",
+      "credits": "NAUR (P3: Omega Reconfigured (Final Omega) (Toolbox))"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=702399575985961&preview=1",
+      "credits": "LPDU (Hello World)",
+      "strat": "LPDU"
+    }
+  ],
+  "TopP3MonitorsScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=243183080764761&preview=1",
+      "credits": "NAUR (P3: Omega Reconfigured (Final Omega) (Toolbox))"
+    },
+    {
+      "url": "[stgy:aWYVmREYBkoTECOsYxwInhynMvdZ31IPHphrDNhCva-Y0E5pnccin-DTHA9PcV04DuMUkGBIoOXoJJCLZYjTDGyLHYj1EjVrPsR8ca0pmyAa7K0IBFQEXFASo1zbYG4lM6Qgzofspgf6nc3itfvcjNYKp4d6L9R8nq4KcT4P1vCFkaLTVEjkAmD+gR0Jz0BJHF4mPb3h7Ho3yep9x6PUplm6w4DpJI+s1L5yncsyeNJT-NTw4duXtScujbIOWCQ7smUYe8Z3m6wR6GC5hMLq+jw2wTZIBLF1rrwU6PJoBWC9-gJCAE7220BXfs7qq9-acArmoGK8LkZUth349XYyrhy0MuZ7Cj0iPLrpENJu27AFJeyze+cxbnWE+71GeISeRfUgRVNFwuG0NB18]",
+      "credits": "NAUR (Monitors (P3))"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=736282987145761&preview=1",
+      "credits": "LPDU (P3: Monitors toolbox)",
+      "strat": "LPDU"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=736282987145761&preview=1",
+      "credits": "LPDU (P3: Monitors toolbox)",
+      "strat": "LPDU (automarkers)"
+    }
+  ],
+  "TopP4BlueScreenScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=142998596798471&preview=1",
+      "credits": "NAUR (P4: Blue Screen (Toolbox))"
+    },
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=595188367474761&preview=1",
+      "credits": "LPDU (Toolbox)",
+      "strat": "LPDU"
+    }
+  ],
+  "TopP6AlphaOmegaScenario": [
+    {
+      "url": "https://ff14.toolboxgaming.space/?id=829484027197761&preview=1",
+      "credits": "NAUR (P6: Alpha Omega (Toolbox))"
+    },
+    {
+      "url": "https://raidplan.io/plan/mh3bX4KJ9d8rT9nk",
+      "credits": "LPDU (P6: Alpha Omega raidplan)",
+      "strat": "LPDU"
+    }
+  ],
+  "UcobP3QuickmarchScenario": [
+    {
+      "url": "https://raidplan.io/plan/3zSKK0DXeJgCLadx",
+      "credits": "NAUR (Quickmarch - uptime)"
+    }
+  ],
+  "UcobP3BlackfireScenario": [
+    {
+      "url": "https://raidplan.io/plan/BJPnHRQMEsmOyapB",
+      "credits": "NAUR (Blackfire - DPS CCW, supports CW)"
+    }
+  ],
+  "UcobP3FellruinScenario": [
+    {
+      "url": "https://raidplan.io/plan/-83d6AilbZGqba3j",
+      "credits": "NAUR (Fellruin - party neuro opposite Bahamut)"
+    }
+  ],
+  "UcobP3HeavensfallScenario": [
+    {
+      "url": "https://raidplan.io/plan/NGpZ9S-3kiLsDzAY",
+      "credits": "NAUR (Heavensfall - R1 tower under Nael)"
+    }
+  ],
+  "UcobP3TenstrikeScenario": [
+    {
+      "url": "https://raidplan.io/plan/2wu2LOy8wKhG29Tr",
+      "credits": "NAUR (Tenstrike - jump to show you're covering the hatch; 1 is always safe for Earthshakers)"
+    }
+  ],
+  "UcobP3GrandOctetScenario": [
+    {
+      "url": "https://raidplan.io/plan/iunTUxGNwjAGF_7K",
+      "credits": "NAUR (Grand Octet - tank LB3; without tank LB3, bait Twin CCW (left) and stack CW of Twin (right))"
+    }
+  ],
+  "UcobP4AddsScenario": [
+    {
+      "url": "https://raidplan.io/plan/AMEhnLbUmlTb7ij3",
+      "credits": "NAUR (Raidplan: Adds)"
+    }
+  ],
+  "UcobP5GoldenBahamutScenario": [
+    {
+      "url": "https://raidplan.io/plan/Y4WRFLhdHSQ7oLN_",
+      "credits": "NAUR (Raidplan: Golden Bahamut)"
+    }
+  ],
+  "UmadP2TrinesScenario": [
+    {
+      "url": "https://raidplan.io/plan/apkh6ytq72w8pt3v",
+      "credits": "NAUR Kefkabin (Strat: Trines (party N CW, tanks NW CCW) (Raidplan))",
+      "strat": "Party first CW, tanks near and far"
+    },
+    {
+      "url": "https://raidplan.io/plan/9aBIH3XPTrBlP2H9",
+      "credits": "LPDU (LPDU Trines)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP1OpeningScenario": [
+    {
+      "url": "https://raidplan.io/plan/_5FyPYATLhNYkq8S",
+      "layout": "[LPDU] Big Box",
+      "credits": "LPDU (LPDU P1 raidplan)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "UmadP3DecisiveBattleScenario": [
+    {
+      "url": "https://raidplan.io/plan/-j_AAEyx6yACuTve",
+      "credits": "LPDU (LPDU P3 Bowels of Agony + Limit Cut (Middeath))",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "FruP1FatebreakerScenario": [
+    {
+      "url": "https://raidplan.io/plan/VDACL8AfJQ485AxD",
+      "credits": "LPDU (Full Phase 1 raidplan)",
+      "strat": "EU · LPDU"
+    }
+  ],
+  "M12sReplication2Scenario": [
+    {
+      "url": "https://raidplan.io/plan/jaakesbessc2uv7h",
+      "layout": "Banana",
+      "credits": "Banana Codex M12SP2",
+      "strat": "Banana Codex"
+    }
+  ]
+}

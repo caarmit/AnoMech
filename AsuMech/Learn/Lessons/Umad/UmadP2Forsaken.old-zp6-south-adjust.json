@@ -1,0 +1,221 @@
+{
+  "scenario": "UmadP2ForsakenScenario",
+  "strat": "[Old] zP6 South adjust",
+  "sources": [
+    {
+      "label": "WTFDIG (kefkabin), MIT",
+      "url": "https://github.com/mczub/wtfdig/tree/aa79375/src/routes/ultimates/umad"
+    },
+    {
+      "label": "NAUR Kefkabin - Forsaken mini guide",
+      "url": "https://www.youtube.com/watch?v=iBMu1q1dZcA"
+    },
+    {
+      "label": "Raidplan: South adjust, stacks anchor (zP6)",
+      "url": "https://raidplan.io/plan/rtc1FcuZFMuyBzP6"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 1,
+        "line": 45
+      },
+      "title": "Line up next to your buddy",
+      "cue": "Kefka appears",
+      "rule": "Supports west, DPS east, each beside their buddy so you can see both markers: MT+H1 north-west, OT+H2 south-west, M1+R1 north-east, M2+R2 south-east. Different markers in your pair: you take the first towers (1-3 and 8). The same marker: you help first and take towers 4-7.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 10.16,
+        "line": 46
+      },
+      "title": "Towers 1: group 1 soaks",
+      "cue": "Forsaken resolves",
+      "rule": "Group 1 = both stack markers and their buddies (MT+H1, OT+H2, M1+physical ranged, M2+caster): towers 1-3 and 8; the other four: towers 4-7. Left/right = facing Kefka from the towers. Odd towers: left tower = a stack on Kefka's side + the cone at the far point; right tower = the other stack facing the left tower + the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 25.17,
+        "line": 47
+      },
+      "title": "Towers 2: group 1 soaks",
+      "cue": "Towers 2 appear",
+      "rule": "Group 1 soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: order by your spots on your group's last set (after odd: left stack > left cone > right stack > right spread; after even: left cone > left spread > right spread > right cone), the first goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 33.3,
+        "line": 48
+      },
+      "title": "Bait Past's or Future's End (1)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 39.21,
+        "line": 49
+      },
+      "title": "Towers 3: group 1 soaks",
+      "cue": "Towers 3 appear",
+      "rule": "Group 1 soaks. Odd towers: left tower = a stack on Kefka's side + the cone at the far point; right tower = the other stack facing the left tower + the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: order by your spots on your group's last set (after odd: left stack > left cone > right stack > right spread; after even: left cone > left spread > right spread > right cone), the first goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 47.22,
+        "line": 50
+      },
+      "title": "Towers 4: group 2 soaks",
+      "cue": "Towers 4 appear",
+      "rule": "Group 2 (not group 1) soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: healer > tank > melee > ranged, the first goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 54.35,
+        "line": 51
+      },
+      "title": "Bait Past's or Future's End (2)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 59.26,
+        "line": 52
+      },
+      "title": "Towers 5: group 2 soaks",
+      "cue": "Towers 5 appear",
+      "rule": "Group 2 (not group 1) soaks. Odd towers: left tower = a stack on Kefka's side + the cone at the far point; right tower = the other stack facing the left tower + the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: order by your spots on your group's last set (after odd: left stack > left cone > right stack > right spread; after even: left cone > left spread > right spread > right cone), the first goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 66.4,
+        "line": 53
+      },
+      "title": "Towers 6: group 2 soaks",
+      "cue": "Towers 6 appear",
+      "rule": "Group 2 (not group 1) soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: order by your spots on your group's last set (after odd: left stack > left cone > right stack > right spread; after even: left cone > left spread > right spread > right cone), the first goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 75.4,
+        "line": 54
+      },
+      "title": "Bait Past's or Future's End (3)",
+      "cue": "Kefka casts Past's End or Future's End",
+      "rule": "Read Kefka's cast. Past's End: everyone at max melee between where the next two towers spawn (one more step around); Future's End: everyone at max melee on the opposite side, away from them.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 81.31,
+        "line": 55
+      },
+      "title": "Towers 7: group 2 soaks",
+      "cue": "Towers 7 appear",
+      "rule": "Group 2 (not group 1) soaks. Odd towers: left tower = a stack on Kefka's side + the cone at the far point; right tower = the other stack facing the left tower + the spread on the outer side. Helpers: the tank stands inside by the left stack, the healer baits the cone past the left tower, both DPS join the right stack between the towers. Same marker: order by your spots on your group's last set (after odd: left stack > left cone > right stack > right spread; after even: left cone > left spread > right spread > right cone), the first goes left.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 90.32,
+        "line": 56
+      },
+      "title": "Towers 8: group 1 soaks",
+      "rule": "Group 1 soaks. Even towers: each tower = a cone on the inner edge + a spread on the far edge. Helpers: the healer and the ranged bait the cones wide of the left and right tower; the tank (left) and the melee (right) bait the clones on Kefka's ring, away from the towers. Same marker: order by your spots on your group's last set (after odd: left stack > left cone > right stack > right spread; after even: left cone > left spread > right spread > right cone), the first goes left.",
+      "tolerance": 2.5,
+      "skip": false,
+      "cue": "Towers 8 appear"
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 96.45,
+        "line": 61
+      },
+      "title": "Gather at A",
+      "cue": "The last towers resolve",
+      "rule": "Everyone runs to A, at max melee, for the final Past's or Future's End, wherever the last towers were. Many groups bait between the last two towers instead: pick that in the scenario settings if yours does.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "UmadP2ForsakenZP6SouthAdjustAiHelper",
+        "time": 101.16,
+        "line": 62
+      },
+      "title": "Last Past's or Future's End",
+      "rule": "Past's End: stay where you baited. Future's End: move straight through to the opposite side of Kefka, max melee.",
+      "tolerance": 2.5,
+      "skip": false,
+      "cue": "Kefka turns to face the party"
+    }
+  ],
+  "toolbox": {
+    "planId": "rtc1FcuZFMuyBzP6",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@1": 5,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@10.16": 8,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@25.17": 12,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@33.3": 16,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@39.21": 18,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@47.22": 20,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@54.35": 16,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@59.26": 22,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@66.4": 24,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@75.4": 16,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@81.31": 24,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@90.32": 26,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@96.45": 27,
+      "UmadP2ForsakenZP6SouthAdjustAiHelper@101.16": 27
+    },
+    "exampleSeed": 19,
+    "residual": 7.3,
+    "pages": [1, 2, 3, 4, 6, 7, 9, 10, 11, 14, 15, 17, 19, 21, 23, 25]
+  },
+  "draft": true
+}

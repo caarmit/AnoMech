@@ -1,0 +1,306 @@
+{
+  "scenario": "M11sMeteorainScenario",
+  "strat": "Hector (Toxic)",
+  "sources": [
+    {
+      "label": "Hector Hectorson - M11S guide (The Tyrant)",
+      "url": "https://www.youtube.com/watch?v=w1uuwzhyf5A"
+    },
+    {
+      "label": "WTFDIG - Hector",
+      "url": "https://wtfdig.info/74/m11s#hector"
+    },
+    {
+      "label": "Toxic Friends - whole fight",
+      "url": "https://raidplan.io/plan/HJAbE7fuWodELUSB#15"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 0.5,
+        "line": 47
+      },
+      "title": "First line stack at north-west",
+      "cue": "Meteorain",
+      "rule": "Everyone but the melee stacks 7m north-west for the first Fearsome Fireball, tanks in front.",
+      "roles": {
+        "MainTank": {
+          "rule": "Stand in front of the stack, between the boss and the party."
+        },
+        "OffTank": {
+          "rule": "Stand in front of the stack, between the boss and the party."
+        },
+        "MeleeDpsA": {
+          "rule": "Hug the boss on the north-east side, you bait the first meteor there."
+        },
+        "MeleeDpsB": {
+          "rule": "Hug the boss on the south-west side, you bait the first meteor there."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 12.5,
+        "line": 48
+      },
+      "title": "Melee bait the first meteors",
+      "cue": "Meteor markers on both melee",
+      "rule": "The meteor order is melee, healers, ranged. The rest stay in the stack.",
+      "roles": {
+        "MeleeDpsA": {
+          "rule": "Drop your meteor 7m north-east. It gets destroyed by the next stack."
+        },
+        "MeleeDpsB": {
+          "rule": "Drop your meteor 7m south-west. It is the first of the three that must stay up."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 19.31,
+        "line": 60
+      },
+      "title": "Tanks take the first tethers",
+      "cue": "The first line stack hits",
+      "rule": "Two meteors get tethered, always the ones closest to the boss. The tanks step into the tethers and stretch them. The party stays where it is.",
+      "roles": {
+        "MainTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more northern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        },
+        "OffTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more southern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 19.31,
+        "line": 54
+      },
+      "title": "After Fearsome Fireball hits you",
+      "tolerance": 2,
+      "skip": true
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 20.51,
+        "line": 61
+      },
+      "title": "Stack behind the north-east meteor",
+      "cue": "The first meteors land",
+      "rule": "Melee and ranged stack behind the north-east meteor. The next line stack goes through it and destroys it. The healers stay out for their own meteors.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 22.52,
+        "line": 66
+      },
+      "title": "Healers bait the second meteors",
+      "cue": "Meteor markers on both healers",
+      "rule": "Melee and ranged hold the stack behind the north-east meteor.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Drop your meteor 7m north-west. It gets destroyed by the third stack."
+        },
+        "ShieldHealer": {
+          "rule": "Drop your meteor 14m south-west, right behind the first one."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "from": 22.76,
+        "to": 42.79,
+        "line": 99
+      },
+      "title": "Tanks take the tethers",
+      "cue": "Two shades tether two meteors",
+      "rule": "Two meteors get tethered, always the ones closest to the boss. The tanks step into the tethers and stretch them. The party stays where it is.",
+      "roles": {
+        "MainTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more northern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        },
+        "OffTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more southern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 28.53,
+        "line": 79
+      },
+      "title": "Tanks change tethers",
+      "cue": "Foregone Fatality hits the tanks",
+      "rule": "Two meteors get tethered, always the ones closest to the boss. The tanks step into the tethers and stretch them. The party stays where it is.",
+      "roles": {
+        "MainTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more northern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        },
+        "OffTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more southern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 29.24,
+        "line": 72
+      },
+      "title": "Melee behind the north-west meteor",
+      "cue": "The second line stack hits",
+      "rule": "The north-east meteor is gone. Melee go behind the north-west one for the third stack.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Hug the boss on the west side and wait for your meteor marker."
+        },
+        "CasterDps": {
+          "rule": "Hug the boss on the south side and wait for your meteor marker."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 30.53,
+        "line": 80
+      },
+      "title": "Healers join the north-west stack",
+      "cue": "The second meteors land",
+      "rule": "Healers and melee stack behind the north-west meteor. The third line stack goes through it and destroys it.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 32.530003,
+        "line": 85
+      },
+      "title": "Ranged bait the last meteors",
+      "cue": "Meteor markers on both ranged",
+      "rule": "Healers and melee hold the stack behind the north-west meteor.",
+      "roles": {
+        "PhysRangedDps": {
+          "rule": "Drop your meteor in the south-west corner, in line behind the other two."
+        },
+        "CasterDps": {
+          "rule": "Drop your meteor 7m north-east. It gets destroyed by the last stack."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 38.550003,
+        "line": 94
+      },
+      "title": "Tanks change tethers",
+      "cue": "Foregone Fatality hits the tanks",
+      "rule": "Two meteors get tethered, always the ones closest to the boss. The tanks step into the tethers and stretch them. The party stays where it is.",
+      "roles": {
+        "MainTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more northern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        },
+        "OffTank": {
+          "rule": "Two meteors get tethered, always the ones closest to the boss. Take the more southern one: stand on the line between the meteor and its shade, as far from the meteor as you can."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 39.21,
+        "line": 91
+      },
+      "title": "Leave the north-west meteor",
+      "cue": "The third line stack hits",
+      "rule": "The north-west meteor is about to explode. Healers and melee run to the north wall.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 40.540005,
+        "line": 95
+      },
+      "title": "Last stack behind the north-east meteor",
+      "cue": "The last meteors land",
+      "rule": "All healers and DPS stack behind the north-east meteor. The fourth line stack destroys it.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M11sMeteorainAi",
+        "time": 49.18,
+        "line": 101
+      },
+      "title": "Hide behind the south-west meteors",
+      "cue": "The fourth line stack hits",
+      "rule": "Everyone runs to the south-west corner, behind the row of three meteors. Triple Tyrannhilation hits three times, each hit breaks one.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "HJAbE7fuWodELUSB+B82fx_zDqUMr5KFC",
+    "roleMap": {
+      "CasterDps": "dps4",
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3"
+    },
+    "steps": {
+      "M11sMeteorainAi@0.5": 10,
+      "M11sMeteorainAi@12.5": 10,
+      "M11sMeteorainAi@19.31": 11,
+      "M11sMeteorainAi@20.51": 11,
+      "M11sMeteorainAi@22.52": 11,
+      "M11sMeteorainAi@29.24": 12,
+      "M11sMeteorainAi@30.53": 12,
+      "M11sMeteorainAi@32.53": 12,
+      "M11sMeteorainAi@40.54": 13,
+      "M11sMeteorainAi@49.18": 13
+    },
+    "exampleSeed": 2,
+    "residual": 5.4,
+    "pages": [10, 11, 12, 13]
+  },
+  "draft": true
+}

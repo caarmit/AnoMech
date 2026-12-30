@@ -1,0 +1,242 @@
+{
+  "scenario": "DsrP6CauterizeScenario",
+  "strat": "NA PF (Light vs Dark)",
+  "sources": [
+    {
+      "label": "NAUR - Toolbox: Double Dragon",
+      "url": "https://ff14.toolboxgaming.space/?id=426762112878561&preview=1"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 99.3,
+        "line": 99
+      },
+      "title": "Regroup in the middle",
+      "cue": "Mortal Atonement on you",
+      "rule": "Stack at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 101.770004,
+        "line": 100
+      },
+      "title": "Light parties north and south",
+      "cue": "Mortal Atonement on you",
+      "rule": "Light party 1 stacks 6m north of the centre, light party 2 6m south, so each healer's stack has four players.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 110.159996,
+        "line": 101
+      },
+      "title": "Regroup in the middle",
+      "cue": "Akh Afah hits you",
+      "rule": "Stack at the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 116.4,
+        "line": 102
+      },
+      "title": "Hallowed Wings 2: tanks take the plumes",
+      "cue": "Nidhogg casts Hot Wing or Hot Tail",
+      "rule": "Stay in the half Hraesvelgr's wing leaves safe: near the middle line for Hot Wing, 13m out for Hot Tail. With Hraesvelgr's head down the party goes to the west wall; with his head up, to the east wall.",
+      "roles": {
+        "MainTank": {
+          "rule": "Take a plume at the wall: the east wall next to Hraesvelgr when his head is down, the west wall when it is up."
+        },
+        "OffTank": {
+          "rule": "Take the other plume in the middle of the line."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 123.119995,
+        "line": 103
+      },
+      "title": "Pass Mortal Vow to the next melee",
+      "cue": "Hallowed Plume hits you",
+      "rule": "Wait 9m south of the centre while the off tank passes Mortal Vow in the middle.",
+      "roles": {
+        "OffTank": {
+          "rule": "Stand at the centre."
+        },
+        "MeleeDpsA": {
+          "rule": "If M2 was the first Mortal Vow, wait south with the party. Otherwise meet the off tank in the centre and take it."
+        },
+        "MeleeDpsB": {
+          "rule": "If you were the first Mortal Vow, meet the off tank in the centre and take it this time. Otherwise wait south with the party."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 131.45999,
+        "line": 104
+      },
+      "title": "Stack north of the centre",
+      "cue": "Mortal Atonement on you",
+      "rule": "Stack 3m north of the centre.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 135.4,
+        "line": 105
+      },
+      "title": "Second Wyrmsbreath: fixed spots",
+      "cue": "Mortal Atonement on you",
+      "rule": "Tanks: if both dragons glow, stack at the centre to share the buster; otherwise the main tank goes north-west and the off tank south-east. Everyone else has a fixed spot so only one tether reaches you.",
+      "roles": {
+        "RegenHealer": {
+          "rule": "Go to the north wall."
+        },
+        "ShieldHealer": {
+          "rule": "Go to the south wall."
+        },
+        "MeleeDpsA": {
+          "rule": "Go to 10m north of the centre."
+        },
+        "MeleeDpsB": {
+          "rule": "Go to 10m south of the centre."
+        },
+        "PhysRangedDps": {
+          "rule": "Go to the south-west wall."
+        },
+        "CasterDps": {
+          "rule": "Go to the north-east wall."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 142.67,
+        "line": 106
+      },
+      "title": "Wait north for the dives",
+      "cue": "Ice Breath hits you",
+      "rule": "Wait 8m north of the centre, tanks further out, until the dives start.",
+      "roles": {
+        "MainTank": {
+          "rule": "Wait 15m north of the centre."
+        },
+        "OffTank": {
+          "rule": "Wait 15m north of the centre."
+        }
+      },
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 149.8,
+        "line": 107
+      },
+      "title": "Cauterize: stand in the other dragon's lane",
+      "cue": "Cauterize cast starts",
+      "rule": "Nidhogg and Hraesvelgr dive down the two north lanes. If Hraesvelgr's tether hit you, stand in Nidhogg's lane; if Nidhogg's hit you, stand in Hraesvelgr's lane, 8m north of the centre.",
+      "roles": {
+        "MainTank": {
+          "rule": "Go to the north wall."
+        },
+        "OffTank": {
+          "rule": "Go to the north wall."
+        }
+      },
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 155.09999,
+        "line": 109
+      },
+      "title": "Stack at the north wall",
+      "cue": "Frostbite on you",
+      "rule": "Stack at the north wall.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 162.34,
+        "line": 110
+      },
+      "title": "Last Mortal Vow pass at the north wall",
+      "cue": "Nidhogg's landing hits",
+      "rule": "The melee with the Vow and R2 stay at the north wall for the pass. Everyone else runs back to the middle, away from them.",
+      "tolerance": 2,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "DsrP6DoubleDragonsAi",
+        "time": 165.5,
+        "line": 111
+      },
+      "title": "Group up in the middle",
+      "cue": "The Vow is passed",
+      "rule": "Join the party in the middle and burn both dragons before the enrage.",
+      "tolerance": 1.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "426762112878561",
+    "roleMap": {
+      "OffTank": "tank1",
+      "MainTank": "tank2",
+      "ShieldHealer": "healer2",
+      "RegenHealer": "healer1",
+      "MeleeDpsB": "dps3",
+      "CasterDps": "dps4",
+      "MeleeDpsA": "dps2",
+      "PhysRangedDps": "dps1"
+    },
+    "steps": {
+      "DsrP6DoubleDragonsAi@99.3": 23,
+      "DsrP6DoubleDragonsAi@101.77": 24,
+      "DsrP6DoubleDragonsAi@110.16": 24,
+      "DsrP6DoubleDragonsAi@116.4": 25,
+      "DsrP6DoubleDragonsAi@123.12": 27,
+      "DsrP6DoubleDragonsAi@131.46": 28,
+      "DsrP6DoubleDragonsAi@135.4": 28,
+      "DsrP6DoubleDragonsAi@142.67": 32,
+      "DsrP6DoubleDragonsAi@149.8": 33,
+      "DsrP6DoubleDragonsAi@155.1": 34,
+      "DsrP6DoubleDragonsAi@162.34": 35,
+      "DsrP6DoubleDragonsAi@165.5": 35
+    },
+    "exampleSeed": 4,
+    "residual": 8.6,
+    "pages": [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+  },
+  "draft": true
+}

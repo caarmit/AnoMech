@@ -1,0 +1,151 @@
+{
+  "scenario": "M12sReplication2Scenario",
+  "strat": "Banana Codex",
+  "sources": [
+    {
+      "label": "Banana Codex raidplan",
+      "url": "https://raidplan.io/plan/jaakesbessc2uv7h"
+    },
+    {
+      "label": "WTFDIG M12S (Rep 2: Banana Codex)",
+      "url": "https://wtfdig.info/74/m12s"
+    }
+  ],
+  "steps": [
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 0.3,
+        "line": 51
+      },
+      "title": "Gather south of the boss",
+      "cue": "Lindwurm appears",
+      "rule": "Bunch up just south of Lindwurm and note which of the eight clones is tied to you. In this strat west (D) counts as north, so turn your clone's compass spot a quarter clockwise to get your relative spot.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 29.37,
+        "line": 52
+      },
+      "title": "Grab your tether",
+      "cue": "Six lindschrat appear around the boss",
+      "rule": "West clone: take the boss tether, standing just west of Lindwurm. East clone: no tether, run straight to the east wall. North, north-east and north-west clones (cone, defamation, stack) grab the first lindschrat of their kind going clockwise from D; south, south-east and south-west clones (cone, defamation, stack) grab the first one going counter-clockwise from D. Stand just inside your lindschrat so nobody steals it.",
+      "tolerance": 2.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 39.59,
+        "line": 53
+      },
+      "title": "Line up for Firefall Splash",
+      "cue": "Firefall Splash cast starts",
+      "rule": "Boss tether stands on D so Lindwurm lands in the west. Defamations go out past A (north) or C (south), close to the wall; the untethered player stands near the east wall, past B. Cones and stacks line up on the west wall, northern clones on the north half and southern clones on the south half, stacks nearest the middle of the wall and cones further out.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 47.7,
+        "line": 54
+      },
+      "title": "Light party stacks",
+      "cue": "Mana Burst resolves",
+      "rule": "Two stacks east of the boss: the northern clones plus the boss tether stack on their stack holder between marker 4 and the boss, the southern clones plus the untethered player stack between marker 3 and the boss. Cones stand on the boss side of their stack, inside the boss ring, and face Lindwurm so the cone goes through it and out the back.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 54.960003,
+        "line": 56
+      },
+      "title": "Get behind the kick",
+      "cue": "Hemorrhagic Projection resolves",
+      "rule": "Snaking Kick hits the half of the room the boss faces: everyone runs to Lindwurm's other side, north of it when it turned to the south stack and south of it when it turned to the north stack.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 58.82,
+        "line": 57
+      },
+      "title": "Netherwrath spots",
+      "cue": "Snaking Kick resolves",
+      "rule": "Same spots for Near and Far. Stacks stand on the boss ring just east of it, one north and one south; cones stand at max melee further north or south beside them, so the stacks are closest and the cones furthest. Everyone else waits right on the west edge of the boss ring, between the two pairs.",
+      "tolerance": 1.5,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 78.57,
+        "line": 58
+      },
+      "title": "Proteans or first clone stack",
+      "cue": "Timeless Spite resolves",
+      "rule": "Cones and stacks go back to the west wall for the protean replay, in the same order but right against the wall: the west clone replays Firefall Splash, so stay more than 5 yalms from it. Defamations, the boss tether and the untethered player run to the south-west clone and share its stack.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 82.71001,
+        "line": 59
+      },
+      "title": "Second clone stack",
+      "cue": "Heavy Slam resolves",
+      "rule": "The south-west stack group runs straight to the north-west clone for the second stack, staying east of the west clone while it replays Firefall Splash. The protean group holds on the west wall.",
+      "tolerance": 2.0,
+      "skip": false
+    },
+    {
+      "key": {
+        "cls": "M12sReplication2BananaCodexAi",
+        "time": 91.14,
+        "line": 60
+      },
+      "title": "Regroup",
+      "cue": "Heavy Slam resolves",
+      "rule": "All replays are done: regroup just south of the middle.",
+      "tolerance": 2.5,
+      "skip": false
+    }
+  ],
+  "toolbox": {
+    "planId": "jaakesbessc2uv7h",
+    "roleMap": {
+      "MainTank": "tank1",
+      "OffTank": "tank2",
+      "RegenHealer": "healer1",
+      "ShieldHealer": "healer2",
+      "MeleeDpsA": "dps1",
+      "MeleeDpsB": "dps2",
+      "PhysRangedDps": "dps3",
+      "CasterDps": "dps4"
+    },
+    "steps": {
+      "M12sReplication2BananaCodexAi@0.3": 13,
+      "M12sReplication2BananaCodexAi@29.37": 17,
+      "M12sReplication2BananaCodexAi@39.59": 18,
+      "M12sReplication2BananaCodexAi@47.7": 20,
+      "M12sReplication2BananaCodexAi@54.96": 21,
+      "M12sReplication2BananaCodexAi@58.82": 23,
+      "M12sReplication2BananaCodexAi@78.57": 28,
+      "M12sReplication2BananaCodexAi@82.71": 29
+    },
+    "exampleSeed": 11,
+    "residual": 13.8,
+    "pages": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+  },
+  "draft": true
+}
