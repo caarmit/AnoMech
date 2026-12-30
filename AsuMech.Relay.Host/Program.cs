@@ -66,13 +66,6 @@ internal static class Program
             if (RelayOptions.TryParseNetwork(cidr, out var network)) options.TrustedProxies.Add(network);
             else { Console.Error.WriteLine($"--trusted-proxy: '{cidr}' isn't a valid CIDR (e.g. 127.0.0.1/32 or ::1/128)."); return; }
         }
-        options.RecordingsDir = NullIfEmpty(GetArg(args, "--recordings-dir"));
-        if (long.TryParse(GetArg(args, "--max-recording-bytes"), out var mrb)) options.MaxRecordingBytes = mrb;
-        foreach (var peer in GetArgs(args, "--recordings-from"))
-        {
-            if (Guid.TryParse(peer, out var peerId)) options.RecordingsFrom.Add(peerId);
-            else { Console.Error.WriteLine($"--recordings-from: '{peer}' isn't a peer id (the GUID the plugin shows under Multiplayer)."); return; }
-        }
         if (GetArg(args, "--relay-number") is { } relayNumber)
         {
             if (!int.TryParse(relayNumber, out var number))
@@ -328,22 +321,6 @@ internal static class AdminConsole
         http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(60) };
         foreach (var name in RelayHeaders.Names(RelayHeaders.AdminToken)) http.DefaultRequestHeaders.Add(name, adminToken);
 
-        if (args.Contains("--recordings"))
-        {
-            await PullRecordingsAsync(ValueOf(args, "--out") ?? "recordings");
-            return;
-        }
-        if (args.Contains("--reports"))
-        {
-            await PullReportsAsync(ValueOf(args, "--out") ?? "reports");
-            return;
-        }
-        if (args.Contains("--feedback"))
-        {
-            await PullFeedbackAsync(ValueOf(args, "--out"));
-            return;
-        }
-
         var showSessions = false;
         while (true)
         {
@@ -375,85 +352,6 @@ internal static class AdminConsole
                 break;
             }
         }
-    }
-
-    // Every player report the relay holds that isn't in the folder yet, one JSON each.
-    private static async Task PullReportsAsync(string outDir)
-    {
-        List<RunReportInfo> list;
-        try { list = JsonSerializer.Deserialize<List<RunReportInfo>>(await http.GetStringAsync($"{host}/reports"), Json) ?? []; }
-        catch (Exception e)
-        {
-            Console.Error.WriteLine($"Listing {host}/reports failed: {e.Message} (does the relay run with --recordings-dir?)");
-            return;
-        }
-        Directory.CreateDirectory(outDir);
-        var pulled = 0;
-        foreach (var report in list)
-        {
-            var file = Path.Combine(outDir, report.Name);
-            if (File.Exists(file)) continue;
-            try { await File.WriteAllTextAsync(file, await http.GetStringAsync($"{host}/reports/{report.Name}")); }
-            catch (Exception e) { Console.Error.WriteLine($"{report.Name}: {e.Message}"); continue; }
-            pulled++;
-            Console.WriteLine($"{report.Name} ({report.Bytes:N0} bytes)");
-        }
-        Console.WriteLine($"{list.Count} on the relay, {pulled} new, in {Path.GetFullPath(outDir)}");
-    }
-
-    // Lesson thumbs up/down, summed per step (each player's last vote counts once) with their
-    // comments; --out also saves the raw entries as JSON.
-    private static async Task PullFeedbackAsync(string? outFile)
-    {
-        string json;
-        try { json = await http.GetStringAsync($"{host}/feedback"); }
-        catch (Exception e)
-        {
-            Console.Error.WriteLine($"Reading {host}/feedback failed: {e.Message} (does the relay run with --recordings-dir?)");
-            return;
-        }
-        var entries = JsonSerializer.Deserialize<List<StoredLessonFeedback>>(json, LessonFeedback.Json) ?? [];
-        if (outFile != null) await File.WriteAllTextAsync(outFile, json);
-        foreach (var line in LessonFeedbackSummary.Lines(entries)) Console.WriteLine(line);
-        Console.WriteLine($"{entries.Count} vote(s){(outFile != null ? $", saved to {Path.GetFullPath(outFile)}" : "")}");
-    }
-
-    // Every recording the relay holds that isn't in the folder yet, kept gzipped as the relay stores
-    // it; a file already there expanded counts as pulled. Idempotent: run it after each raid night.
-    private static async Task PullRecordingsAsync(string outDir)
-    {
-        List<RecordingInfo> list;
-        try
-        {
-            list = JsonSerializer.Deserialize<List<RecordingInfo>>(await http.GetStringAsync($"{host}/recordings"), Json) ?? [];
-        }
-        catch (Exception e)
-        {
-            Console.Error.WriteLine($"Listing {host}/recordings failed: {e.Message} (does the relay run with --recordings-dir?)");
-            return;
-        }
-        Directory.CreateDirectory(outDir);
-        var pulled = 0;
-        foreach (var recording in list)
-        {
-            var gz = Path.Combine(outDir, recording.Name);
-            if (File.Exists(gz) || File.Exists(gz[..^".gz".Length])) continue;
-            try
-            {
-                await using var download = await http.GetStreamAsync($"{host}/recordings/{recording.Name}");
-                await using var file = File.Create(gz + ".part");
-                await download.CopyToAsync(file);
-            }
-            catch (Exception e)
-            {
-                Console.Error.WriteLine($"{recording.Name}: {e.Message}");
-                continue;
-            }
-            File.Move(gz + ".part", gz, overwrite: true);
-            pulled++;
-            Console.WriteLine($"{recording.Name} -> {gz} ({recording.Bytes:N0} bytes, {recording.ModifiedUtc:u})");
-        }
-        Console.WriteLine($"{list.Count} on the relay, {pulled} new, in {Path.GetFullPath(outDir)}");
     }
 
     // A refusal carries the relay's own words when it has some, such as a relay serving TLS

@@ -29,7 +29,6 @@ public class ConfigurationTests
     {
         var config = new Configuration();
         Assert.That(config.TokenForRelay(DefaultRelay.Everscloset.Url), Is.EqualTo(""));
-        Assert.That(config.TokenForRelay(DefaultRelay.AsuMech.Url), Is.EqualTo(DefaultRecordingsRelay.Token));
         Assert.That(config.TokenForRelay("relay.example.com"), Is.EqualTo(""));
     }
 
@@ -50,12 +49,12 @@ public class ConfigurationTests
     {
         var config = new Configuration { RelayServerUrl = " relay.example.com " };
         Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.Everscloset.Url), "the default");
-        config.BuiltInRelay = BuiltInRelayChoice.AsuMech;
-        Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.AsuMech.Url));
+        config.BuiltInRelay = (BuiltInRelayChoice)1;
+        Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.Everscloset.Url));
         config.UseCustomRelay = true;
         Assert.That(config.ActiveRelayUrl(), Is.EqualTo("relay.example.com"));
         config.UseCustomRelay = false;
-        Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.AsuMech.Url), "the built-in pick survives a custom detour");
+        Assert.That(config.ActiveRelayUrl(), Is.EqualTo(DefaultRelay.Everscloset.Url), "a retired relay falls back to the default");
     }
 
     [Test]
@@ -82,17 +81,6 @@ public class ConfigurationTests
         var config = new Configuration { PeerSecret = "tampered" };
         Assert.That(RelayWire.IsValidSecret(config.EnsurePeerSecret()));
         Assert.That(config.PeerSecret, Is.Not.EqualTo("tampered"));
-    }
-
-    [Test]
-    public void RecordingsGoToTheBuiltInServerUnlessOverridden()
-    {
-        var config = new Configuration();
-        Assert.That(config.RecordingsDestination(), Is.EqualTo((DefaultRecordingsRelay.Url, DefaultRecordingsRelay.Token.Length > 0 ? DefaultRecordingsRelay.Token : null)));
-        config.RecordingsRelayUrl = " wss://mine.example ";
-        Assert.That(config.RecordingsDestination(), Is.EqualTo(("wss://mine.example", (string?)null)), "an own server without a password");
-        config.RecordingsRelayToken = "pw";
-        Assert.That(config.RecordingsDestination(), Is.EqualTo(("wss://mine.example", (string?)"pw")));
     }
 
     [Test]

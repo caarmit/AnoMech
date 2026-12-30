@@ -10,7 +10,6 @@ public static class RelayHeaders
     public const string PeerSecret = "Peer-Secret";
     public const string RelayToken = "Relay-Token";
     public const string AdminToken = "Admin-Token";
-    public const string RecordingName = "Recording-Name";
 
     public const string Prefix = "X-AsuMech-";
     public const string LegacyPrefix = "X-AnoMech-"; // rename:keep

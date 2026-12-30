@@ -8,7 +8,7 @@ using System.Text;
 
 namespace AsuMech.Core.Game.Trace;
 
-// A recorded pull (PullRecorder) read back: the relay stores it gzipped, the plugin writes it plain.
+// A recorded pull read from a plain or gzipped timeline.
 public static class Recording
 {
     public static List<Dictionary<string, string>> Load(string path)

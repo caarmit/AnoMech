@@ -65,7 +65,7 @@ dotnet $TOOL slides-fetch --deck <google id|url|file.pptx> --out work/deck [--zo
 dotnet $TOOL mit-timeline --all [--check]        # every scenario; CI (MitTimelinesTests) fails when a run drifts from its embedded timeline
 dotnet $TOOL mit-timeline --scenario UwuP1GarudaScenario --out AsuMech/Learn/Mitigation/Timelines/UwuP1GarudaScenario.json
 
-# a real pull (PullRecorder CSV, plain or the relay's .csv.gz) against the scenario, cast by cast: drift, origin, facing, casts only one side has,
+# a real pull (timeline CSV, plain or gzipped) against the scenario, cast by cast: drift, origin, facing, casts only one side has,
 # EObjs and MapEffects the sim never sends; exit 1 past --slack. --pull picks one of a lockout's pulls, --t0 forces the alignment time
 dotnet $TOOL replay-diff --scenario M4sScenario --replay AsuMech.Relay.Host/recordings/1232_20261105_213000_ab12cd34.csv.gz [--pull 2] [--strat 0] [--seed 1] [--t0 480] [--window 3] [--slack 0.25]
 # the recorded pull's casts as a mit timeline, on the scenario's clock (aligned the same way)

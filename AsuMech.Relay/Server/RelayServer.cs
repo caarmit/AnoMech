@@ -41,8 +41,6 @@ public sealed class RelayServer : IAsyncDisposable
     // A stalled request or WS handshake, or a message that takes too long to fully arrive,
     // gets abandoned instead of held open indefinitely (slowloris-style).
     internal TimeSpan HandshakeTimeout { get; init; } = TimeSpan.FromSeconds(10);
-    // A recording of a few MB on a slow uplink takes longer than the header read is allowed.
-    internal TimeSpan BodyTimeout { get; init; } = TimeSpan.FromMinutes(2);
     private static readonly TimeSpan MessageAssemblyTimeout = TimeSpan.FromSeconds(30);
 
     // Bounds every close handshake. CloseAsync waits for the peer's own close frame, so
@@ -88,8 +86,6 @@ public sealed class RelayServer : IAsyncDisposable
     // ---- Live state ---------------------------------------------------------------------
 
     private readonly RelayOptions options;
-    private readonly LessonFeedbackLog feedback;
-    private readonly RunReportStore reports;
     private readonly IRelayLog log;
     private readonly TimeProvider time;
     private readonly TimeSpan keepAlive;
@@ -137,7 +133,7 @@ public sealed class RelayServer : IAsyncDisposable
         rejectedSessionFull, rejectedSessionNotFound, rejectedBadToken, rejectedHandshakeTimeout,
         rejectedMessageTooLarge, rejectedMessageTimeout, rejectedMessageRate, rejectedByteRate,
         rejectedUnencrypted, rejectedTooManyFragments, rejectedBanned, rejectedPaused, rejectedBadProtocol,
-        rejectedTlsHandshake, recordingsStored, recordingsRejected;
+        rejectedTlsHandshake;
 
     public RelayServer(RelayOptions options, IRelayLog log) : this(options, log, TimeProvider.System, WebSocket.DefaultKeepAliveInterval) { }
 
@@ -146,8 +142,6 @@ public sealed class RelayServer : IAsyncDisposable
     internal RelayServer(RelayOptions options, IRelayLog log, TimeProvider time, TimeSpan keepAlive)
     {
         this.options = options with { TrustedProxies = [.. options.TrustedProxies], Group = [.. options.Group] };
-        feedback = new LessonFeedbackLog(options.RecordingsDir is { } dir ? Path.Combine(dir, "feedback.jsonl") : null, () => DateTime.UtcNow);
-        reports = new RunReportStore(options.RecordingsDir is { } reportDir ? Path.Combine(reportDir, "reports") : null, () => DateTime.UtcNow);
         this.log = log;
         this.time = time;
         this.keepAlive = keepAlive;
@@ -180,9 +174,6 @@ public sealed class RelayServer : IAsyncDisposable
             : $"[AsuMech.Relay] Trusting {options.ClientIpHeader} / X-Forwarded-Proto from: {string.Join(", ", options.TrustedProxies)}.");
         if (options.GroupNumber is { } number)
             log.Info($"[AsuMech.Relay] Relay {number} of a group of {options.Group.Count}: a join for another member's code is sent there.");
-        if (options.RecordingsDir is { } recordingsDir)
-            log.Info($"[AsuMech.Relay] Accepting pull recordings into {Path.GetFullPath(recordingsDir)} from " +
-                     $"{(options.RecordingsFrom.Count == 0 ? "anyone with the access token" : $"{options.RecordingsFrom.Count} listed peer(s)")}, up to {options.MaxRecordingBytes / (1024 * 1024)} MB each.");
         log.Info($"[AsuMech.Relay] Per-connection caps: {options.MaxMessagesPerSecond} msg/s, " +
                  $"{options.MaxBytesPerSecond / (1024.0 * 1024):F1} MB/s, {options.MaxMessageBytes / 1024} KB/message. " +
                  $"Logging a [NEAR-LIMIT] line past {options.UsageWarnFraction:P0} of either rate.");
@@ -599,39 +590,6 @@ public sealed class RelayServer : IAsyncDisposable
                     await ServeAdminAsync(stream, request, handshake.Token, async () =>
                         ApplyAdminActionBody(await RelayHttp.ReadBodyAsync(stream, request, MaxAdminBodyBytes, handshake.Token), ResolveClientIp(request)));
                     return;
-                case "reports" when request.Method == "POST":
-                    deadline.CancelAfter(BodyTimeout);
-                    await ServeReportAsync(stream, request, handshake.Token);
-                    return;
-                case "reports":
-                    await ServeAdminAsync(stream, request, handshake.Token, () => Task.FromResult(JsonSerializer.Serialize(reports.List(), RelayAdmin.Json)));
-                    return;
-                case "feedback" when request.Method == "POST":
-                    deadline.CancelAfter(BodyTimeout);
-                    await ServeFeedbackAsync(stream, request, handshake.Token);
-                    return;
-                case "feedback":
-                    await ServeAdminAsync(stream, request, handshake.Token, () => Task.FromResult(JsonSerializer.Serialize(feedback.ReadAll(), LessonFeedback.Json)));
-                    return;
-                case "recordings" when request.Method == "POST":
-                    deadline.CancelAfter(BodyTimeout);
-                    await ServeRecordingUploadAsync(stream, request, handshake.Token);
-                    return;
-                case "recordings":
-                    await ServeAdminAsync(stream, request, handshake.Token, () => Task.FromResult(JsonSerializer.Serialize(ListRecordings(), RelayAdmin.Json)));
-                    return;
-            }
-            if (path.StartsWith("reports/", StringComparison.Ordinal))
-            {
-                var name = path["reports/".Length..];
-                await ServeAdminAsync(stream, request, handshake.Token, () => Task.FromResult(reports.Read(name) ?? "null"));
-                return;
-            }
-            if (path.StartsWith("recordings/", StringComparison.Ordinal))
-            {
-                deadline.CancelAfter(BodyTimeout);
-                await ServeRecordingDownloadAsync(stream, request, path["recordings/".Length..], handshake.Token);
-                return;
             }
         }
 
@@ -1184,210 +1142,10 @@ public sealed class RelayServer : IAsyncDisposable
             Interlocked.Read(ref recentRejections),
             Interlocked.Read(ref peakMessagesPerSecond), Interlocked.Read(ref peakBytesPerSecond),
             Interlocked.Read(ref nearLimitWarnings), BuildLimits(),
-            GC.GetTotalMemory(false), GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2),
-            Interlocked.Read(ref recordingsStored), Interlocked.Read(ref recordingsRejected));
+            GC.GetTotalMemory(false), GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2));
     }
 
     public List<SessionInfo> GetSessions() => rooms.Snapshot();
-
-    // The front door every upload shares with a join: paused, banned, TLS, Origin, lockout, token,
-    // peer credential. Answers the refusal itself; null means refused.
-    private async Task<Guid?> AdmitUploadAsync(Stream stream, RelayHttpRequest request, IPAddress ip, string what, CancellationToken token)
-    {
-        Task Respond(int status) => RelayHttp.WriteStatusAsync(stream, status, token);
-        var key = AbuseKey(ip);
-        if (!acceptingConnections) { CountRejection(ref rejectedPaused, "relay paused by admin", ip, what); await Respond(503); return null; }
-        if (IsBanned(key)) { CountRejection(ref rejectedBanned, "banned", ip, what); await Respond(403); return null; }
-        if ((options.RequireTls || options.AccessToken != null) && !IsRequestEncrypted(request))
-        {
-            CountRejection(ref rejectedUnencrypted, "unencrypted", ip, what);
-            await Respond(426);
-            return null;
-        }
-        if (!string.IsNullOrEmpty(request.Header("Origin"))) { CountRejection(ref rejectedOrigin, "origin header present", ip, what); await Respond(403); return null; }
-        if (IsLockedOut(JoinLockoutUntilByIp, key)) { CountRejection(ref rejectedJoinLockout, "auth locked out", ip, what); await Respond(429); return null; }
-        if (options.AccessToken != null && !IsValidToken(request.RelayHeader(RelayHeaders.RelayToken), options.AccessToken))
-        {
-            CountRejection(ref rejectedBadToken, "bad token", ip, what);
-            RecordFailedAuth(FailedJoinsByIp, JoinLockoutUntilByIp, key, what);
-            await Respond(401);
-            return null;
-        }
-        if (AuthenticatePeer(request.RelayHeader(RelayHeaders.Protocol), request.RelayHeader(RelayHeaders.PeerSecret)) is not { } peerId)
-        {
-            CountRejection(ref rejectedBadProtocol, "missing or wrong protocol version or peer credential", ip, what);
-            await Respond(400);
-            return null;
-        }
-        return peerId;
-    }
-
-    // ---- Recordings ------------------------------------------------------------------------
-
-    // The same front door as a join (paused, banned, TLS, Origin, lockout, token, peer
-    // credential), then the upload's own checks: sender on the list, size, gzip, a name that is
-    // safe on disk. The file is written whole under a temporary name and renamed into place, so a
-    // half-received upload never shows up in a listing.
-    private async Task ServeRecordingUploadAsync(Stream stream, RelayHttpRequest request, CancellationToken token)
-    {
-        Task Respond(int status) => RelayHttp.WriteStatusAsync(stream, status, token);
-        if (options.RecordingsDir is null) { await Respond(404); return; }
-        var ip = ResolveClientIp(request);
-        if (await AdmitUploadAsync(stream, request, ip, "recordings", token) is not { } peerId) return;
-        if (options.RecordingsFrom.Count > 0 && !options.RecordingsFrom.Contains(peerId))
-        {
-            Interlocked.Increment(ref recordingsRejected);
-            log.Warn($"[recordings] upload from {ip} refused: peer {peerId} isn't in --recordings-from");
-            await Respond(403);
-            return;
-        }
-        if (RelayHttp.ContentLength(request) is not { } length || length == 0 || length > options.MaxRecordingBytes)
-        {
-            Interlocked.Increment(ref recordingsRejected);
-            log.Warn($"[recordings] upload from {ip} ({peerId}) refused: Content-Length {RelayHttp.ContentLength(request)?.ToString() ?? "missing"} (max {options.MaxRecordingBytes})");
-            await Respond(413);
-            return;
-        }
-        if (RecordingFileName(request.RelayHeader(RelayHeaders.RecordingName), peerId) is not { } name)
-        {
-            Interlocked.Increment(ref recordingsRejected);
-            log.Warn($"[recordings] upload from {ip} ({peerId}) refused: bad {RelayHeaders.Prefix}{RelayHeaders.RecordingName}");
-            await Respond(400);
-            return;
-        }
-        byte[] body;
-        try
-        {
-            body = await RelayHttp.ReadBodyBytesAsync(stream, request, options.MaxRecordingBytes, token);
-        }
-        catch (Exception e)
-        {
-            Interlocked.Increment(ref recordingsRejected);
-            log.Warn($"[recordings] upload from {ip} ({peerId}) failed mid-body: {e.Message}");
-            return;
-        }
-        if (body.Length < 2 || body[0] != 0x1F || body[1] != 0x8B)
-        {
-            Interlocked.Increment(ref recordingsRejected);
-            log.Warn($"[recordings] upload from {ip} ({peerId}) refused: not gzip");
-            await Respond(400);
-            return;
-        }
-        try
-        {
-            Directory.CreateDirectory(options.RecordingsDir);
-            var final = Path.Combine(options.RecordingsDir, name);
-            var partial = final + ".part";
-            await File.WriteAllBytesAsync(partial, body, token);
-            File.Move(partial, final, overwrite: true);
-        }
-        catch (Exception e)
-        {
-            log.Warn($"[recordings] storing {name} from {ip} ({peerId}) failed: {e.Message}");
-            await Respond(503);
-            return;
-        }
-        Interlocked.Increment(ref recordingsStored);
-        log.Info($"[recordings] stored {name} ({body.Length:N0} bytes) from {ip} ({peerId})");
-        await RelayHttp.WriteJsonAsync(stream, JsonSerializer.Serialize(new { name, bytes = body.Length }, RelayAdmin.Json), token, 201);
-    }
-
-    // ---- Run reports ------------------------------------------------------------------------
-
-    private async Task ServeReportAsync(Stream stream, RelayHttpRequest request, CancellationToken token)
-    {
-        Task Respond(int status) => RelayHttp.WriteStatusAsync(stream, status, token);
-        if (!reports.Enabled) { await Respond(404); return; }
-        var ip = ResolveClientIp(request);
-        if (await AdmitUploadAsync(stream, request, ip, "reports", token) is not { } peerId) return;
-        if (RelayHttp.ContentLength(request) is not { } length || length == 0 || length > RunReportWire.MaxBodyBytes) { await Respond(413); return; }
-        string body;
-        try { body = await RelayHttp.ReadBodyAsync(stream, request, RunReportWire.MaxBodyBytes, token); }
-        catch (Exception e) { log.Warn($"[reports] from {ip} ({peerId}) failed mid-body: {e.Message}"); return; }
-        var (outcome, name, software) = reports.Add(peerId, body);
-        switch (outcome)
-        {
-            case RunReportStore.Outcome.Stored:
-                log.Info($"[reports] stored {name} for {software} from {ip} ({peerId})");
-                await RelayHttp.WriteJsonAsync(stream, JsonSerializer.Serialize(new { name }, RelayAdmin.Json), token, 201);
-                return;
-            case RunReportStore.Outcome.Invalid: await Respond(400); return;
-            case RunReportStore.Outcome.TooMany: await Respond(429); return;
-            default: await Respond(503); return;
-        }
-    }
-
-    // ---- Lesson feedback ---------------------------------------------------------------------
-
-    // Open to every peer the token lets in (no --recordings-from list): any player may vote.
-    private async Task ServeFeedbackAsync(Stream stream, RelayHttpRequest request, CancellationToken token)
-    {
-        Task Respond(int status) => RelayHttp.WriteStatusAsync(stream, status, token);
-        if (!feedback.Enabled) { await Respond(404); return; }
-        var ip = ResolveClientIp(request);
-        if (await AdmitUploadAsync(stream, request, ip, "feedback", token) is not { } peerId) return;
-        if (RelayHttp.ContentLength(request) is not { } length || length == 0 || length > LessonFeedback.MaxBodyBytes) { await Respond(413); return; }
-        string body;
-        try { body = await RelayHttp.ReadBodyAsync(stream, request, LessonFeedback.MaxBodyBytes, token); }
-        catch (Exception e) { log.Warn($"[feedback] from {ip} ({peerId}) failed mid-body: {e.Message}"); return; }
-        switch (feedback.Add(peerId, body))
-        {
-            case LessonFeedbackLog.Outcome.Stored:
-                await RelayHttp.WriteJsonAsync(stream, "{}", token, 201);
-                return;
-            case LessonFeedbackLog.Outcome.Invalid: await Respond(400); return;
-            case LessonFeedbackLog.Outcome.TooMany: await Respond(429); return;
-            default: await Respond(503); return;
-        }
-    }
-
-    private static readonly System.Text.RegularExpressions.Regex RecordingNamePattern = new("^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$");
-
-    // A recording is the plugin's .csv; a .log is a network log of the same pull sent along with it.
-    private static readonly string[] RecordingExtensions = [".csv", ".log"];
-
-    // The client's own file name (its stem) plus who sent it, so two senders' pulls of the same
-    // duty at the same second don't collide; anything outside a safe character set is refused.
-    // A name without a known extension is stored as a .csv.
-    internal static string? RecordingFileName(string? requested, Guid peerId)
-    {
-        if (requested is null) return null;
-        var extension = RecordingExtensions.FirstOrDefault(e => requested.EndsWith(e, StringComparison.OrdinalIgnoreCase)) ?? ".csv";
-        var stem = requested.EndsWith(extension, StringComparison.OrdinalIgnoreCase) ? requested[..^extension.Length] : requested;
-        if (!RecordingNamePattern.IsMatch(stem) || stem.Contains("..")) return null;
-        return $"{stem}_{peerId.ToString("N")[..8]}{extension}.gz";
-    }
-
-    internal static bool IsStoredRecordingName(string name)
-        => RecordingExtensions.Any(e => name.EndsWith(e + ".gz", StringComparison.Ordinal)
-            && RecordingNamePattern.IsMatch(name[..^(e.Length + ".gz".Length)])) && !name.Contains("..");
-
-    public List<RecordingInfo> ListRecordings()
-    {
-        if (options.RecordingsDir is null || !Directory.Exists(options.RecordingsDir)) return [];
-        return new DirectoryInfo(options.RecordingsDir).EnumerateFiles("*.gz")
-            .Where(f => IsStoredRecordingName(f.Name))
-            .OrderBy(f => f.LastWriteTimeUtc)
-            .Select(f => new RecordingInfo(f.Name, f.Length, f.LastWriteTimeUtc))
-            .ToList();
-    }
-
-    private async Task ServeRecordingDownloadAsync(Stream stream, RelayHttpRequest request, string name, CancellationToken token)
-    {
-        if (options.RecordingsDir is null || request.Method != "GET" || !IsStoredRecordingName(name))
-        {
-            await RelayHttp.WriteStatusAsync(stream, 404, token);
-            return;
-        }
-        if (!await AuthorizeAdminAsync(stream, request, token)) return;
-        var path = Path.Combine(options.RecordingsDir, name);
-        if (!File.Exists(path))
-        {
-            await RelayHttp.WriteStatusAsync(stream, 404, token);
-            return;
-        }
-        await RelayHttp.WriteBytesAsync(stream, "application/gzip", await File.ReadAllBytesAsync(path, token), token);
-    }
 
     private string ApplyAdminActionBody(string body, IPAddress from)
     {

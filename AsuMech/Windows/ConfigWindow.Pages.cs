@@ -19,8 +19,6 @@ public sealed partial class ConfigWindow
 
     private bool accentUnsaved;
     private int? scaleDraft;
-    private bool confirmClearRecordings;
-    private bool showRecordingsOverride;
 
     private void Switch(string label, bool value, Action<bool> set, string? note = null, string? tag = null, string? tooltip = null)
     {
@@ -210,102 +208,6 @@ public sealed partial class ConfigWindow
         if (!ImGui.Button(label)) return;
         set(!on);
         configuration.Save();
-    }
-
-    // Zoning into a savage, ultimate or extreme asks in chat; the recorder itself never starts
-    // while a scenario is loaded.
-    private void DrawRecordings()
-    {
-        var recorder = Plugin.Recorder;
-        ImGui.TextWrapped(recorder.Recording ? $"Recording: {recorder.Rows} rows, {recorder.Elapsed:mm\\:ss} -- {recorder.Path}"
-            : recorder.Armed ? "Armed: starts as soon as you're in the duty."
-            : recorder.Path is { } last ? $"Idle. Last recording: {last}" : "Idle.");
-        if (recorder.MissingHooks.Count > 0)
-            ImGui.TextColored(new Vector4(1f, 0.6f, 0.3f, 1f), $"Not recorded this build: {string.Join(", ", recorder.MissingHooks)}");
-
-        SettingsRows.Section("Recording");
-        Switch("Ask to record real pulls", configuration.AskToRecordPulls, on => configuration.AskToRecordPulls = on,
-            "A chat line asks when you enter a savage, ultimate or extreme.",
-            tooltip: "It offers Yes / No / Always here. Every cast, ability, status, spawn and position goes to a CSV in the SimTimeline format, for replay-diff against the scenario. /asu rec starts one anywhere.");
-        if (configuration.RecordAlwaysTerritories.Count is > 0 and var always
-            && SettingsRows.Button($"Always recording in {always} dut{(always == 1 ? "y" : "ies")}", "Forget"))
-        {
-            configuration.RecordAlwaysTerritories.Clear();
-            configuration.Save();
-        }
-        Text("Folder", "plugin config folder/replays", configuration.PullRecordingsDir, dir => configuration.PullRecordingsDir = dir, 260);
-        DrawSavedRecordings(recorder);
-        Switch("Also save my combat parser's log", configuration.AttachParserLog, on => configuration.AttachParserLog = on,
-            "The part of its network log the pull covers, with player names and chat left out.",
-            tooltip: "Every recording comes with a network .log of the pull written by AsuMech. With this on and a combat parser running, the parser's own is saved beside it as _parser.log. Player names become \"player 1\", \"player 2\"... as in the recording.");
-        if (configuration.AttachParserLog)
-            using (SettingsRows.Nested())
-                Text("Parser log folder", "found on its own", configuration.ParserLogDir, dir => configuration.ParserLogDir = dir, 260,
-                    tooltip: "Only needed when your parser keeps its network logs somewhere other than its default folder.");
-
-        SettingsRows.Section("Sending");
-        Switch("Send finished recordings to the study server", configuration.UploadRecordings, on => configuration.UploadRecordings = on,
-            "Whoever studies the fight gets your pulls. A sent file leaves your disk unless you keep a copy.");
-        if (configuration.UploadRecordings)
-            using (SettingsRows.Nested())
-                DrawRecordingsServer();
-    }
-
-    private void DrawRecordingsServer()
-    {
-        Switch("Keep a copy after sending", configuration.KeepRecordingsAfterUpload, on => configuration.KeepRecordingsAfterUpload = on);
-        var (relay, _) = configuration.RecordingsDestination();
-        if (relay.Length > 0)
-        {
-            var peerId = RelayWire.PeerId(RelayWire.RelayCredential(configuration.EnsurePeerSecret(), relay)).ToString();
-            if (SettingsRows.Button("Your id on the server", "Copy my id", tooltip: $"{peerId} on {relay}: what its operator puts in --recordings-from to allow you."))
-                ImGui.SetClipboardText(peerId);
-        }
-        else ImGui.TextDisabled("No recordings server in this build.");
-
-        var another = showRecordingsOverride || configuration.RecordingsRelayUrl.Length > 0;
-        if (!another)
-        {
-            if (SettingsRows.Button("Another server", "Set up")) showRecordingsOverride = true;
-            return;
-        }
-        Text("Another server", "wss://host (empty = built-in)", configuration.RecordingsRelayUrl, url =>
-        {
-            configuration.RecordingsRelayUrl = url;
-            showRecordingsOverride = true;
-        }, 200);
-        Text("Its password", "Server password", configuration.RecordingsRelayToken, token => configuration.RecordingsRelayToken = token, 200, password: true);
-    }
-
-    private void DrawSavedRecordings(PullRecorder recorder)
-    {
-        const string delete = "Delete all", confirm = "Really delete?", cancel = "Cancel";
-        var files = RecordingFiles.List(recorder.Directory);
-        if (files.Count == 0)
-        {
-            confirmClearRecordings = false;
-            SettingsRows.Row("No recordings on your disk", 0f, () => { });
-            return;
-        }
-        var megabytes = files.Sum(f => f.Length) / (1024f * 1024f);
-        var width = confirmClearRecordings ? Flow.ButtonWidth(confirm) + ImGui.GetStyle().ItemSpacing.X + Flow.ButtonWidth(cancel) : Flow.ButtonWidth(delete);
-        SettingsRows.Row($"{files.Count} recording{(files.Count == 1 ? "" : "s")} on your disk", width, () =>
-        {
-            if (!confirmClearRecordings)
-            {
-                if (ImGui.Button(delete)) confirmClearRecordings = true;
-                return;
-            }
-            using (AsuTheme.PushTextColor(AsuTheme.Bad))
-                if (ImGui.Button(confirm))
-                {
-                    var deleted = RecordingFiles.DeleteAll(recorder.Directory, recorder.Writing);
-                    confirmClearRecordings = false;
-                    Plugin.ChatGui.Print($"[AsuMech] Deleted {deleted} recording{(deleted == 1 ? "" : "s")}.");
-                }
-            ImGui.SameLine();
-            if (ImGui.Button(cancel)) confirmClearRecordings = false;
-        }, $"{megabytes:0.0} MB");
     }
 
     private void DrawMultiplayer()

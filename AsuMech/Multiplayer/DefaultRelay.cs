@@ -13,23 +13,20 @@ public sealed record BuiltInRelay(BuiltInRelayChoice Choice, string Address, str
 public enum BuiltInRelayChoice
 {
     Everscloset,
-    AsuMech,
 }
 
 public static class DefaultRelay
 {
     // Runs the upstream relay: takes no password and reads only the legacy header names (RelayHeaders).
     public static readonly BuiltInRelay Everscloset = new(BuiltInRelayChoice.Everscloset, "sim.everscloset.com", "Everscloset", "US East (Virginia)", "");
-    // The relay that also takes the pull recordings, with its join token.
-    public static readonly BuiltInRelay AsuMech = new(BuiltInRelayChoice.AsuMech, "asulinux-1.taild1e27f.ts.net", "AsuMech server", "AsuMech server", DefaultRecordingsRelay.Token);
 
-    public static readonly IReadOnlyList<BuiltInRelay> All = [Everscloset, AsuMech];
+    public static readonly IReadOnlyList<BuiltInRelay> All = [Everscloset];
 
     public static string Address => Everscloset.Address;
     public static string Url => Everscloset.Url;
     public static string Location => Everscloset.Location;
 
-    public static BuiltInRelay Of(BuiltInRelayChoice choice) => All.First(r => r.Choice == choice);
+    public static BuiltInRelay Of(BuiltInRelayChoice choice) => All.FirstOrDefault(r => r.Choice == choice) ?? Everscloset;
 
     public static BuiltInRelay? ForUrl(string url)
     {

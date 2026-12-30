@@ -63,7 +63,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
     internal static Learn.StepStatsStore StepStats { get; private set; } = null!;
     internal static Learn.RollHistory Rolls { get; private set; } = null!;
     internal static MultiplayerManager Multiplayer { get; private set; } = null!;
-    internal static PullRecorder Recorder { get; private set; } = null!;
     internal RunController Runs { get; private set; } = null!;
     internal ScenarioPicker Picker { get; private set; } = null!;
 
@@ -127,7 +126,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
             Game = new Game();
             PullState = new Integrations.PullStateMirror();
             ReadyCheck = new Windows.ReadyCheckNotifier();
-            Windows.Asu.RunJournal.Install(Game);
             Drill = new DrillTracker(Config.BestStreaks, Config.Save);
             Mastery = new Learn.MasteryStore(Config.Mastery, Config.Save);
             StepStats = new Learn.StepStatsStore(Config.StepStats, Config.Save);
@@ -220,7 +218,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
             });
             CommandManager.AddHandler(AsuMechCommand, new CommandInfo(OnCommand)
             {
-                HelpMessage = "Open AsuMech. Subcommands: config, mp, start, reset, leave, rec, rec stop, rolls"
+                HelpMessage = "Open AsuMech. Subcommands: config, mp, start, reset, leave, rolls"
             });
             CommandManager.AddHandler(AsuMechAlias, new CommandInfo(OnCommand)
             {
@@ -247,8 +245,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
             PacketDispatcherPointers.Initialize();
             ResolvedStringPointers.Initialize();
             TerritoryResidentPointers.Initialize();
-            // After the pointers: it hooks the handlers they resolve.
-            Recorder = new PullRecorder();
             ZoneControl.Current?.WatchParty();
 
             Log.Information($"===A cool log message from {PluginInterface.Manifest.Name}===");
@@ -349,7 +345,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
         windowSystem.RemoveAllWindows();
 
         TimelineDebug.Shutdown();
-        Recorder?.Dispose();
         Multiplayer?.Dispose();
         ReadyCheck?.Dispose();
         Game?.Dispose();
@@ -391,8 +386,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
         Natives.Tick(fw->FrameDeltaTime);
         // Both ticks reach code driven by whatever a relay sent; neither may take the frame
         // pump down.
-        try { Recorder.Tick(); }
-        catch (Exception e) { DiagnosticLog.Warn($"[Plugin] Recorder.Tick threw: {e}"); }
         try { Runs.Tick(); }
         catch (Exception e) { DiagnosticLog.Warn($"[Plugin] Runs.Tick threw: {e}"); }
         try { Game.Tick(fw->FrameDeltaTime); }
@@ -477,12 +470,6 @@ public sealed class Plugin : IAsyncDalamudPlugin
                 break;
             case "leave":
                 Runs.Leave();
-                break;
-            case "rec":
-                Recorder.Arm();
-                break;
-            case "rec stop":
-                Recorder.Disarm();
                 break;
             case "rolls":
                 RollSelector.Toggle();

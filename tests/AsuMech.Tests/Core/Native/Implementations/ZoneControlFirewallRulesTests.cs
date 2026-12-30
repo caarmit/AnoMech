@@ -115,7 +115,6 @@ public class ZoneControlFirewallRulesTests
         "AsuMech.Core.Native.Implementations.LocalPlayerInputHooks::.ctor",
         "AsuMech.Core.Native.Implementations.Interop.PreloadActionTmbTap::.ctor",
         // Observes inbound packets for the pull recording and calls each original unchanged.
-        "AsuMech.Core.Native.Implementations.PullRecorder::TryHook",
         // Observe the party's packets and handlers and call each original unchanged.
         "AsuMech.Core.Native.Implementations.ServerPartyWatch::.ctor",
         "AsuMech.Core.Native.Implementations.ServerPartyWatch::HookOrWarn",
@@ -155,7 +154,6 @@ public class ZoneControlFirewallRulesTests
     private static readonly string[] ReceiveFunctionReaders =
     [
         $"{Zone}::.ctor",
-        "AsuMech.Core.Native.Implementations.PullRecorder::.ctor",
         "AsuMech.Windows.PacketCaptureDebug::.ctor",
     ];
 

@@ -18,7 +18,7 @@ public readonly record struct GhostSample(float T, Vector2 Position, float Rotat
 // were, in the pull's seconds and the scenario's local frame.
 public sealed record GhostLane(string Label, PartyRole? Role, byte Job, IReadOnlyList<GhostSample> Samples);
 
-// A real pull's party, to walk beside the sim: from a PullRecorder CSV (its `pos` rows, ten a
+// A real pull's party, to walk beside the sim: from a timeline CSV (its `pos` rows, ten a
 // second) or an ACT log (its combatant-memory lines, else the hits). Offset maps the sim's clock
 // onto the pull's: aligned on the first enemy cast the scenario's timeline also has.
 public sealed class GhostTrack

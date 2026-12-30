@@ -25,31 +25,8 @@ public class Configuration : IPluginConfiguration
     public bool MirrorPullState { get; set; } = true;
     public bool OpenSimMenuOnSupportedInstanceSolo { get; set; } = false;
     public bool EnableEventLogging { get; set; } = false;
-    // PullRecorder: a real savage, ultimate or extreme pull, written as a SimTimeline CSV. Zoning
-    // into one asks in chat unless the territory is in RecordAlwaysTerritories. The folder is the
-    // repo's datalogs/replays when set; empty means the plugin config folder's replays/. A
-    // finished recording also goes to RecordingsDestination's /recordings with UploadRecordings on.
-    public bool AskToRecordPulls { get; set; } = true;
-    public List<uint> RecordAlwaysTerritories { get; set; } = [];
     // Waymark presets pasted in the setup's Waymarks row, kept as pasted and listed after the zone's own.
     public List<ImportedWaymarks> ImportedWaymarks { get; set; } = [];
-    public string PullRecordingsDir { get; set; } = "";
-    public bool UploadRecordings { get; set; } = true;
-    // A sent recording is deleted from disk unless this is on.
-    public bool KeepRecordingsAfterUpload { get; set; } = false;
-    // Every recording gets a network .log written by the recorder; with this on, the pull's part of
-    // the player's own combat parser log is saved beside it too.
-    public bool AttachParserLog { get; set; } = true;
-    // Where the combat parser's network logs are; empty looks in the parsers' default folders.
-    public string ParserLogDir { get; set; } = "";
-    // Override of DefaultRecordingsRelay; both empty means no upload destination.
-    public string RecordingsRelayUrl { get; set; } = "";
-    public string RecordingsRelayToken { get; set; } = "";
-
-    public (string Url, string? Token) RecordingsDestination()
-        => RecordingsRelayUrl.Trim() is { Length: > 0 } url
-            ? (url, RecordingsRelayToken.Trim() is { Length: > 0 } token ? token : null)
-            : (DefaultRecordingsRelay.Url, DefaultRecordingsRelay.Token.Length > 0 ? DefaultRecordingsRelay.Token : null);
     public bool SuppressBgm { get; set; } = false;
     public bool EnableMechanicResultMarks { get; set; } = false;
     public bool AutoCollapseWhileRunning { get; set; } = false;
@@ -79,8 +56,6 @@ public class Configuration : IPluginConfiguration
     public List<string> RecentScenarios { get; set; } = [];
     public Dictionary<string, int> BestStreaks { get; set; } = [];
     public Dictionary<string, int> Mastery { get; set; } = [];
-    // LessonVoteButtons: the player's last vote per "target|lesson|step", +1 or -1.
-    public Dictionary<string, int> LessonVotes { get; set; } = [];
     // StepStatsStore: every judged try per lesson step and role (result, reaction, distance, cause).
     public Dictionary<string, List<AsuMech.Learn.StepAttempt>> StepStats { get; set; } = [];
     // RollHistory: each finished run's pinnable rolls and whether it was clean, per scenario and strat.
@@ -88,7 +63,7 @@ public class Configuration : IPluginConfiguration
 
     // Mitigation training: checks the plan's action for your column against what you pressed.
     public bool EnableMitigationTraining { get; set; } = false;
-    // GhostOverlay: a real pull's party (a PullRecorder CSV or an ACT log, one of its pulls) drawn
+    // GhostOverlay: a real pull's party (a timeline CSV or an ACT log, one of its pulls) drawn
     // beside the sim's, lined up on the scenario's first cast the pull also has.
     public bool ShowGhost { get; set; } = false;
     public string GhostSource { get; set; } = "";

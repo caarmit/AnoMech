@@ -3,10 +3,10 @@
 
   <PropertyGroup>
     <Authors>Asunnya, Anomek</Authors>
-    <Version>0.6.2.0</Version>
+    <Version>0.6.2.100</Version>
     <Description>Simulate ultimate raid mechanics solo client-side</Description>
     <RootNamespace>AsuMech</RootNamespace>
-    <PackageProjectUrl>https://github.com/Asunnya/AsuMech</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/caarmit/AnoMech</PackageProjectUrl>
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     <IsPackable>false</IsPackable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

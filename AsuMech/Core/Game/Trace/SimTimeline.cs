@@ -12,7 +12,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.Object;
 namespace AsuMech.Core.Game.Trace;
 
 // One row per packet-shaped event, in fixed columns, so a headless run (the fakes), a real pull
-// (PullRecorder) and a replay can be diffed as text. ActorControls stay raw (`ac` rows, category
+// and a replay can be diffed as text. ActorControls stay raw (`ac` rows, category
 // in `id`); the comparer names them.
 //
 // Without a sink rows stay in memory (Rows) until Write; with one, each row goes to it as it is

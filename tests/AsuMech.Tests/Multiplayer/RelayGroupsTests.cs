@@ -102,7 +102,8 @@ public class RelayGroupsTests
         RelayGroups.Learn(DefaultRelay.Everscloset.Url, info);
         Assert.That(RelayGroups.Current?.Members, Has.Length.EqualTo(2));
 
-        config.BuiltInRelay = BuiltInRelayChoice.AsuMech;
+        config.UseCustomRelay = true;
+        config.RelayServerUrl = "wss://other.example.com";
         Assert.That(RelayGroups.Current, Is.Null, "another server's list doesn't apply");
         Assert.That(RelayGroups.Known, Is.False);
     }

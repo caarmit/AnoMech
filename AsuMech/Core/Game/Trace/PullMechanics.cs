@@ -193,7 +193,7 @@ public sealed class PullMechanics
 
     public static uint Amount(Entry e) => (e.P4 & 0x40) != 0 ? (uint)e.P3 << 16 | e.Value : e.Value;
 
-    // "ID:TT.P0.P1.P2.P3.P4.VVVV+... ID:..." as PullRecorder writes it.
+    // "ID:TT.P0.P1.P2.P3.P4.VVVV+... ID:..." in the timeline format.
     public static IEnumerable<(uint Target, List<Entry> Entries)> Effects(string column)
     {
         foreach (var part in column.Split(' ', StringSplitOptions.RemoveEmptyEntries))

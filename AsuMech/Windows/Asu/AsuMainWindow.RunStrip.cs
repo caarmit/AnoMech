@@ -75,9 +75,6 @@ public sealed partial class AsuMainWindow
             stop = ImGui.Button("■ Stop##strip-stop", size);
         if (stop) { EndWatch(); plugin.Runs.Reset(); }
         ImGui.SameLine();
-        if (ImGuiComponents.IconButton("strip-report", FontAwesomeIcon.Bug)) OpenFeedback(FeedbackKind.Bug);
-        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Report a problem with this run");
-        ImGui.SameLine();
         if (ImGuiComponents.IconButton("expand", FontAwesomeIcon.Expand)) expandedDuringRun = true;
         if (ImGui.IsItemHovered()) ImGui.SetTooltip("Show the full window");
         ImGui.SameLine();

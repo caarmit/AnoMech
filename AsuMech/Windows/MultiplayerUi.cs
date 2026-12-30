@@ -130,7 +130,7 @@ internal sealed class MultiplayerUi
             ImGui.TextColored(WarnColor, endReason);
     }
 
-    internal const string RelayReadmeUrl = "https://github.com/Asunnya/AsuMech/blob/master/AsuMech.Relay.Host/README.md";
+    internal const string RelayReadmeUrl = "https://github.com/caarmit/AnoMech/blob/codex/asumech/AsuMech.Relay.Host/README.md";
     private static readonly Vector4 LinkColor = new(0.45f, 0.7f, 1f, 1f);
 
     internal static void DrawLink(string label, string url)

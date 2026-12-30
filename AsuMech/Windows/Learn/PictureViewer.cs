@@ -97,11 +97,6 @@ internal sealed class PictureViewer : Window
         if (ImGuiComponents.IconButton("pictures-next", FontAwesomeIcon.ChevronRight) && shown < pictures.Pages.Count - 1) { shown++; follow = false; }
         ImGui.SameLine();
         ImGui.TextUnformatted($"{shown + 1}/{pictures.Pages.Count}  {page.Title}");
-        if (LearnSession.Current?.Lesson is { } lesson)
-        {
-            ImGui.SameLine();
-            LessonVoteButtons.Draw(lesson, $"pic {shown + 1} {page.Title}", LessonFeedback.Toolbox);
-        }
         if (!follow)
         {
             ImGui.SameLine();

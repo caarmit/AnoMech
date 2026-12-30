@@ -8,7 +8,11 @@
 AsuMech simulates FFXIV raid mechanics client-side, so you can practice them solo or with friends. Go to any Inn, open
 the plugin with `/asumech` (or `/asu`) and start practicing!
 
-Questions, strats and bug reports: join the [AsuMech Discord](https://discord.gg/y6kTkdaXjz).
+This is caarmit’s independent build based on [AsuMech 0.6.2.1](https://github.com/Asunnya/AsuMech/tree/v0.6.2.1) and [AnoMech](https://github.com/anomek/AnoMech), modified on 30 December 2026.
+It removes real-duty recording, automatic parser log collection, study uploads, feedback forms, lesson votes and the relay endpoints that received them.
+Practice history and diagnostics stay local. You can still open a local replay for ghost practice.
+The plugin can fetch game compatibility data from GitHub. Multiplayer checks relay availability and exchanges session data with the selected relay.
+Use one simulator at a time. Remove the upstream AsuMech feed and uninstall any existing AsuMech or AnoMech before installing this build.
 
 **WARNING!!!**
 
@@ -37,8 +41,7 @@ While simulating:
 - Strats as lessons (not yet for TEA or the new TOP phases), step by step, at four levels: **Observe** (watch the strat
   play out), **Guided** (the sim slows down and shows your spot and the rule for your seat), **Assisted** (the hints fade
   as you get each step right) and **Exam** (no help; counts toward your streak).
-- The strat's own picture (toolbox, raidplan.io, Strategy Board or XIVPlan) beside each step, with a 👍/👎 on every
-  step so bad text or pictures get fixed.
+- The strat's own picture (toolbox, raidplan.io, Strategy Board or XIVPlan) beside each step.
 - Step drills that repeat just the part you keep failing, a report after each run, and a roll selector that pins the
   variation you fail most.
 - Overlays: the areas about to resolve drawn on the ground, the next casts with a timer, and a bot inspector that
@@ -54,11 +57,6 @@ While simulating:
   DSR P2/P3/P5, FRU P1, Dancing Mad P1–P3). The doppels are in the party list, so priority lists with *Fill automatically*
   resolve them. Toggle it in the settings.
 
-**Feedback from inside the game**
-- Report a problem during a run (a solo run pauses while you write); the run's details go with it.
-- Scenario and strat requests without a GitHub account, and a link to the Discord.
-- Optional recording of your real Savage/Ultimate pulls, used to check the sims against the real fight.
-
 **Bots**
 - They plan routes around hazards and arena walls instead of walking straight lines.
 
@@ -68,7 +66,7 @@ Add this custom repository in Dalamud (`/xlsettings` → Experimental → Custom
 from the plugin installer:
 
 ```
-https://raw.githubusercontent.com/Asunnya/AsuMech/asunnya-release/pluginmaster.json
+https://raw.githubusercontent.com/caarmit/AnoMech/codex/asumech/pluginmaster.json
 ```
 
 ## Coming from AnoMech <!-- rename:keep -->

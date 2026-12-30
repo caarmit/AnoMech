@@ -9,7 +9,7 @@ using Dalamud.Interface.Windowing;
 
 namespace AsuMech.Windows;
 
-public enum SettingsPage { General, Window, Fight, Learn, Recordings, Multiplayer, Advanced }
+public enum SettingsPage { General, Window, Fight, Learn, Multiplayer, Advanced }
 
 public sealed partial class ConfigWindow : Window, IDisposable
 {
@@ -117,7 +117,6 @@ public sealed partial class ConfigWindow : Window, IDisposable
             case SettingsPage.Window: DrawWindowPage(); break;
             case SettingsPage.Fight: DrawFight(); break;
             case SettingsPage.Learn: DrawLearn(); break;
-            case SettingsPage.Recordings: DrawRecordings(); break;
             case SettingsPage.Multiplayer: DrawMultiplayer(); break;
             case SettingsPage.Advanced: DrawAdvanced(); break;
         }

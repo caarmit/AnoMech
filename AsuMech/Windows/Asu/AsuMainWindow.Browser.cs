@@ -28,7 +28,6 @@ public sealed partial class AsuMainWindow
         if (groups.Count == 0)
         {
             Muted($"No {TypeScope?.ToLowerInvariant() ?? ""} fights for {ExpansionScope ?? "this scope"} in AsuMech yet.".Replace("  ", " "));
-            DrawRequestLink(FeedbackKind.Scenario);
             return;
         }
 

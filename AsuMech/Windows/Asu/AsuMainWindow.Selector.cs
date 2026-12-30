@@ -43,7 +43,6 @@ public sealed partial class AsuMainWindow
         if (flat.Count == 0)
         {
             Muted($"No scenario matches \"{searchQuery}\".");
-            DrawRequestLink(FeedbackKind.Scenario);
         }
         else
         {

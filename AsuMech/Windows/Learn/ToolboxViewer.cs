@@ -130,11 +130,6 @@ internal sealed class ToolboxViewer : Window
         if (ImGuiComponents.IconButton("toolbox-next", FontAwesomeIcon.ChevronRight) && page < pages.Count - 1) { shown = pages[page + 1]; follow = false; }
         ImGui.SameLine();
         ImGui.TextUnformatted($"{page + 1}/{pages.Count}  {plan.Title(step)}");
-        if (LearnSession.Current?.Lesson is { } lesson)
-        {
-            ImGui.SameLine();
-            LessonVoteButtons.Draw(lesson, $"#{shown + 1} {plan.Title(step)}", LessonFeedback.Toolbox);
-        }
         if (!follow)
         {
             ImGui.SameLine();
