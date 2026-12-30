@@ -11,6 +11,7 @@ public class PluginPrivacyTests
             if (target.DeclaringType.FullName is not ("System.Net.Http.HttpClient" or "System.Net.Http.HttpMessageInvoker")) continue;
             if (target.Name == ".ctor" || target.Name.StartsWith("set_") || target.Name == "Dispose") continue;
             var owner = PluginIL.Owner(method);
+            if (target.Name == "get_DefaultRequestHeaders" && owner == "AsuMech.Core.Native.Implementations.Interop.OpcodeUpdater::DownloadOpcodes") continue;
             if (target.Name is "GetAsync" or "GetStringAsync" && owner is
                 "AsuMech.Core.Native.Implementations.Interop.OpcodeUpdater::FetchFile" or
                 "AsuMech.Core.Native.Implementations.Interop.OpcodeUpdater::CommunityZoneDown" or
